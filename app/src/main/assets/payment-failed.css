@@ -1,0 +1,99 @@
+/* Payment failed: a red coin, plain words, and a picture of the money coming back. */
+div.flow#flowPage:has(.pf){background:#000}
+div.flow#flowPage:has(.pf)::before,div.flow#flowPage:has(.pf)::after{display:none}
+#flowPage:has(.pf) .flow-header{display:none}
+#flowPage .flow-body:has(.pf){display:flex;flex-direction:column;padding:0;overflow-x:hidden;scrollbar-width:none}
+#flowPage .flow-body>.pf{position:relative;display:flex;flex:1 0 auto;flex-direction:column;align-items:center;width:100%;margin:0;padding:max(6vh,48px,env(safe-area-inset-top)) 22px max(18px,env(safe-area-inset-bottom));background:radial-gradient(90% 38% at 50% 14%,#3a070a 0%,#140203 52%,#0000 100%);text-align:center}
+#flowPage .pf h2,#flowPage .pf p{margin:0}
+#flowPage .pf button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#flowPage .pf button:focus-visible{outline:2px solid #ffd84d;outline-offset:3px}
+#flowPage .pf svg{display:block;width:100%;height:100%;fill:none!important;stroke-linecap:round;stroke-linejoin:round;filter:none!important}
+#flowPage .pf svg,#flowPage .pf svg path{stroke:currentColor!important}
+
+#flowPage .pf .pf-back{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));left:12px;width:44px;height:44px;padding:10px;border:0;background:none;box-shadow:none!important;color:#fff!important}
+#flowPage .pf-back span{display:block;width:100%;height:100%}
+#flowPage .pf .pf-back svg,#flowPage .pf .pf-back svg path{stroke:#fff!important;stroke-width:2.4!important}
+
+/* ---- the coin ---- */
+#flowPage .pf-art{position:relative;flex:none;width:min(62vw,240px);height:min(43vw,166px);margin-bottom:20px}
+#flowPage .pf-coin{position:absolute;z-index:1;left:50%;bottom:6%;width:66%;margin-left:-33%;transform-origin:50% 92%;animation:pfDrop .95s cubic-bezier(.3,.7,.3,1) .05s both}
+#flowPage .pf-coin img{display:block;width:100%;height:auto;margin:0;filter:none!important;animation:pfHover 3.4s ease-in-out 2.8s infinite}
+/* the whole coin flashes red-hot as it hits */
+#flowPage .pf-blink{position:absolute;inset:0;background:#ff2b34;opacity:0;-webkit-mask:url(fail-coin.webp) center/100% 100% no-repeat;mask:url(fail-coin.webp) center/100% 100% no-repeat;mix-blend-mode:screen;animation:pfBlink .7s ease-out .5s both}
+#flowPage .pf-ring{position:absolute;left:8%;right:8%;bottom:1%;height:25%;border:2px solid #d3141c;border-radius:50%;box-shadow:0 3px 12px -2px #ff1f2a99,inset 0 -4px 12px -6px #ff1f2a;animation:pfRing .6s cubic-bezier(.16,1,.3,1) .5s both}
+#flowPage .pf-ring2{left:-5%;right:-5%;bottom:-4%;height:35%;border-width:1px;opacity:.55;box-shadow:none;animation-delay:.6s}
+#flowPage .pf-ripple{position:absolute;left:8%;right:8%;bottom:1%;height:25%;border:2px solid #ff3a42;border-radius:50%;opacity:0;animation:pfRipple 1.1s cubic-bezier(.16,1,.3,1) .54s both}
+#flowPage .pf-ripple2{animation-delay:.78s}
+#flowPage .pf-shard{position:absolute;left:50%;top:68%;width:13px;height:3px;margin:-1.5px -6.5px;border-radius:2px;background:#ff4a50;opacity:0;animation:pfShard .75s cubic-bezier(.16,.9,.3,1) calc(.52s + var(--w)) both}
+
+/* ---- words ---- */
+#flowPage .pf h2{flex:none;max-width:310px;color:#fff;font-size:clamp(27px,8.2vw,32px);font-weight:700;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;animation:pfRise .55s cubic-bezier(.22,1,.36,1) .58s both}
+#flowPage .pf .pf-why{flex:none;max-width:290px;margin-top:10px;color:#d8c9c9;font-size:16.5px;line-height:1.4;text-wrap:balance;animation:pfRise .55s cubic-bezier(.22,1,.36,1) .68s both}
+
+/* ---- where the money went ---- */
+#flowPage .pf-card{flex:none;width:100%;margin-top:22px;border:1px solid #2e2f33;border-radius:20px;background:#101113;box-shadow:none!important;animation:pfRise .55s cubic-bezier(.22,1,.36,1) .8s both}
+#flowPage .pf-path{display:grid;grid-template-columns:76px 1fr 76px;align-items:start;padding:18px 12px 0}
+#flowPage .pf-stop{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+#flowPage .pf-node{display:block;width:48px;height:48px;padding:12px;border:1.5px solid #3b3c41;border-radius:50%;background:#191a1d;color:#ffc93f}
+#flowPage .pf .pf-node svg path{stroke-width:1.9!important}
+#flowPage .pf-to .pf-node{border-style:dashed;color:#85868c}
+#flowPage .pf-from .pf-node{animation:pfHome .8s cubic-bezier(.22,1,.36,1) 2.34s both}
+#flowPage .pf-name{display:-webkit-box;overflow:hidden;color:#c4c5c9;font-size:13px;line-height:1.3;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#flowPage .pf-wire{position:relative;height:48px;margin:0 2px}
+#flowPage .pf-line{position:absolute;top:23px;height:2px;border-radius:2px}
+#flowPage .pf-sent{left:0;right:calc(50% + 17px);background:#ffc93f;transform-origin:0 50%;animation:pfSent .55s cubic-bezier(.45,0,.55,1) 1.2s both}
+#flowPage .pf-never{left:calc(50% + 17px);right:0;background:repeating-linear-gradient(90deg,#55565c 0 6px,transparent 6px 11px)}
+#flowPage .pf-block{position:absolute;left:50%;top:11px;width:26px;height:26px;margin-left:-13px;padding:5px;border-radius:50%;background:#e0222b;color:#fff;animation:pfBlock .55s cubic-bezier(.22,1,.36,1) 1.73s both}
+#flowPage .pf .pf-block svg path{stroke-width:3.4!important}
+/* the token's wrapper is as wide as the wire, so a percentage moves it along the wire */
+#flowPage .pf-travel{position:absolute;z-index:1;inset:0;pointer-events:none;animation:pfTravel 1.35s 1.2s both}
+#flowPage .pf-token{position:absolute;left:-12px;top:12px;display:grid;width:24px;height:24px;place-items:center;border-radius:50%;background:#ffc93f;box-shadow:0 3px 8px -2px #ffc93f99;color:#1b1200;font-size:15px;font-weight:700;line-height:1;opacity:0;animation:pfToken 1.35s linear 1.2s both}
+#flowPage .pf .pf-safe{display:flex;align-items:center;justify-content:center;gap:9px;margin:15px 14px 16px;color:#fff;font-size:15.5px;line-height:1.35;animation:pfRise .5s cubic-bezier(.22,1,.36,1) 2.36s both}
+#flowPage .pf-safe>span:first-child{flex:none;width:21px;height:21px;padding:4px;border-radius:50%;background:#2fbf71;color:#04210f}
+#flowPage .pf .pf-safe svg path{stroke-width:3.6!important}
+#flowPage .pf-safe strong{font-weight:700;font-variant-numeric:tabular-nums}
+#flowPage .pf-using{display:flex;align-items:center;gap:12px;min-height:58px;padding:7px 10px 7px 16px;border-top:1px solid #2e2f33;text-align:left}
+#flowPage .pf-mark{display:grid;flex:none;width:32px;height:32px;place-items:center;border-radius:50%;background:#6a22dd;color:#fff;font-size:17px;font-weight:700;line-height:1}
+#flowPage .pf-mark[data-method="gpay"]{background:#fff;color:#1a73e8}
+#flowPage .pf-mark[data-method="netbank"]{background:#ffd84d;color:#141002}
+#flowPage .pf-using-name{flex:1;color:#fff;font-size:16px;font-weight:500}
+#flowPage .pf .pf-change{flex:none;min-height:44px;padding:8px 10px;border:0;background:none;box-shadow:none!important;color:#ffcf52!important;font-size:15.5px;font-weight:700}
+
+/* ---- what next ---- */
+#flowPage .pf .pf-retry{position:relative;flex:none;width:100%;height:58px;margin-top:auto;overflow:hidden;border:1px solid #ffd978;border-radius:20px;background:linear-gradient(180deg,#ffd470,#dba536);color:#120d00;font-size:20px;font-weight:700;transition:transform .12s;animation:pfRise .55s cubic-bezier(.22,1,.36,1) .98s both}
+#flowPage .pf .pf-retry::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,#fff0 0,#fffc 50%,#fff0 100%);transform:translateX(-120%);animation:pfSheen 3.6s ease-in-out 2.7s infinite}
+#flowPage .pf .pf-retry:active{transform:scale(.975)}
+#flowPage .pf-card+.pf-retry{margin-top:auto}
+#flowPage .pf .pf-orders{flex:none;min-height:44px;margin-top:8px;padding:8px 18px;border:0;background:none;box-shadow:none!important;color:#fff!important;font-size:17px;animation:pfRise .55s cubic-bezier(.22,1,.36,1) 1.06s both}
+
+body>.pf-veil{position:fixed;inset:0;z-index:2100;background:radial-gradient(90% 38% at 50% 14%,#3a070a 0%,#140203 52%,#000 100%)}
+body>.pf-leap{position:fixed;z-index:2101;pointer-events:none;aspect-ratio:1;display:grid;place-items:center;will-change:transform}
+body>.pf-leap img{display:block;width:100%;height:auto;filter:none!important}
+/* while the coin is still in the air, the screen underneath holds at its first frame */
+#flowPage .pf.pf-wait *,#flowPage .pf.pf-wait .pf-retry::after{animation-play-state:paused!important}
+#flowPage .pf.pf-wait .pf-coin{visibility:hidden}
+#flowPage .pf.pf-measure *{animation:none!important}
+
+/* the app tints every icon gold; these need their own colours */
+#flowPage .pf .pf-safe svg,#flowPage .pf .pf-safe svg path{stroke:#04210f!important}
+#flowPage .pf .pf-block svg,#flowPage .pf .pf-block svg path{stroke:#fff!important}
+#flowPage .pf .pf-to .pf-node svg,#flowPage .pf .pf-to .pf-node svg path{stroke:#85868c!important}
+
+@keyframes pfRise{from{opacity:0;transform:translateY(22px)}}
+/* falls, hits the ring, rocks side to side and settles */
+@keyframes pfDrop{0%{opacity:0;transform:translateY(-150px) rotate(-28deg) scale(1.25)}18%{opacity:1}48%{transform:translateY(0) rotate(0) scale(1)}54%{transform:scale(1.1,.9)}63%{transform:translateX(-10px) rotate(-10deg)}75%{transform:translateX(8px) rotate(8deg)}86%{transform:translateX(-4px) rotate(-3deg)}100%{transform:none}}
+@keyframes pfBlink{0%{opacity:0}12%{opacity:.75}100%{opacity:0}}
+@keyframes pfHover{50%{transform:translateY(-6px)}}
+@keyframes pfRing{from{opacity:0;transform:scale(.35)}}
+@keyframes pfRipple{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(1.85)}}
+@keyframes pfShard{0%{opacity:0;transform:rotate(var(--a)) translateX(34px) scaleX(1)}15%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scaleX(.3)}}
+/* sets off, strikes the block, is thrown back to the bank */
+@keyframes pfTravel{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.5,0,.8,.6)}40%{transform:translateX(39%);animation-timing-function:cubic-bezier(.2,.7,.3,1)}56%{transform:translateX(22%);animation-timing-function:cubic-bezier(.5,0,.5,1)}100%{transform:translateX(0)}}
+@keyframes pfToken{0%{opacity:0;scale:.4}10%,90%{opacity:1;scale:1}40%{background:#ff6a70}60%{background:#ffc93f}100%{opacity:0;scale:.4}}
+@keyframes pfSent{from{transform:scaleX(0)}}
+@keyframes pfBlock{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1.6) rotate(-14deg)}55%{transform:scale(.9) rotate(10deg)}75%{transform:scale(1.08) rotate(-5deg)}100%{opacity:1;transform:none}}
+@keyframes pfHome{0%{box-shadow:0 0 0 0 #2fbf71cc}35%{border-color:#2fbf71;transform:scale(1.16)}100%{border-color:#2fbf71;box-shadow:0 0 0 14px #2fbf7100;transform:none}}
+@keyframes pfSheen{0%{transform:translateX(-120%)}35%,100%{transform:translateX(290%)}}
+
+@media(max-height:700px){#flowPage .flow-body>.pf{padding-top:34px;padding-bottom:8px}#flowPage .pf-art{width:150px;height:104px;margin-bottom:10px}#flowPage .pf h2{max-width:340px;font-size:23px}#flowPage .pf .pf-why{max-width:330px;margin-top:5px;font-size:14px}#flowPage .pf-card{margin-top:12px}#flowPage .pf-path{padding-top:11px}#flowPage .pf-stop{gap:4px}#flowPage .pf-name{font-size:12px}#flowPage .pf .pf-safe{margin:8px 12px 9px;font-size:14px}#flowPage .pf-using{min-height:48px;padding-top:2px;padding-bottom:2px}#flowPage .pf .pf-retry{height:48px;font-size:18px}#flowPage .pf-card+.pf-retry{margin-top:auto}#flowPage .pf .pf-orders{min-height:36px;margin-top:2px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){#flowPage .pf *,#flowPage .pf .pf-retry::after{animation:none!important}#flowPage .pf-ripple,#flowPage .pf-shard,#flowPage .pf-blink,#flowPage .pf-travel{display:none}#flowPage .pf-from .pf-node{border-color:#2fbf71}}

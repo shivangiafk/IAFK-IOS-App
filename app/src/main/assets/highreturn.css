@@ -1,0 +1,62 @@
+/* High return collection screen. */
+#highReturnPage{position:absolute;z-index:60;inset:0;display:none;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#000;color:#fff;scrollbar-width:none}
+#highReturnPage::-webkit-scrollbar{display:none}
+#highReturnPage.active{display:block}
+#highReturnPage *{box-sizing:border-box}
+#highReturnPage .hr-shell{position:relative;display:flex;flex-direction:column;min-height:100%;padding-top:env(safe-area-inset-top,0px)}
+#highReturnPage .hr-swoosh-top{position:absolute;top:0;right:0;width:53.2%;height:auto;pointer-events:none;mix-blend-mode:screen}
+#highReturnPage .hr-swoosh-bottom{display:block;width:100%;height:auto;margin-top:auto;padding-top:6px;pointer-events:none;mix-blend-mode:screen}
+/* Back button: the app's standard one (shared styles via .profile-back); only its placement is set here. */
+#highReturnPage .hr-back{margin:16px 0 0 14px;cursor:pointer}
+#highReturnPage .hr-head{position:relative;padding:14px 20px 17px}
+#highReturnPage h1{margin:0 0 6px;color:#fff;font-size:clamp(25px,7.4vw,30px);line-height:1.15;font-weight:700;letter-spacing:-.01em}
+#highReturnPage .hr-head p{margin:0;color:#e9e7e2;font-size:clamp(13px,3.65vw,14.5px);line-height:1.4}
+#highReturnPage .hr-rule{height:2px;margin:0 14px;background:radial-gradient(ellipse 18% 100% at 52% 50%,#ffd9a0,#ff9d1f 45%,transparent),linear-gradient(90deg,#8a6200,#f6c433 20%,#ffd34d 50%,#f6c433 80%,#8a6200);box-shadow:0 1px 8px -1px #f5a51c99}
+#highReturnPage .hr-tools{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 8px}
+#highReturnPage .hr-sort{display:flex;align-items:center;gap:11px;height:34px;padding:0 15px 0 16px;border:1px solid #f4c63d;border-radius:999px;background:#000;color:#fff;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 10px -6px #ff9d1fcc,inset 0 -1px 4px -2px #f4a51c}
+#highReturnPage .hr-sort svg,#highReturnPage .hr-period svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#highReturnPage .hr-sort .hr-caret{transition:transform .2s}
+#highReturnPage .hr-sort[aria-expanded="true"] .hr-caret{transform:rotate(180deg)}
+#highReturnPage .hr-menu{position:absolute;top:58px;left:18px;display:flex;flex-direction:column;min-width:216px;padding:6px;border:1px solid #6e5313;border-radius:16px;background:#100d05;box-shadow:0 18px 32px -12px #000,0 6px 18px -10px #f0a91c66}
+#highReturnPage .hr-menu[hidden]{display:none}
+#highReturnPage .hr-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:none;color:#f4efe1;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+#highReturnPage .hr-menu button[aria-checked="true"]{background:#f4c63d1f;color:#ffd861;font-weight:700}
+#highReturnPage .hr-menu button[aria-checked="true"]::after{content:"";width:6px;height:11px;margin-right:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#highReturnPage .hr-period{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#highReturnPage .hr-period span{padding-bottom:4px;border-bottom:1.5px dashed #d8b23a}
+#highReturnPage .hr-list{margin:0 18px;padding:0;list-style:none}
+#highReturnPage .hr-list li{border-bottom:1px solid #ffffffb8}
+#highReturnPage .hr-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;column-gap:14px;width:100%;min-height:68px;padding:10px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s}
+#highReturnPage .hr-row:active{background:#f4c63d14}
+#highReturnPage .hr-icon{display:grid;place-items:center;width:36px;height:35px;border:1.5px solid #f7c936;border-radius:12px;background:radial-gradient(120% 90% at 30% 0%,#5a3f06,#171002 65%);box-shadow:0 3px 8px -3px #f0a91c99,inset 0 0 6px #f0b52940}
+#highReturnPage .hr-icon svg{width:21px;height:21px;fill:#ffd34d;stroke:none}
+#highReturnPage .hr-name{display:block;color:#fff;font-size:clamp(13.5px,3.75vw,15px);line-height:1.32;font-weight:600}
+#highReturnPage .hr-badge{display:inline-block;min-width:52px;margin-top:5px;padding:1px 10px 2px;border:1px solid #d9a31b;border-radius:999px;background:linear-gradient(180deg,#8a6008,#6b4903);color:#fff;font-size:12px;font-weight:600;line-height:1.35;text-align:center}
+#highReturnPage .hr-value{color:#6ef59d;font-size:clamp(15px,4.2vw,16.5px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+#highReturnPage .hr-value.down{color:#ff7a7a}
+#highReturnPage button:focus-visible{outline:2px solid #ffd861;outline-offset:2px}
+#highReturnPage.active .hr-list li{animation:hr-in .46s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i) * 45ms + 80ms)}
+@keyframes hr-in{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){#highReturnPage.active .hr-list li{animation:none}}
+/* The app's global gold icon styling must not recolour these controls: the mock has them white. */
+#highReturnPage .hr-sort svg,#highReturnPage .hr-period svg{fill:none!important;stroke:#fff!important;filter:none!important}
+#highReturnPage .hr-list{margin:0 16px}
+#highReturnPage .hr-row{column-gap:12px}
+#highReturnPage .hr-name{font-size:clamp(13px,3.6vw,14.5px);letter-spacing:-.008em}
+/* Same round gold scheme icon as the watchlist, search and scheme pages. */
+#highReturnPage .hr-row{grid-template-columns:42px minmax(0,1fr) auto}
+#highReturnPage img.hr-icon{width:42px;height:42px;border:0;border-radius:50%;background:none;object-fit:contain;box-shadow:0 8px 14px -8px #000,0 0 16px -7px #eeb62c99}
+
+/* ---- The same gold light on every screen opened from Explore ---- */
+/* Collections: the lower light stays on screen even when the list is long enough to scroll. */
+#highReturnPage .hr-swoosh-bottom{position:sticky;bottom:0;z-index:2;flex:none}
+/* Cart, SIP calculator, Import funds (and the pages that follow them), and the All Mutual Funds sheet. */
+#flowPage::after,#watchlistDialog .watchlist-dialog-card::after{content:"";position:absolute;bottom:0;left:50%;z-index:5;width:min(100%,520px);height:auto;aspect-ratio:941/94;transform:translateX(-50%);background:url("highreturn-bottom.svg") center bottom/100% 100% no-repeat;mix-blend-mode:screen;pointer-events:none}
+#flowPage::before{content:"";position:absolute;top:0;right:0;width:min(53.2%,276px);aspect-ratio:501/150;background:url("highreturn-top.svg") right top/100% 100% no-repeat;mix-blend-mode:screen;pointer-events:none}
+#watchlistDialog .watchlist-dialog-card{position:relative}
+/* Rows fade out behind it instead of showing through the light. */
+#highReturnPage .hr-swoosh-bottom{padding-top:20px;mix-blend-mode:normal;background:linear-gradient(180deg,#0000,#000 20px)}
+/* The light gets its own strip, so it never crosses a button or text. */
+div.flow#flowPage{box-sizing:border-box;padding-bottom:34px}
+#flowPage .cart-summary{padding-bottom:10px}
+#watchlistDialog .watchlist-dialog-card{padding-bottom:36px!important}

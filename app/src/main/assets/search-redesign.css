@@ -1,0 +1,114 @@
+/* Search, in the same family as Profile, Orders, Reports and Account: gold flare, one lit hero card
+   holding the search field, category tiles with the 3D gold art, then result cards. */
+#searchPage.fund-search-page{overflow-x:hidden;background:radial-gradient(90% 40% at 50% 100%,#2a1d04 0%,#000 70%) #000!important;scrollbar-width:none}
+#searchPage.fund-search-page::-webkit-scrollbar{display:none}
+#searchPage .sr-flare{position:absolute;top:0;right:0;width:78%;max-width:340px;height:auto;mix-blend-mode:screen;opacity:.75;pointer-events:none}
+#searchPage .fund-search-shell{position:relative;padding:0 16px max(28px,env(safe-area-inset-bottom))!important;background:none!important}
+#searchPage .fund-search-header{min-height:60px!important;margin:0!important}
+#searchPage .fund-search-header h1{display:block!important;margin:0!important;font-size:19px!important;line-height:1.25!important;font-weight:700!important}
+
+#searchPage .sr-aura{margin:4px 0 0;animation-duration:10s}
+#searchPage .sr-aura::before{opacity:.3;animation:none}
+#searchPage .sr-aura::after{opacity:.42}
+#searchPage .sr-hero{position:relative;overflow:hidden;padding:16px 14px 14px;border:2px solid transparent;border-radius:20px;background:radial-gradient(100% 90% at 90% 0%,#6a4d10 0%,#2c2008 40%,#0e0b05 82%) padding-box,conic-gradient(from var(--pf-a),#6b4f14 0deg,#7a5a16 80deg,#c99a2a 132deg,#f6da85 158deg,#6b4f14 180deg,#7a5a16 260deg,#c99a2a 312deg,#f6da85 338deg,#6b4f14 358deg) border-box}
+#searchPage .sr-hero .fund-search-intro{position:relative;margin:0 0 14px!important;padding:0 92px 0 4px!important;min-height:82px!important;text-align:left}
+#searchPage .sr-hero .fund-search-intro>svg{display:none!important}
+#searchPage .sr-hero .fund-search-title{margin:0 0 7px!important;font-size:27px!important;line-height:1.1!important}
+#searchPage .sr-hero .fund-search-title span{color:#ffd861!important;text-shadow:0 2px 0 #4a3206,0 8px 22px #eeb62c40}
+#searchPage .sr-hero .fund-search-description{color:#d9d0b6!important;font-size:13px!important}
+#searchPage .sr-art{position:absolute;right:-6px;top:50%;width:92px;height:92px;margin-top:-48px;object-fit:contain;filter:drop-shadow(0 10px 12px #000b);animation:srFloat 4.5s ease-in-out infinite}
+#searchPage .sr-hero .fund-search-input-wrap{height:54px!important;margin:0!important;border:1.5px solid #d9a92c!important;border-radius:999px!important;background:linear-gradient(180deg,#050505,#17140d)!important;box-shadow:inset 0 3px 8px #000,0 0 18px -8px #f2b22ccc!important}
+#searchPage .sr-hero .fund-search-input-wrap:focus-within{border-color:#ffe08a!important;box-shadow:inset 0 3px 8px #000,0 0 0 3px #f3c64a33,0 0 24px -6px #f2b22c!important}
+
+#searchPage .sr-label,#searchPage .recent-search-heading h2,#searchPage .fund-search-results-heading h2{display:flex;align-items:center;gap:10px;margin:0!important;color:#ffd861!important;font-size:15px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important}
+#searchPage .fund-search-results-heading h2::before{display:none!important}
+#searchPage .sr-browse{margin-top:20px}
+#searchPage .fund-search-shell:has(#fundSearchInput:not(:placeholder-shown)) .sr-browse{display:none}
+#searchPage .sr-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#8f6c1d,#8f6c1d00)}
+#searchPage .sr-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:11px}
+#searchPage .sr-tile{display:flex;min-width:0;flex-direction:column;align-items:center;gap:7px;margin:0;padding:11px 2px 10px;border:1px solid #6b5117;border-radius:20px;background:radial-gradient(90% 70% at 50% 0%,#4a360c 0%,#1b1508 55%,#0b0a07 100%);box-shadow:inset 0 1px #ffe7a026,0 12px 20px -16px #e8ab24;color:#fff;cursor:pointer;transition:transform .15s,border-color .15s}
+#searchPage .sr-tile img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 5px 6px #000b)}
+#searchPage .sr-tile span{font-size:12px;line-height:1.2;font-weight:700;white-space:nowrap}
+#searchPage .sr-tile:active{transform:scale(.95);border-color:#f0c950}
+
+#searchPage .recent-search-block{margin:20px 0 0!important}
+#searchPage .recent-search-heading{margin-bottom:10px!important}
+#searchPage .recent-search-heading button{min-height:28px;padding:0 2px;color:#c9b888!important}
+#searchPage .recent-search-list .recent-search-chip{height:36px;border:1px solid #6b5117!important;background:linear-gradient(180deg,#262116,#0f0d09)!important;box-shadow:inset 0 1px #ffe7a01f}
+
+#searchPage .fund-search-filters{margin:18px -16px 0!important;padding:2px 16px 6px!important}
+#searchPage .fund-search-filters .fund-filters-toggle,#searchPage .fund-search-filters .fund-filter-select{height:40px!important;border:1px solid #8f6c1d!important;background:linear-gradient(180deg,#262521,#0e0e0c)!important;box-shadow:inset 0 1px #ffffff17}
+#searchPage .fund-search-filters .fund-filters-toggle[aria-expanded=true],#searchPage .fund-search-filters .fund-filter-select:has(option[value=""]:not(:checked)){border-color:#ffe8a8!important;background:linear-gradient(180deg,#fff0bd 0%,#f7cc5c 46%,#dd9f22 100%)!important;color:#1c1402!important;box-shadow:0 0 16px -5px #f2b22c}
+#searchPage .fund-search-filters .fund-filters-toggle[aria-expanded=true] svg{stroke:#1c1402!important}
+#searchPage .fund-search-filters .fund-filter-select:has(option[value=""]:not(:checked)) i{border-color:#1c1402}
+#searchPage .fund-extra-filters{border-color:#6b5117;background:linear-gradient(145deg,#1d1a10,#0c0b08)}
+
+#searchPage .fund-search-results-heading{align-items:center!important;margin:16px 0 11px!important;gap:10px}
+#searchPage .fund-search-results-heading::after{content:"";order:1;flex:1;height:1px;background:linear-gradient(90deg,#8f6c1d,#8f6c1d00)}
+#searchPage #fundSearchResultCount{order:2;padding:3px 10px;border:1px solid #6b5117;border-radius:999px;color:#ffd861;font-size:12px}
+#searchPage #fundSearchResultCount:empty{display:none}
+#searchPage .fund-search-results{gap:10px!important}
+#searchPage .fund-search-results .fund-search-result{grid-template-columns:50px minmax(0,1fr) auto 10px;column-gap:12px;min-height:88px!important;padding:12px 14px 12px 12px!important;border:1px solid #6b5117!important;border-radius:20px!important;background:radial-gradient(70% 130% at 100% 0%,#4a360c 0%,#1b1508 48%,#0b0a07 100%)!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px #ffe7a026,0 12px 22px -18px #e8ab24!important}
+#searchPage .fund-search-results .fund-search-result:active{border-color:#f0c950!important}
+#searchPage .fund-search-results img.fsr-badge{width:50px;height:50px;object-fit:contain;background:none;filter:drop-shadow(0 6px 7px #000b)}
+#searchPage .fund-search-results .fund-result-name{font-size:15px!important;font-weight:700!important}
+#searchPage .fsr-ret b{font-size:16px;font-weight:700}
+#searchPage .fsr-ret.pos b{color:#6ef59d}
+#searchPage .fund-search-empty{display:flex;flex-direction:column;align-items:center;gap:12px;border:1px solid #4d3b12;background:linear-gradient(145deg,#1d1a10,#0c0b08)}
+#searchPage .fund-search-empty::before{content:"";width:72px;height:72px;background:url("scheme-icons/similar-funds.png") center/contain no-repeat;opacity:.85}
+#searchPage .sr-tile:focus-visible{outline:2px solid #ffe184;outline-offset:2px}
+
+@keyframes srFloat{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:no-preference){#searchPage.active .fund-search-results .fund-search-result{animation:srIn .45s cubic-bezier(.22,1,.36,1) calc(var(--n,0) * 55ms) both}#searchPage.active .sr-tile{animation:srIn .45s cubic-bezier(.22,1,.36,1) both}#searchPage.active .sr-tile:nth-child(2){animation-delay:.05s}#searchPage.active .sr-tile:nth-child(3){animation-delay:.1s}#searchPage.active .sr-tile:nth-child(4){animation-delay:.15s}}
+@media(prefers-reduced-motion:reduce){#searchPage .sr-aura,#searchPage .sr-art{animation:none}}
+@media(max-width:340px){#searchPage .sr-hero .fund-search-intro{padding-right:66px!important}#searchPage .sr-art{width:70px;height:70px;margin-top:-36px}#searchPage .sr-hero .fund-search-title{font-size:23px!important}#searchPage .sr-tiles{gap:6px}#searchPage .sr-tile img{width:36px;height:36px}#searchPage .sr-tile span{font-size:11px}#searchPage .fund-search-results .fund-search-result{grid-template-columns:40px minmax(0,1fr) auto 8px;column-gap:9px}#searchPage .fund-search-results img.fsr-badge{width:40px;height:40px}}
+/* This artwork sits on solid black; screen blending drops the black so only the gold shows. */
+#searchPage .sr-tile img,#searchPage .fund-search-results img.fsr-badge[src^="for-you-icons"]{mix-blend-mode:screen;filter:brightness(1.08) contrast(1.12)!important}
+#searchPage .sr-tile img{width:52px;height:52px}
+@media(max-width:340px){#searchPage .sr-tile img{width:40px;height:40px}}
+
+/* Filters: two rows of two, so every control is fully on screen at any width. */
+#searchPage .fund-search-shell .fund-search-filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;overflow:visible;margin:18px 0 0!important;padding:0!important}
+#searchPage .fund-search-filters>*{width:100%!important;min-width:0}
+#searchPage .fund-search-filters .fund-filters-toggle,#searchPage .fund-search-filters .fund-filter-select{box-sizing:border-box;justify-content:center;height:46px!important;padding:0!important;border-radius:16px!important;white-space:nowrap;cursor:pointer}
+#searchPage .fund-search-filters .fund-filter-select select{width:100%;min-width:0;padding:0 34px 0 16px!important;text-align:center;text-align-last:center;cursor:pointer}
+#searchPage .fund-search-filters .fund-filter-select i{right:15px}
+#searchPage .fund-search-shell:has(#fundExtraFilters input:checked) .fund-filters-toggle{border-color:#ffe8a8!important;background:linear-gradient(180deg,#fff0bd 0%,#f7cc5c 46%,#dd9f22 100%)!important;color:#1c1402!important}
+#searchPage .fund-search-shell:has(#fundExtraFilters input:checked) .fund-filters-toggle svg{stroke:#1c1402!important}
+#searchPage .fund-extra-filters{margin-top:9px}
+#searchPage .fund-extra-filters label{min-height:30px;cursor:pointer}
+
+/* Slim filter row under the search card: an icon button and three small menus on one line. */
+#searchPage .fund-search-shell .fund-search-filters{display:flex!important;gap:7px;margin:12px 0 0!important}
+#searchPage .fund-search-shell .fund-search-filters>*{flex:1 1 auto!important;width:auto!important;min-width:0}
+#searchPage .fund-search-filters .fund-filters-toggle,#searchPage .fund-search-filters .fund-filter-select{height:36px!important;border-radius:12px!important;font-size:13px!important;box-shadow:inset 0 1px #ffffff17}
+#searchPage .fund-search-shell .fund-search-filters .fund-filters-toggle{flex:0 0 38px!important;gap:0}
+#searchPage .fund-filters-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#searchPage .fund-search-filters .fund-filters-toggle svg{width:16px;height:16px}
+#searchPage .fund-search-filters .fund-filter-select select{padding:0 22px 0 9px!important;font-size:inherit!important;text-overflow:ellipsis}
+#searchPage .fund-search-filters .fund-filter-select i{right:9px;width:5px;height:5px;margin-top:-4px}
+#searchPage .fund-extra-filters{margin-top:7px;padding:10px 14px;gap:4px;font-size:14px}
+#searchPage .sr-browse{margin-top:16px}
+@media(max-width:340px){#searchPage .fund-search-shell .fund-search-filters{gap:5px}#searchPage .fund-search-filters .fund-filters-toggle,#searchPage .fund-search-filters .fund-filter-select{font-size:12px!important}#searchPage .fund-search-shell .fund-search-filters .fund-filters-toggle{flex-basis:34px!important}#searchPage .fund-search-filters .fund-filter-select select{padding:0 17px 0 5px!important}#searchPage .fund-search-filters .fund-filter-select i{right:7px}}
+/* An older rule in index.html hid these two options even after the filter button opened them. */
+#searchPage .fund-extra-filters:not([hidden]){display:flex!important;flex-direction:column;border:1px solid #6b5117;border-radius:12px}
+/* Recent searches: shown whenever there are some (the same older rule hid them). */
+#searchPage .recent-search-block:not([hidden]){display:block!important}
+#searchPage .recent-search-block{margin-top:16px!important}
+#searchPage .recent-search-block .recent-search-list{flex-wrap:wrap!important;gap:7px!important;overflow:visible}
+#searchPage .recent-search-block .recent-search-list .recent-search-chip{height:31px!important;min-height:0!important;gap:6px;padding:0 11px!important;font-size:13px!important}
+#searchPage .recent-search-chip svg{width:13px;height:13px}
+
+/* Three equal dropdowns, no filter icon button, with larger labels. */
+#searchPage .fund-search-shell .fund-search-filters .fund-filters-toggle{display:none!important}
+#searchPage .fund-search-shell .fund-search-filters>*{flex:1 1 0!important}
+#searchPage .fund-search-shell .fund-search-filters .fund-filter-select{height:40px!important;font-size:15px!important;font-weight:600}
+#searchPage .fund-search-shell .fund-search-filters .fund-filter-select select{padding:0 24px 0 10px!important;font-weight:inherit!important}
+@media(max-width:340px){#searchPage .fund-search-shell .fund-search-filters .fund-filter-select{font-size:13px!important}#searchPage .fund-search-shell .fund-search-filters .fund-filter-select select{padding:0 17px 0 4px!important}#searchPage .fund-search-shell .fund-search-filters .fund-filter-select i{right:7px}}
+
+/* While searching (search.js): the banner, browse tiles and recents make way, so results start right under the box. */
+#searchPage.sr-focus .sr-hero .fund-search-intro,#searchPage.sr-query .sr-hero .fund-search-intro{display:none!important}
+#searchPage.sr-focus .sr-hero,#searchPage.sr-query .sr-hero{padding:8px!important}
+#searchPage.sr-focus .sr-flare,#searchPage.sr-query .sr-flare{opacity:0}
+#searchPage.sr-query #srBrowse,#searchPage.sr-query #recentSearchBlock,#searchPage.sr-query .fund-search-divider{display:none!important}
+#searchPage.sr-focus .fund-search-filters,#searchPage.sr-query .fund-search-filters{margin-top:10px!important}

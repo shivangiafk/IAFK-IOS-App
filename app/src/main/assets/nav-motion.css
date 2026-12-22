@@ -1,0 +1,24 @@
+/* Bottom menu motion: one calm glide. The raised bump slides to the chosen tab on a single ease-out curve, the icon
+   lifts and drops with it, the label changes colour. No stretch, no overshoot, no bounce. */
+html body #home#home .dashboard-nav{--glide:.32s cubic-bezier(.3,0,0,1)}
+html body #home#home .dashboard-nav .nav-bump{transition:left var(--glide)}
+html body #home#home .dashboard-nav .nav-bump.moving{animation:none}
+html body #home#home .dashboard-nav button.selected img.nav-icon{animation:none}
+html body #home#home .dashboard-nav button img.nav-icon{transition:transform var(--glide),opacity .2s ease}
+html body #home#home .dashboard-nav button .nav-label{transition:color .2s ease,transform var(--glide)}
+/* the label of the chosen tab stays on its line; only colour and weight say which tab is active */
+html body #home#home .dashboard-nav button.selected .nav-label{transform:none}
+/* press: a small, quick dip */
+html body #home#home .dashboard-nav button:active img.nav-icon{transform:scale(.94);transition-duration:.1s}
+html body #home#home .dashboard-nav button.selected:active img.nav-icon{transform:translateY(-22px) scale(.88);transition-duration:.1s}
+@media(max-width:360px){html body #home#home .dashboard-nav button.selected:active img.nav-icon{transform:translateY(-20px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){html body #home#home .dashboard-nav .nav-bump,html body #home#home .dashboard-nav button img.nav-icon,html body #home#home .dashboard-nav button .nav-label{transition:none}}
+
+/* The bump travels by transform (the compositor moves it, no layout per frame). Its curved joins fade in and out
+   instead of popping, and the icon and label changes ride on the same curve. */
+html body #home#home .dashboard-nav .nav-bump{left:12.5%;transform:translate3d(calc(var(--i,2) * var(--step,0px)),0,0);transition:transform var(--glide);will-change:transform}
+html body #home#home .dashboard-nav .nav-bump:before,html body #home#home .dashboard-nav .nav-bump:after{display:block!important;transition:opacity .2s ease}
+html body #home#home .dashboard-nav:not(:has(button:nth-of-type(n+2).selected)) .nav-bump:before{opacity:0}
+html body #home#home .dashboard-nav:has(button:nth-of-type(4).selected) .nav-bump:after{opacity:0}
+html body #home#home .dashboard-nav button img.nav-icon{will-change:transform}
+@media(prefers-reduced-motion:reduce){html body #home#home .dashboard-nav .nav-bump{transition:none}}

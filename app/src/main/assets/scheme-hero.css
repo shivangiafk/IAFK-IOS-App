@@ -1,0 +1,19 @@
+/* Scheme Details hero: one glass card with the shared fund medallion, the name and the category. */
+#schemeDetailsPage .scheme-hero{display:grid!important;grid-template-columns:60px minmax(0,1fr)!important;align-items:center!important;column-gap:16px!important;min-height:0!important;height:auto!important;margin:16px 0 8px!important;padding:18px 18px 18px 16px!important;border:1px solid #f3c64a38!important;border-radius:20px!important;overflow:hidden;position:relative;background:linear-gradient(135deg,#ffe6a01c 0%,#ffe6a008 48%,#ffe6a012 100%)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:inset 0 1px 0 #ffeeb83d,inset 0 -1px 0 #00000066,0 16px 30px -20px #000!important}
+#schemeDetailsPage .scheme-hero:before{content:"";position:absolute;inset:0 0 auto 0;height:48%;background:linear-gradient(180deg,#ffeab81c,#ffeab800);pointer-events:none}
+#schemeDetailsPage .scheme-hero:after{display:none!important}
+#schemeDetailsPage .scheme-hero-divider,#schemeDetailsPage #schemeHeroMotif{display:none!important}
+#schemeDetailsPage .scheme-hero #schemeDetailArt{content:url("wl-fund-icon.svg");width:60px!important;height:60px!important;max-width:none;object-fit:contain;filter:drop-shadow(0 8px 12px #000a) drop-shadow(0 0 16px #eeb62c55)!important;mix-blend-mode:normal!important}
+#schemeDetailsPage .scheme-hero-copy{display:flex!important;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;padding:0!important;border:0!important}
+#schemeDetailsPage .scheme-hero-copy h2{margin:0!important;color:#fff;font-size:clamp(17px,5vw,19px)!important;font-weight:700!important;line-height:1.25!important;letter-spacing:-.01em;overflow-wrap:anywhere}
+#schemeDetailsPage .scheme-hero-copy p{margin:0!important}
+/* Icon and name sit side by side: older rules placed the copy in a third column, which left an uneven gap.
+   Same 18px before the icon, between icon and name, and after the name. */
+#schemeDetailsPage .scheme-hero{padding:18px!important;column-gap:18px!important}
+#schemeDetailsPage .scheme-hero #schemeDetailArt{grid-column:1!important;grid-row:1!important;margin:0!important}
+#schemeDetailsPage .scheme-hero .scheme-hero-copy{grid-column:2!important;grid-row:1!important;margin:0!important}
+/* Similar Funds rows are schemes too: same round icon, same even spacing. */
+#schemeDetailsPage .scheme-similar-row{display:grid!important;grid-template-columns:34px minmax(0,1fr) auto!important;align-items:center!important;column-gap:12px!important;padding-left:12px!important;padding-top:7px!important;padding-bottom:7px!important}
+#schemeDetailsPage .scheme-similar-row img{content:url("wl-fund-icon.svg");grid-column:1;width:34px!important;height:34px!important;margin:0!important;object-fit:contain;filter:drop-shadow(0 5px 7px #000a)!important}
+#schemeDetailsPage .scheme-similar-row span{grid-column:2;margin:0!important;padding:0!important;text-align:left}
+#schemeDetailsPage .scheme-similar-row b{grid-column:3}

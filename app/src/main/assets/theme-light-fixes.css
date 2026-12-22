@@ -1,0 +1,131 @@
+/* hand adjustments to the light theme: artwork drawn on black keeps its black as a rounded tile */
+html.theme-light img.nav-icon{border-radius:13px}
+html.theme-light img[src*="for-you-icons/tools/all-mutual-funds"],html.theme-light img[src*="for-you-icons/sips/"],html.theme-light img[src*="for-you-icons/watchlist/"]{border-radius:9px}
+/* artwork cut out of its black: light/ holds the same pictures on transparent, and the screen/lighten blends (which only hide black) are switched off */
+html.theme-light img[src$="sip-calculator-3d.png"]{content:url("light/sip-calculator-3d.png")}
+html.theme-light img[src$="swp-calculator-3d.png"]{content:url("light/swp-calculator-3d.png")}
+html.theme-light img[src$="stp-calculator-3d.png"]{content:url("light/stp-calculator-3d.png")}
+html.theme-light img[src="sip-hero.webp"]{content:url("light/sip-hero.png")}
+html.theme-light img[src="swp-hero.webp"]{content:url("light/swp-hero.png")}
+html.theme-light img[src="stp-hero.webp"]{content:url("light/stp-hero.png")}
+html.theme-light img[src="sipcalc-hero.webp"]{content:url("light/sipcalc-hero.png")}
+html.theme-light #forYouPage .tool-art,html.theme-light #flowPage .sc-hero img,html.theme-light #flowPage .sc .swp-art img{mix-blend-mode:normal!important}
+/* dark tiles and pills drawn as pictures keep their light-on-dark text */
+html.theme-light #schemeDetailsPage .scheme-top-btn img{border-radius:11px}
+html.theme-light .buy-bar .buy-button,html.theme-light .buy-bar .buy-button span{color:#fff!important}
+html.theme-light .buy-bar .buy-button svg{stroke:#ffc414!important}
+/* "screen" blending only hides black, which a white page does not have */
+html.theme-light #searchPage .sr-tile img,html.theme-light #searchPage .fund-search-results img.fsr-badge[src^="for-you-icons"]{mix-blend-mode:normal!important;filter:none!important}
+html.theme-light .pf-art{mix-blend-mode:normal!important}
+/* the golden edge light is drawn as glow on black, which a white page swallows: light/ holds the same swooshes as deep gold on transparent */
+html.theme-light img.rp-flare,html.theme-light img.pr-flare,html.theme-light img.sr-flare,html.theme-light img.hr-swoosh-top{content:url("light/highreturn-top.svg");mix-blend-mode:normal!important;opacity:1!important}
+html.theme-light img.hr-swoosh-bottom{content:url("light/highreturn-bottom.svg");mix-blend-mode:normal!important;background:linear-gradient(180deg,#fff0,#fff 20px)!important}
+html.theme-light #flowPage::before{background-image:url("light/highreturn-top.svg")!important;mix-blend-mode:normal!important}
+html.theme-light #flowPage::after,html.theme-light #watchlistDialog .watchlist-dialog-card::after{background-image:url("light/highreturn-bottom.svg")!important;mix-blend-mode:normal!important}
+/* Holdings and SIP cards: a lit gold edge with a travelling light that shows on white (deep gold on a soft gold rim, bright halo behind) */
+html.theme-light .pf-aura::before{box-shadow:0 0 38px 8px rgba(236,172,36,0.55)}
+html.theme-light .pf-aura::after{background:conic-gradient(from var(--pf-a),#0000 0deg,#0000 70deg,#f2b73a 132deg,#ffc933 160deg,#0000 176deg,#0000 250deg,#f2b73a 312deg,#ffc933 340deg,#0000 356deg);filter:blur(10px);opacity:1}
+html.theme-light .pf-aura .pf-card{background:radial-gradient(90% 70% at 100% 0%,#ffefc2 0%,#fff9ea 40%,#fffefb 76%) padding-box,conic-gradient(from var(--pf-a),#e8cf8a 0deg,#e0bd62 80deg,#c9962a 128deg,#a8720a 154deg,#8a5a00 163deg,#e8cf8a 176deg,#e0bd62 260deg,#c9962a 308deg,#a8720a 334deg,#8a5a00 343deg,#e8cf8a 356deg) border-box}
+html.theme-light .pf-aura .sip-total-card{background:radial-gradient(120% 95% at 88% 12%,#ffefc2 0%,#fff9ea 38%,#fffefb 72%) padding-box,conic-gradient(from var(--pf-a),#e8cf8a 0deg,#e0bd62 80deg,#c9962a 128deg,#a8720a 154deg,#8a5a00 163deg,#e8cf8a 176deg,#e0bd62 260deg,#c9962a 308deg,#a8720a 334deg,#8a5a00 343deg,#e8cf8a 356deg) border-box}
+html.theme-light .pf-aura .pf-card::after,html.theme-light .pf-aura .sip-total-card::after{background:linear-gradient(90deg,#ffd45a00,#ffd45a55,#ffd45a00)}
+/* stronger travelling light on white: a wide amber comet that hugs the rim, with its glow spilling outside the card */
+html.theme-light .pf-aura::after{inset:-6px;background:conic-gradient(from var(--pf-a),#0000 0deg,#0000 55deg,#f7c04a 105deg,#ee9f10 148deg,#c97a00 166deg,#0000 182deg,#0000 235deg,#f7c04a 285deg,#ee9f10 328deg,#c97a00 346deg,#0000 360deg);filter:blur(7px);opacity:1}
+html.theme-light .pf-aura .pf-card,html.theme-light .pf-aura .sip-total-card{border-width:2px}
+/* the hero cards get a soft amber halo so the travelling light on their rim reads on white */
+html.theme-light #reportsPage .rp-hero,html.theme-light #profilePage .pr-hero,html.theme-light #flowPage .od-hero,html.theme-light #searchPage .sr-hero{box-shadow:0 0 22px -2px rgba(236,172,36,0.5)}
+/* footer icons sit straight on the page: the same icons cut out of their black tile */
+html.theme-light img.nav-icon{border-radius:0}
+html.theme-light img.nav-icon[src$="nav-dark-explore.png"]{content:url("light/nav-explore.png")}
+html.theme-light img.nav-icon[src$="nav-dark-watchlist.png"]{content:url("light/nav-watchlist.png")}
+html.theme-light img.nav-icon[src$="nav-dark-portfolio.png"]{content:url("light/nav-portfolio.png")}
+html.theme-light img.nav-icon[src$="nav-dark-sips.png"]{content:url("light/nav-sips.png")}
+/* the sign-in, setup and lock screens stay black edge to edge, including behind them */
+html.theme-light body:not(.dashboard-theme),html.theme-light:has(body:not(.dashboard-theme)),html.theme-light .device:not(.dashboard-mode),html.theme-light .device:not(.dashboard-mode) .app-content{background:#000!important}
+/* 1D Returns chip: the arrows sit directly on the chip, no black tile */
+html.theme-light #watchlistPage .watchlist-period img{content:url("light/sort-period.png");border-radius:0!important;background:none!important}
+
+/* Bottom menu: floating pill, light */
+html.theme-light body #home.dashboard>.dashboard-nav{background:transparent!important}
+html.theme-light body #home .dashboard-nav .nav-bar{--pill:#fffdf8;--edge:#d9ab38;filter:drop-shadow(0 0 .6px var(--edge)) drop-shadow(0 0 .6px var(--edge)) drop-shadow(0 14px 12px rgba(61,43,10,.2))}
+html.theme-light body #home .dashboard-nav .nav-bump i{background:linear-gradient(180deg,#fff6dc,#f6e7bd);box-shadow:inset 0 0 0 1px #d4a42699,inset 0 1px 0 #fff,0 6px 10px -4px rgba(61,43,10,.28)}
+html.theme-light body #home .dashboard-nav button img.nav-icon{opacity:.9}
+html.theme-light body #home .dashboard-nav button.selected img.nav-icon{opacity:1}
+html.theme-light body #home .dashboard-nav button .nav-label{color:#5b4f36}
+html.theme-light body #home .dashboard-nav button.selected .nav-label{color:#957804!important}
+
+/* Profile name, light: deeper gold so it reads clearly on the cream card */
+html.theme-light #profilePage .profile-name .pr-first{background:linear-gradient(105deg,#74500a 0%,#9a6c0c 28%,#b8830f 48%,#8a5f0a 72%,#74500a 100%) 0 0/220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;filter:none!important}
+
+/* Tap light on the cream theme: a deeper gold band so it shows */
+html.theme-light .pt-ripple::before{background:linear-gradient(100deg,#d4a42600 0,#d4a42626 38%,#c18f1c47 50%,#d4a42626 62%,#d4a42600 100%)!important}
+
+/* Bottom menu labels on cream: darker ink for reading, deep gold for the selected tab */
+html.theme-light body #home .dashboard-nav button .nav-label{color:#41361f!important}
+html.theme-light body #home .dashboard-nav button.selected .nav-label{color:#7a5800!important}
+
+/* Empty cart: the illustration is drawn on black, so on the light theme it sits as a rounded black tile */
+html.theme-light #flowPage .cart-empty .cart-empty-art{mix-blend-mode:normal;width:100%;margin:0 0 16px;border-radius:28px;background:#000;overflow:hidden}
+
+/* Empty watchlist: the gold bookmark sits on a black tile so its light stays rich */
+html.theme-light #watchlistPage .wl-art{mix-blend-mode:normal;border-radius:28px;background:#000;overflow:hidden;margin:0 0 14px;width:100%}
+html.theme-light #watchlistPage .watchlist-empty p{color:#625335}
+
+/* Invest more: the coin art keeps its black stage so the gold stays rich */
+html.theme-light #flowPage .im-choice{background:linear-gradient(160deg,#fffefa,#f6f0de 70%)!important;border-color:#e0cf9c!important;box-shadow:inset 0 1px 0 #fff,0 10px 22px #6b531a1f!important}
+html.theme-light #flowPage .im-fund{border-bottom-color:#e6dcc0}
+html.theme-light #flowPage .im-fund-copy strong,html.theme-light #flowPage .im-copy strong{color:#201a0c}
+html.theme-light #flowPage .im-fund-copy small,html.theme-light #flowPage .im-copy small,html.theme-light #flowPage .im-ask{color:#625335}
+
+/* Pill switches in light: pale sunk track when off, the same gold when on */
+html.theme-light body div.flow#flowPage .st-switch{background:#eee8d8;box-shadow:inset 0 0 0 1.5px #c3b48a,inset 0 2px 4px #3d2b0a1f}
+html.theme-light body div.flow#flowPage .st-switch:after{background:linear-gradient(#8a7a50,#8a7a50) center/10px 2px no-repeat,#fff;box-shadow:inset 0 0 0 1.5px #a89768,0 2px 4px #3d2b0a33}
+html.theme-light body div.flow#flowPage .st-row[aria-checked="true"] .st-switch{background:linear-gradient(180deg,#ffdf70,#cf9418);box-shadow:inset 0 1px 3px #7a520955}
+html.theme-light body div.flow#flowPage .st-row[aria-checked="true"] .st-switch:after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4705' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.4 3.4L17.2 9'/%3E%3C/svg%3E") center/100% no-repeat,#fffaea;box-shadow:0 2px 5px #5a3c0466}
+
+html.theme-light body .pc-seg.gl>.gl-pill{background:#fbefc4}
+
+/* SIP schedule console in light */
+html.theme-light body #flowPage .flow-body>.ot .ot-wheels.ot-freq,html.theme-light body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate{background:linear-gradient(180deg,#fff,#fbf8ef);box-shadow:inset 0 0 0 1px #e2d7b4,0 10px 20px -16px #5a47104d}
+html.theme-light body #flowPage .flow-body>.ot .ot-wheels.ot-freq::after{background:#e8b92a1c;box-shadow:inset 0 1px 0 #c79a1e99,inset 0 -1px 0 #c79a1e66}
+html.theme-light body #flowPage .ot .drum+.drum::before{background:linear-gradient(180deg,#0000,#c9b36a66 30% 70%,#0000)}
+html.theme-light body #flowPage .ot .drum-label,html.theme-light body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-folio-label,html.theme-light body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-first{color:#6f6750}
+html.theme-light body #flowPage .ot .drum-row{color:#6f6750}
+html.theme-light body #flowPage .ot .drum-row.on{color:#1d1703}
+html.theme-light body #flowPage .ot .drum-row.blank.on{color:#5d553d}
+html.theme-light body #flowPage .ot .drum.need .drum-label,html.theme-light body #flowPage .ot .drum.need .drum-row.on{color:#b3261e}
+html.theme-light body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate .ot-pick-ico{background:#e8b92a26;color:#7a5a08}
+html.theme-light body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate .ot-pick-copy small{color:#6f6750}
+html.theme-light body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate .ot-pick-copy strong{color:#1d1703}
+html.theme-light body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate.empty .ot-pick-copy strong{color:#7a5a08}
+html.theme-light body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate.need{box-shadow:inset 0 0 0 1px #c0392b}
+
+/* swipe keys keep their gold and ruby in light, with warm lips instead of black shadows */
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-under .sw-btn.sw-once{background:linear-gradient(180deg,#fffaf0,#f6e6b4);box-shadow:inset 0 0 0 1px #d9b85a,0 4px 0 #c9a54a,0 8px 12px -6px #5a471066}
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-under .sw-btn.sw-sip{background:linear-gradient(180deg,#ffe9a3 0%,#f3c23c 52%,#dba019 100%);box-shadow:inset 0 0 0 1px #fff1bd,0 4px 0 #a8770f,0 8px 12px -6px #5a471066}
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-under .sw-btn.sw-del{background:linear-gradient(180deg,#e8635a 0%,#bd3229 52%,#9c2019 100%);box-shadow:inset 0 0 0 1px #ffb1aa,0 4px 0 #7a1712,0 8px 12px -6px #7a171266}
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-under .sw-sip .sw-disc{background:radial-gradient(circle at 35% 28%,#5a4716,#241a04 62%,#0e0a01);box-shadow:0 3px 6px #5c3f0455}
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-under .sw-once .sw-disc{background:radial-gradient(circle at 35% 28%,#fff3c4,#f0bd35 52%,#b07f12);box-shadow:0 3px 6px #5a471055}
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-under .sw-del .sw-disc{background:radial-gradient(circle at 35% 28%,#fff,#ffd9d5 45%,#e48d85);box-shadow:0 3px 6px #3d060455}
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-under .sw-sip::before{background:linear-gradient(180deg,#ffffffb3,#fff0)}
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-under .sw-del::before{background:linear-gradient(180deg,#ffffff4d,#fff0)}
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-under .sw-once::before{background:linear-gradient(180deg,#ffffffe6,#fff0)}
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-under .sw-btn.sw-sip .sw-disc,html.theme-light body :is(#watchlistPage,.tu-stage) .sw-under .sw-btn.sw-sip svg{color:#ffd861!important}
+
+/* watchlist tips in light */
+html.theme-light .tu{background:#2a21108c}
+html.theme-light .tu .tu-card{background:linear-gradient(180deg,#fff8e6,#fff 46%);box-shadow:inset 0 0 0 1px #ecdcae,0 30px 60px -20px #3a2c0880}
+html.theme-light .tu h2,html.theme-light .tu .tu-row span b{color:#1d1703}
+html.theme-light .tu p,html.theme-light .tu .tu-kicker,html.theme-light .tu .tu-row small{color:#6f6750}
+html.theme-light .tu .tu-stage{background:#f3eee0;box-shadow:inset 0 3px 8px #5a47102e}
+html.theme-light .tu .tu-row{background:#fff;box-shadow:inset 0 0 0 1px #ecdcae,0 8px 14px -10px #5a4710aa}
+html.theme-light .tu .tu-row em{background:#e8f8ee;box-shadow:inset 0 0 0 1px #8fd3a9;color:#137a41}
+html.theme-light .tu .tu-row em.down{background:#fdeceb;box-shadow:inset 0 0 0 1px #eeaaa6;color:#b3261e}
+html.theme-light .tu .tu-row .tu-ret small b{color:#137a41}
+html.theme-light .tu .tu-dots i{background:#ddd3b8}
+html.theme-light .tu .tu-dots i.on{background:#d9a529}
+html.theme-light .tu .tu-actions .tu-skip{background:linear-gradient(180deg,#fff,#efe9da);color:#2a2313;box-shadow:inset 0 0 0 1px #ded5bc,0 4px 0 #cfc5a8}
+html.theme-light .tu .tu-actions .tu-go{background:linear-gradient(180deg,#ffe9a3 0%,#f3c23c 52%,#dba019 100%);color:#2a1c02;box-shadow:inset 0 1px 0 #fff6cf,0 4px 0 #a8770f}
+
+/* The paused SIPs scene keeps its night stage in light, as the basket and watchlist scenes do. */
+html.theme-light #sipsPage .sip-paused-art{mix-blend-mode:normal;margin:0 auto 14px;border-radius:28px;background:#000;overflow:hidden}
+html.theme-light #sipsPage .sip-paused-text{color:#53462d}

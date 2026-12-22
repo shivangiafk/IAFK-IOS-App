@@ -1,0 +1,7 @@
+/* Keeps the footer at the bottom of the screen, including when a tab has little content. */
+/* The header and tab content are deliberately left as they are. */
+#home.dashboard.active{flex-direction:column}
+#home.dashboard>.dashboard-nav{flex:0 0 auto!important;position:sticky!important;bottom:0!important;width:100%;margin-top:auto!important}
+/* A scrollbar on longer tabs narrowed the footer, so Watchlist (no scrollbar) looked different. */
+#home.dashboard{scrollbar-width:none}
+#home.dashboard::-webkit-scrollbar{display:none}

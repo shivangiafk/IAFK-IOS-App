@@ -1,0 +1,17 @@
+/* A fund house's logo where a scheme icon used to be: always a flat, crisp white circle. */
+img.amc-logo{object-fit:contain!important;padding:3px!important;box-sizing:border-box!important;border-radius:50%!important;background:#fff!important;filter:none!important;box-shadow:0 0 0 1px #ffffff1f,0 6px 14px -6px #000c!important;mix-blend-mode:normal!important;overflow:hidden}
+.amc-logo.amc-back{background-size:contain!important;background-origin:content-box!important;padding:3px!important;box-sizing:border-box!important;background-color:#fff!important;background-position:center!important;background-repeat:no-repeat!important;border-radius:50%!important;box-shadow:0 0 0 1px #ffffff1f,0 6px 14px -6px #000c!important;filter:none!important}
+.amc-mark{flex:none;width:40px;height:40px;pointer-events:none}
+.pf-fund.has-amc{display:flex!important;align-items:center;gap:12px}
+.pf-fund.has-amc .pf-fund-info{flex:1;min-width:0}
+.sip-card.has-amc{display:flex!important;align-items:center;gap:12px;text-align:left}
+.sip-card.has-amc .sip-card-copy{flex:1;min-width:0}
+.sip-card.has-amc .amc-mark{width:36px;height:36px}
+.scheme-chart-icon.amc-logo,.investment-hero-art.amc-logo{padding:8px!important}
+/* Logos that are already a full-bleed colour square fill the circle. */
+img.amc-logo.amc-full,.amc-logo.amc-back.amc-full{padding:0!important;object-fit:cover!important;background-size:cover!important}
+/* Some screens set their icon with a style rule that wins over the picture itself; this hands the picture back. */
+html body img.amc-logo.amc-logo.amc-logo,html body #schemeDetailArt.amc-logo.amc-logo{content:normal!important;filter:none!important;background:#fff!important}
+/* Every tile is square so the circle is true. */
+html body .wl-pick-badge.amc-logo{width:40px!important;height:40px!important}
+html body #schemeDetailsPage .scheme-hero #schemeDetailArt.amc-logo{width:60px!important;height:60px!important}

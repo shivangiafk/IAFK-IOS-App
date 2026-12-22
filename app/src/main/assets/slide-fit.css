@@ -1,0 +1,9 @@
+/* Keep "Slide to invest" on screen. The payment pages are sized from the space that is really visible (not from vh,
+   which on a phone browser includes the area behind the address bar): the keypad gives up height first, the slider
+   never moves and the page never scrolls. */
+html body #flowPage .flow-body:has(>.ot){min-height:0!important;overflow:hidden!important}
+html body #flowPage .flow-body>.ot{min-height:0!important;height:100%;flex:1 1 0}
+html body #flowPage .flow-body>.ot>.ot-keys{flex-shrink:1000!important;min-height:0!important;overflow:hidden;grid-auto-rows:minmax(0,auto)}
+html body #flowPage .flow-body>.ot>.ot-keys .ot-key{min-height:0!important;max-height:100%}
+html body #flowPage .flow-body>.ot>.ot-foot{flex:0 0 auto!important;padding-bottom:max(14px,env(safe-area-inset-bottom))!important}
+html body #flowPage .ot-foot .ot-slide{width:min(100%,360px,33vh);width:min(100%,360px,33dvh)}

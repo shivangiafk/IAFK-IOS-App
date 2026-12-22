@@ -1,0 +1,28 @@
+name: iPhone build
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the Xcode project
+        run: |
+          brew install xcodegen
+          cd ios
+          xcodegen
+      - name: Build for iPhone (unsigned; Sideloadly signs it with your Apple ID)
+        run: |
+          cd ios
+          xcodebuild -project InvestAajForKal.xcodeproj -scheme InvestAajForKal \
+            -sdk iphoneos -configuration Release -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Pack the iPhone file (.ipa)
+        run: |
+          mkdir Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/InvestAajForKal.app Payload/
+          zip -qr InvestAajForKal.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InvestAajForKal-ipa
+          path: InvestAajForKal.ipa

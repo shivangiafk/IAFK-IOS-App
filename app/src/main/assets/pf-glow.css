@@ -1,0 +1,23 @@
+/* Holdings card: a point of light travels round the gold edge, its glow spilling out behind the card. */
+@property --pf-a{syntax:"<angle>";inherits:true;initial-value:0deg}
+@keyframes pfOrbit{to{--pf-a:360deg}}
+@keyframes pfBreathe{0%,100%{opacity:.45}50%{opacity:.8}}
+@keyframes pfSheen{0%,62%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(360%) skewX(-18deg)}}
+
+.pf-aura{position:relative;isolation:isolate;flex:none;animation:pfOrbit 5s linear infinite}
+/* soft gold glow behind the whole card */
+.pf-aura::before{content:"";position:absolute;inset:6px 4px;z-index:-1;border-radius:26px;box-shadow:0 0 34px 6px #e8ab2480;animation:pfBreathe 4s ease-in-out infinite;pointer-events:none}
+/* the travelling light, blurred, behind the edge: two of them on opposite sides */
+.pf-aura::after{content:"";position:absolute;inset:-4px;z-index:-1;border-radius:28px;background:conic-gradient(from var(--pf-a),#0000 0deg,#0000 80deg,#f2b73a 140deg,#fff2c2 162deg,#0000 172deg,#0000 260deg,#f2b73a 320deg,#fff2c2 342deg,#0000 352deg);filter:blur(11px);pointer-events:none}
+/* the crisp light on the border itself */
+.pf-aura .pf-card{border-width:2px;background:radial-gradient(90% 70% at 100% 0%,#6a4d10 0%,#2c2008 38%,#100c05 72%) padding-box,conic-gradient(from var(--pf-a),#6b4f14 0deg,#7a5a16 80deg,#d9a92c 128deg,#ffe28a 154deg,#fff 163deg,#6b4f14 172deg,#7a5a16 260deg,#d9a92c 308deg,#ffe28a 334deg,#fff 343deg,#6b4f14 352deg) border-box}
+/* a sheen that crosses the face now and then */
+.pf-aura .pf-card::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,#ffe6a000,#ffe6a021,#ffe6a000);transform:translateX(-160%) skewX(-18deg);animation:pfSheen 6s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.pf-aura,.pf-aura::before,.pf-aura .pf-card::after{animation:none}.pf-aura .pf-card::after{display:none}}
+
+/* The same light on the Monthly SIP card, fitted to its smaller corner radius. */
+.pf-aura.sip-aura::before{border-radius:20px}
+.pf-aura.sip-aura::after{border-radius:20px}
+.pf-aura .sip-total-card{position:relative;border:2px solid transparent;background:radial-gradient(120% 95% at 88% 12%,#5a4210 0%,#2a1f08 36%,#120e06 68%,#0d0b06 100%) padding-box,conic-gradient(from var(--pf-a),#6b4f14 0deg,#7a5a16 80deg,#d9a92c 128deg,#ffe28a 154deg,#fff 163deg,#6b4f14 172deg,#7a5a16 260deg,#d9a92c 308deg,#ffe28a 334deg,#fff 343deg,#6b4f14 352deg) border-box}
+.pf-aura .sip-total-card::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,#ffe6a000,#ffe6a021,#ffe6a000);transform:translateX(-160%) skewX(-18deg);animation:pfSheen 6s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.pf-aura .sip-total-card::after{display:none}}

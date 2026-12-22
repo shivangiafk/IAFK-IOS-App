@@ -1,0 +1,57 @@
+/* The SIP payment screen. One rhythm from top to bottom: 16px sides, the same gap between sections,
+   and the keypad takes whatever height is left. The schedule is one console: picker wheels sharing a gold
+   selection band, then the mandate pill. */
+html body #flowPage .flow-body>.ot:has(.ot-wheels){--gap:clamp(8px,1.5vh,14px);--row:clamp(22px,3.65vh,32px);--head:18px;--pad:8px}
+html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-top{gap:8px;padding:4px 16px 0;margin:0}
+html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-error{min-height:14px;height:14px;margin:-2px 0 0;line-height:14px}
+html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-when{margin:2px 16px 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-folio{margin:var(--gap) 16px 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-folio-label{margin:0 0 8px;color:#a89f88;font-size:12px;font-weight:600;line-height:15px}
+html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-fcard{min-height:46px;padding-top:5px;padding-bottom:6px}
+html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-keys{display:grid;flex:1 1 0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));min-height:0;margin:var(--gap) 0 0;padding:0 16px}
+html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-keys .ot-key{height:auto;min-height:0;font-size:clamp(21px,3.1vh,26px)}
+html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-foot{margin:0;padding:4px 14px 6px}
+
+/* the console */
+html body #flowPage .flow-body>.ot .ot-wheels.ot-freq{position:relative;display:flex;gap:0;width:100%;margin:0;padding:var(--pad) 6px 4px;border:0;border-radius:20px;isolation:isolate;background:linear-gradient(180deg,#15130e,#0c0b08);box-shadow:inset 0 0 0 1px #ffd8611f,inset 0 1px 0 #ffffff0d,0 10px 22px -14px #000}
+/* one selection band across every wheel */
+html body #flowPage .flow-body>.ot .ot-wheels.ot-freq::after{content:"";position:absolute;z-index:-1;left:8px;right:8px;top:calc(var(--pad) + var(--head) + var(--row));height:var(--row);border-radius:10px;background:linear-gradient(180deg,#ffdc6e1f,#ffdc6e0d);box-shadow:inset 0 1px 0 #ffdc6e73,inset 0 -1px 0 #ffdc6e40}
+html body #flowPage .ot .drum{position:relative;display:flex;flex:1.2 1 0;flex-direction:column;min-width:0}
+html body #flowPage .ot .drum.drum-date{flex:1 1 0}
+html body #flowPage .ot .drum[hidden]{display:none}
+html body #flowPage .ot .drum+.drum::before{content:"";position:absolute;left:0;top:calc(var(--head) + 6px);bottom:6px;width:1px;background:linear-gradient(180deg,#0000,#ffd86126 30% 70%,#0000)}
+html body #flowPage .ot .drum-label{height:var(--head);color:#a89f88;font-size:12px;font-weight:600;line-height:15px;text-align:center;white-space:nowrap}
+html body #flowPage .ot .drum-case{position:relative;height:calc(var(--row) * 3);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#0000 0,#000 22%,#000 78%,#0000 100%);mask-image:linear-gradient(180deg,#0000 0,#000 22%,#000 78%,#0000 100%)}
+html body #flowPage .ot .drum-face{position:relative;height:100%;touch-action:none;cursor:grab;outline:0;user-select:none}
+html body #flowPage .ot .drum-face:active{cursor:grabbing}
+html body #flowPage .ot .drum:has(.drum-face:focus-visible) .drum-label{color:#ffd861}
+html body #flowPage .ot .drum-row{position:absolute;left:0;right:0;top:var(--row);display:flex;height:var(--row);align-items:center;justify-content:center;color:#b3aa93;font-size:14px;font-weight:500;letter-spacing:.005em;white-space:nowrap;font-variant-numeric:tabular-nums;backface-visibility:hidden;transition:color .16s ease}
+html body #flowPage .ot .drum-row.on{color:#fbf5e4;font-size:16px;font-weight:600}
+html body #flowPage .ot .drum-row.blank.on{color:#cbbf9d;font-weight:500}
+html body #flowPage .ot .drum.set .drum-row.on{animation:drumSet .42s cubic-bezier(.3,.7,.2,1)}
+@keyframes drumSet{0%{scale:1}35%{scale:1.14;color:#ffe08a}100%{scale:1}}
+html body #flowPage .ot .drum.locked .drum-face{cursor:default}
+html body #flowPage .ot .drum.need .drum-label{color:#ff9d8f}
+html body #flowPage .ot .drum.need .drum-case{animation:ot-need .34s}
+html body #flowPage .ot .drum.need .drum-row.on{color:#ff9d8f}
+
+/* the mandate: one pill from edge to edge, label on the left and the chosen account on the right */
+html body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate{display:flex;flex-direction:row;width:100%;height:clamp(36px,5.4vh,46px);min-height:0;margin:var(--gap) 0 0;padding:0 16px 0 6px;gap:12px;align-items:center;border:0;border-radius:999px;background:linear-gradient(180deg,#15130e,#0c0b08);box-shadow:inset 0 0 0 1px #ffd8611f,inset 0 1px 0 #ffffff0d;text-align:left;transition:scale .18s cubic-bezier(.3,.7,.2,1),box-shadow .2s}
+html body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate:active{scale:.98}
+html body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate .ot-pick-ico{width:clamp(28px,4.4vh,36px);height:clamp(28px,4.4vh,36px);border-radius:999px;background:#ffd8611a;color:#ffd861;box-shadow:none}
+html body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate .ot-pick-copy{flex:1;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+html body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate .ot-pick-copy small{color:#a89f88;font-size:13px;font-weight:500}
+html body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate .ot-pick-copy strong{color:#fbf5e4;font-size:14px;font-weight:600}
+html body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate.empty .ot-pick-copy strong{color:#ffd861}
+html body #flowPage .flow-body>.ot .ot-when .ot-pick.ot-pick-mandate.need{background:#ff8a7a14;box-shadow:inset 0 0 0 1px #ff8a7a}
+html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-first{margin:6px 0 0;color:#a89f88;font-size:12px;line-height:15px;text-align:center}
+@media(max-height:700px){
+  html body #flowPage .flow-body>.ot:has(.ot-wheels){--head:15px;--pad:5px;--row:clamp(21px,3.5vh,26px)}
+  html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-folio-label,html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-first{display:none}
+  html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-fcard{min-height:44px}
+  html body #flowPage .ot .drum-label{font-size:11px;line-height:12px}
+  html body #flowPage .ot .drum-row.on{font-size:14px}
+  html body #flowPage .ot .drum-row{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html body #flowPage .ot .drum .drum-row,html body #flowPage .ot .drum .drum-case{animation:none!important;transition:none}}
+html body #flowPage .flow-body>.ot:has(.ot-wheels) .ot-folio-label{margin-bottom:6px}

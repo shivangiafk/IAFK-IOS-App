@@ -1,0 +1,44 @@
+/* First launch: a short, plain page asking what the app may use. Sits under the opening logo and above the sign-in page. */
+#permGate{position:fixed;inset:0;z-index:4500;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:calc(28px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(90% 38% at 50% 0%,#2b1f09,#000 70%),#000;color:#fff}
+#permGate[hidden]{display:none}
+#permGate .pm-in{width:min(100%,420px);margin:auto 0;display:flex;flex-direction:column;gap:14px}
+#permGate .pm-logo{width:112px;height:auto;align-self:center;filter:drop-shadow(0 0 16px #e8ab2455)}
+#permGate h1{margin:4px 0 0;text-align:center;font-size:24px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+#permGate .pm-lead{margin:0 0 4px;text-align:center;color:#c9c0a6;font-size:14px;line-height:1.5;text-wrap:balance}
+#permGate .pm-card{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:center;padding:14px 16px;border:1px solid #3a2c0a;border-radius:20px;background:linear-gradient(180deg,#14100a,#0d0b06);transition:border-color .25s}
+#permGate .pm-card[data-state="allow"]{border-color:#7a5a16}
+#permGate .pm-ico{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:16px;background:#1d1608;box-shadow:inset 0 0 0 1px #4a3d1c}
+#permGate .pm-ico svg{width:22px;height:22px;fill:none!important;stroke:#f6cf5a!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#permGate .pm-card strong{font-size:15px;font-weight:600}
+#permGate .pm-card small{color:#a8a294;font-size:13px;line-height:1.4}
+#permGate .pm-pick{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;padding:4px;border-radius:12px;background:#080604}
+#permGate .pm-pick button{min-height:40px;margin:0;border:0;border-radius:9px;background:transparent;color:#bdb6a2;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,transform .18s cubic-bezier(.22,1,.36,1)}
+#permGate .pm-pick button:active{transform:scale(.97)}
+#permGate .pm-pick button[aria-pressed="true"].yes{background:linear-gradient(180deg,#ffe27a,#d89a1e);color:#1a1203}
+#permGate .pm-pick button[aria-pressed="true"].no{background:#2a2518;color:#fff}
+#permGate .pm-all{align-self:center;margin:2px 0 0;padding:8px 14px;border:0;background:none;color:#f6cf5a;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+#permGate .pm-go{min-height:52px;margin:0;border:0;border-radius:16px;background:linear-gradient(180deg,#ffe27a,#d89a1e);color:#1a1203;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:inset 0 1px #fff8,0 10px 22px -10px #e8ab24aa;transition:transform .18s cubic-bezier(.22,1,.36,1)}
+#permGate .pm-go:active{transform:scale(.98)}
+#permGate .pm-foot{margin:0;text-align:center;color:#8e8878;font-size:12px;line-height:1.5}
+#permGate :focus-visible{outline:2px solid #ffd84d;outline-offset:2px}
+#permGate .pm-in>*{animation:pmIn .55s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 70ms + 2.6s)}
+#permGate.pm-ready .pm-in>*{animation-delay:calc(var(--i,0) * 70ms)}
+#permGate.pm-out{opacity:0;translate:0 -12px;transition:opacity .35s ease-out,translate .4s cubic-bezier(.22,1,.36,1)}
+@keyframes pmIn{from{opacity:0;translate:0 14px}}
+@media(prefers-reduced-motion:reduce){#permGate .pm-in>*{animation:none}#permGate.pm-out{transition:none}}
+/* Fits one phone screen without scrolling. */
+#permGate .pm-in{gap:10px}
+#permGate .pm-logo{width:88px}
+#permGate h1{font-size:22px}
+#permGate .pm-lead{font-size:14px;margin-bottom:2px}
+#permGate .pm-card{padding:11px 14px}
+#permGate .pm-pick{margin-top:6px}
+#permGate .pm-pick button{min-height:36px}
+@media(max-height:700px){#permGate .pm-logo{display:none}#permGate .pm-lead{display:none}#permGate .pm-card small{display:none}#permGate{padding-top:calc(16px + env(safe-area-inset-top))}}
+
+/* Continue waits until every permission has an answer; a tap meanwhile points at the open ones */
+#permGate .pm-go[aria-disabled="true"]{background:#1a1710;color:#a8a294;box-shadow:inset 0 0 0 1px #3a2c0a;cursor:default}
+#permGate .pm-card.pm-nudge{animation:pmNudge .5s cubic-bezier(.22,1,.36,1)}
+@keyframes pmNudge{0%,100%{translate:0 0}20%{translate:-6px 0}45%{translate:5px 0}70%{translate:-3px 0}}
+#permGate .pm-card[data-state=""].pm-nudge{border-color:#eab52f}
+@media(prefers-reduced-motion:reduce){#permGate .pm-card.pm-nudge{animation:none}}

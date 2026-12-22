@@ -1,0 +1,28 @@
+/* Opening moment: the logo rises out of the dark, a gold light crosses it, a coin-ring pulses, then the sign-in page takes over. */
+#launchSplash{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;overflow:hidden;background:#000;pointer-events:none;transition:opacity .5s ease-out,scale .6s cubic-bezier(.22,1,.36,1)}
+#launchSplash.leaving{opacity:0;scale:1.06}
+#launchSplash .lsp-glow{position:absolute;left:50%;top:46%;width:130vmin;height:130vmin;margin:-65vmin 0 0 -65vmin;border-radius:50%;background:radial-gradient(closest-side,#e8ab2455,#b4780f1f 45%,#0000 72%);opacity:0;scale:.5;animation:lspGlow 2.6s .1s cubic-bezier(.22,1,.36,1) both}
+#launchSplash .lsp-ring{position:absolute;left:50%;top:46%;width:44vmin;height:44vmin;margin:-22vmin 0 0 -22vmin;border:1.5px solid #f2c24f;border-radius:50%;opacity:0;animation:lspRing 1.5s cubic-bezier(.16,1,.3,1) both}
+#launchSplash .lsp-ring.r2{animation-delay:.28s;border-color:#c98f1d}
+#launchSplash .lsp-ring.r1{animation-delay:.95s}
+#launchSplash .lsp-ring.r2{animation-delay:1.2s}
+#launchSplash .lsp-mark{position:relative;width:min(78vw,340px);aspect-ratio:3/2;margin-top:-6vh;opacity:0;translate:0 26px;scale:.86;animation:lspRise 1.15s .35s cubic-bezier(.22,1,.36,1) both}
+#launchSplash .lsp-mark img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 22px #e8ab2455)}
+#launchSplash .lsp-sheen{position:absolute;inset:0;-webkit-mask:url("Invest Aaj For Kal - Original Logo Transparent.webp") center/contain no-repeat;mask:url("Invest Aaj For Kal - Original Logo Transparent.webp") center/contain no-repeat;background:linear-gradient(100deg,#0000 35%,#fffbe8cc 48%,#fff6c4e6 50%,#fffbe8cc 52%,#0000 65%) -120% 0/60% 100% no-repeat;mix-blend-mode:screen;animation:lspSheen 1s 1.25s cubic-bezier(.45,0,.2,1) both}
+#launchSplash .lsp-spark{position:absolute;left:50%;top:46%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#ffe27a;box-shadow:0 0 8px 2px #ffd84d99;opacity:0;animation:lspSpark 1.3s cubic-bezier(.22,1,.36,1) both}
+#launchSplash .lsp-line{position:absolute;left:50%;bottom:calc(14vh + env(safe-area-inset-bottom));width:64px;height:2px;margin-left:-32px;border-radius:2px;background:#3a2c0a;overflow:hidden}
+#launchSplash .lsp-line:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffe27a,#d89a1e);scale:0 1;transform-origin:0 50%;animation:lspLoad 2.2s .3s cubic-bezier(.45,0,.2,1) both}
+@keyframes lspGlow{0%{opacity:0;scale:.5}45%{opacity:1}100%{opacity:.8;scale:1}}
+@keyframes lspRise{0%{opacity:0;translate:0 26px;scale:.86}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes lspSheen{to{background-position:220% 0}}
+@keyframes lspRing{0%{opacity:.9;scale:.35}100%{opacity:0;scale:2.1}}
+@keyframes lspSpark{0%{opacity:0;translate:0 0;scale:.4}25%{opacity:1}100%{opacity:0;translate:var(--x) var(--y);scale:1}}
+@keyframes lspLoad{to{scale:1 1}}
+/* The sign-in page below waits its turn, so its own entrance is seen rather than finished unseen. */
+html.splashing body>*:not(#launchSplash),html.splashing body>*:not(#launchSplash) *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+  #launchSplash .lsp-ring,#launchSplash .lsp-spark,#launchSplash .lsp-sheen,#launchSplash .lsp-glow{animation:none;opacity:0}
+  #launchSplash .lsp-mark{animation:lspFade .6s both;translate:none;scale:1}
+  @keyframes lspFade{from{opacity:0}to{opacity:1}}
+}
+html.pref-calm #launchSplash .lsp-ring,html.pref-calm #launchSplash .lsp-spark{display:none}

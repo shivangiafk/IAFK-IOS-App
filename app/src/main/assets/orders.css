@@ -1,0 +1,91 @@
+/* Orders: lit summary card, gold three-way switch, then cards built around the date and the amount. */
+#flowPage .od{display:flex;flex-direction:column;gap:18px;padding-top:4px}
+#flowPage .od>*{flex:none}
+#flowPage .od h3{margin:0;color:#fff;font-size:15px;line-height:1.35;font-weight:700;text-align:left}
+
+#flowPage .od-hero{position:relative;overflow:hidden;border:2px solid transparent;border-radius:20px;background:radial-gradient(100% 90% at 90% 0%,#6a4d10 0%,#2c2008 40%,#0e0b05 80%) padding-box,conic-gradient(from var(--pf-a),#6b4f14 0deg,#7a5a16 80deg,#d9a92c 128deg,#ffe28a 154deg,#fff 163deg,#6b4f14 172deg,#7a5a16 260deg,#d9a92c 308deg,#ffe28a 334deg,#fff 343deg,#6b4f14 352deg) border-box}
+#flowPage .od-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 14px 12px 18px}
+#flowPage .od-caption{display:block;color:#e9d9ac;font-size:14px;font-weight:500}
+#flowPage .od-total{display:block;margin-top:4px;color:#ffd861;font-size:36px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #4a3206,0 10px 26px #eeb62c40}
+#flowPage .od-hero-art{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 8px 10px #000b)}
+#flowPage .od-facts{display:grid;grid-template-columns:1fr 1fr 1.5fr;margin:0;padding:11px 0;border-top:1px solid #6b5117;background:#0000005c}
+#flowPage .od-facts>div{display:flex;min-width:0;flex-direction:column;align-items:center;gap:3px;padding:0 4px;border:0}
+#flowPage .od-facts>div+div{border-left:1px solid #4d3b12}
+#flowPage .od-facts dt{color:#c9b888;font-size:12px}
+#flowPage .od-facts dd{margin:0;color:#fff;font-size:15px;font-weight:700;text-align:center;white-space:nowrap}
+
+#flowPage .od-tabs{--i:0;position:relative;display:flex;padding:4px;border:1.5px solid #a98430;border-radius:999px;background:linear-gradient(180deg,#050505,#171716);box-shadow:inset 0 3px 8px #000}
+#flowPage .od-pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:linear-gradient(180deg,#fff0bd 0%,#f7cc5c 46%,#dd9f22 100%);box-shadow:inset 0 1px 0 #fff8df,inset 0 -3px 5px -2px #8a5c00,0 0 18px -4px #f2b22ccc;transform:translateX(calc(var(--i)*100%));transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#flowPage .od-tabs .od-tab{position:relative;z-index:1;display:flex;flex:1 1 0;min-width:0;align-items:center;justify-content:center;gap:6px;min-height:40px;margin:0;padding:0 2px;border:0;border-radius:999px;background:none;color:#d9cfb4;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;transition:color .25s}
+#flowPage .od-tab i{display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#f4c63d26;color:#ffd861;font-size:11px;font-style:normal}
+#flowPage .od-tabs .od-tab.selected{color:#1c1402}
+#flowPage .od-tab.selected i{background:#1c1402;color:#ffd861}
+
+#flowPage .od-list{display:flex;flex-direction:column;gap:14px;padding-bottom:6px}
+#flowPage .od-list.enter>*{animation:odUp .45s cubic-bezier(.22,1,.36,1) calc(var(--n)*55ms) backwards}
+#flowPage .od-sip{position:relative;padding:14px;border:1px solid #6b5117;border-radius:20px;background:radial-gradient(80% 70% at 100% 0%,#4a360c 0%,#1b1508 48%,#0c0b08 100%);box-shadow:inset 0 1px #ffe7a026,0 12px 22px -18px #e8ab24}
+#flowPage .od-sip.paused{border-color:#3d3a31;background:linear-gradient(180deg,#181815,#0c0c0a);box-shadow:none}
+#flowPage .od-sip-top{display:flex;align-items:flex-start;gap:12px}
+#flowPage .od-date{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;width:52px;height:56px;border-radius:16px;background:linear-gradient(180deg,#fff0bd 0%,#f7cc5c 46%,#d5961b 100%);box-shadow:inset 0 1px 0 #fff8df,0 6px 12px -6px #f2b22c;color:#1c1402}
+#flowPage .od-date b{font-size:21px;line-height:1;font-weight:700}
+#flowPage .od-date span{margin-top:3px;font-size:12px;line-height:1;font-weight:700}
+#flowPage .paused .od-date{background:#26251f;box-shadow:none;color:#b8b2a0}
+#flowPage .paused .od-date b{font-size:15px}
+#flowPage .od-name{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;align-items:flex-start;gap:7px}
+#flowPage .od-status{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid #2f8f58;border-radius:999px;background:#35c46f1c;color:#7df0a8;font-size:11px;font-weight:700}
+#flowPage .od-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+#flowPage .paused .od-status{border-color:#6d6757;background:#ffffff0d;color:#c4bda8}
+#flowPage .od-status.wait{border-color:#a98430;background:#f4c63d17;color:#ffd861}
+#flowPage .od-amount{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-top:12px;padding-top:11px;border-top:1px solid #ffd45a26}
+#flowPage .od-amount strong{color:#ffd861;font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
+#flowPage .od-amount small{color:#c9b888;font-size:13px}
+#flowPage .od-amount>span{color:#c9c3b2;font-size:13px}
+#flowPage .od-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-top:12px}
+#flowPage .od-actions .od-btn{min-height:42px;margin:0;padding:0 8px;border-radius:999px;font-size:14px;font-weight:700;white-space:pre;cursor:pointer;transition:transform .15s}
+#flowPage .od-btn.dark{border:1px solid #a98430;background:linear-gradient(180deg,#262521,#0e0e0c);color:#ffd861}
+#flowPage .od-btn.gold{border:1px solid #ffe8a8;background:linear-gradient(180deg,#ffe28c 0%,#f3c041 48%,#d9990f 100%);color:#1c1402}
+#flowPage .od-btn.stop{border:1px solid #7a352f;background:#ff5a4a12;color:#ff9a8f}
+#flowPage .od-btn:active{transform:scale(.97)}
+#flowPage .od button:focus-visible{outline:2px solid #ffe184;outline-offset:2px}
+
+#flowPage .od-row{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #4d3b12;border-radius:20px;background:linear-gradient(145deg,#1d1a10,#0c0b08)}
+#flowPage .od-row-art{flex:none;width:40px;height:40px;object-fit:contain}
+#flowPage .od-row-copy{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:3px}
+#flowPage .od-row h3{font-size:14px}
+#flowPage .od-sub{overflow-wrap:anywhere;color:#b9b29e;font-size:12px;line-height:1.35}
+#flowPage .od-row-end{display:flex;flex:none;max-width:42%;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+#flowPage .od-row-end strong{color:#6ef59d;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#flowPage .od-row-end strong.out{color:#ff7a7a}
+#flowPage .od-folio{margin:0;color:#b9b29e;font-size:13px}
+#flowPage .od-empty{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0;color:#c9c3b2;font-size:14px;text-align:center}
+#flowPage .od-empty img{width:76px;height:76px;object-fit:contain;opacity:.85}
+@keyframes odUp{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:340px){#flowPage .od-tabs .od-tab{gap:3px;font-size:12px}#flowPage .od-total{font-size:30px}#flowPage .od-hero-art{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){#flowPage .od-pill{transition:none}#flowPage .od-list.enter>*{animation:none}}
+#flowPage .flow-body:has(.od){scrollbar-width:none}
+#flowPage .flow-body:has(.od)::-webkit-scrollbar{display:none}
+
+/* Orders tabs: the SIPs filter, copied value for value (slanted onyx rail, slanted glossy gold slider, gold icons, glint) */
+#flowPage .od-tabs{--i:0;position:relative;display:flex;gap:0;height:50px;margin:22px 9px 0;padding:0 4px;border:0;border-radius:0;background:none;box-shadow:none}
+#flowPage .od-rail{position:absolute;inset:0;transform:skewX(-22deg);border:1.5px solid #a98430;border-radius:16px;background:linear-gradient(180deg,#050505,#171716);box-shadow:inset 0 3px 8px #000,0 1px 0 #ffffff14,0 8px 18px -12px #e8ab24aa}
+#flowPage .od-tabs .od-pill{position:absolute;top:3px;bottom:3px;left:3px;right:auto;width:calc((100% - 6px)/3);overflow:hidden;border-radius:12px;background:linear-gradient(180deg,#fff0bd 0%,#f7cc5c 46%,#dd9f22 100%);box-shadow:inset 0 1px 0 #fff8df,inset 0 -3px 5px -2px #8a5c00,0 3px 8px -2px #000,0 0 18px -4px #f2b22ccc;transform:translateX(calc(var(--i)*100%));transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#flowPage .od-pill::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:35%;background:linear-gradient(90deg,#ffffff00,#ffffffd9,#ffffff00);opacity:0}
+#flowPage .od-pill.shine::after{opacity:1;animation:odShine .65s cubic-bezier(.4,0,.2,1) .22s both}
+@keyframes odShine{from{left:-45%}to{left:115%}}
+#flowPage .od-tabs .od-tab{position:relative;z-index:1;display:flex;flex:1 1 0;min-width:0;min-height:50px;align-items:center;justify-content:center;gap:6px;margin:0;padding:0 2px;border:0;border-radius:12px;background:none;box-shadow:none;color:#d9cfb4;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;transition:color .25s}
+#flowPage .od-tab .od-ico{display:grid;place-items:center;flex:none}
+#flowPage .od-tab .od-ico svg{width:16px;height:16px;fill:none;stroke:#d9a92c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s,transform .45s cubic-bezier(.22,1,.36,1)}
+#flowPage .od-tabs .od-tab.selected{color:#1c1402}
+#flowPage .od-tab.selected .od-ico svg{stroke:#1c1402;transform:scale(1.12)}
+#flowPage .od-tab:active .od-label{opacity:.7}
+/* the count is plain text after the label, so the tab reads exactly like the SIPs filter */
+#flowPage .od-tabs .od-tab i{min-width:0;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font-size:12px;font-style:normal;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums}
+#flowPage .od-tabs .od-tab.selected i{background:none;color:inherit;opacity:.75}
+@media(max-width:360px){#flowPage .od-tabs .od-tab{gap:4px;font-size:12px}#flowPage .od-tab .od-ico svg{width:14px;height:14px}#flowPage .od-tabs .od-tab i{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#flowPage .od-pill,#flowPage .od-tab .od-ico svg{transition:none}#flowPage .od-pill.shine::after{animation:none;opacity:0}}
+/* three labels plus counts need a little more room than the SIPs filter's three short words */
+#flowPage .od-tabs{margin:18px 0 0;padding:0 2px}
+#flowPage .od-tabs .od-tab{gap:4px;font-size:13px;padding:0 1px}
+#flowPage .od-tab .od-ico svg{width:15px;height:15px}
+#flowPage .od-tabs .od-tab i{font-size:11px;margin-left:-1px}
+@media(max-width:360px){#flowPage .od-tabs .od-tab{gap:3px;font-size:12px}#flowPage .od-tab .od-ico svg{width:13px;height:13px}#flowPage .od-tabs .od-tab i{font-size:11px}}

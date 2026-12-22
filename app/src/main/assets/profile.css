@@ -1,0 +1,105 @@
+/* Profile: a lit member card over the app's gold flare, then four tiles with the app's 3D gold art. */
+#profilePage{overflow-x:hidden;overflow-y:auto;box-sizing:border-box;padding:0 16px max(26px,env(safe-area-inset-bottom))!important;background:radial-gradient(90% 40% at 50% 100%,#2a1d04 0%,#000 70%) #000!important;scrollbar-width:none}
+#profilePage::-webkit-scrollbar{display:none}
+#profilePage::before,#profilePage::after{display:none!important}
+#profilePage .pr-flare{position:absolute;top:0;right:0;width:78%;max-width:340px;height:auto;mix-blend-mode:screen;opacity:.9;pointer-events:none}
+#profilePage .pr-head{position:relative;display:flex;align-items:center;gap:12px;min-height:62px}
+#profilePage .pr-head .profile-back{position:relative!important;inset:auto!important;margin:0!important}
+#profilePage .pr-head h2{margin:0;color:#fff;font-size:19px;font-weight:700}
+
+#profilePage .pr-aura{margin-top:6px}
+#profilePage .pr-hero{position:relative;display:flex;flex-direction:column;align-items:center;overflow:hidden;padding:22px 0 0;border:2px solid transparent;border-radius:20px;background:radial-gradient(85% 60% at 50% 0%,#6a4d10 0%,#2a1e07 45%,#0e0b05 100%) padding-box,conic-gradient(from var(--pf-a),#6b4f14 0deg,#7a5a16 80deg,#d9a92c 128deg,#ffe28a 154deg,#fff 163deg,#6b4f14 172deg,#7a5a16 260deg,#d9a92c 308deg,#ffe28a 334deg,#fff 343deg,#6b4f14 352deg) border-box}
+/* fine gold rays behind the avatar */
+#profilePage .pr-hero::before{content:"";position:absolute;left:50%;top:-86px;width:340px;height:340px;margin-left:-170px;background:repeating-conic-gradient(#ffd45a1f 0deg 3deg,#0000 3deg 15deg);-webkit-mask:radial-gradient(circle,#000 18%,#0000 68%);mask:radial-gradient(circle,#000 18%,#0000 68%);animation:prRays 40s linear infinite;pointer-events:none}
+
+#profilePage .pr-avatar{position:relative;width:104px;height:104px}
+#profilePage .pr-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--pf-a),#7a5810,#ffe9a0 22%,#c8921c 45%,#6d4d0c 62%,#fff4c8 80%,#7a5810);box-shadow:0 0 28px -4px #f2b22ccc}
+#profilePage .pr-initials{position:absolute;inset:5px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 28%,#3a3426,#100e09 72%);color:#ffdc72;font-size:36px;font-weight:700;letter-spacing:.02em;text-shadow:0 2px 0 #4a3206,0 0 18px #eeb62c66}
+#profilePage .pr-avatar img{position:absolute;right:-8px;bottom:-6px;width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 3px 5px #000c)}
+#profilePage .profile-name{position:relative;margin:14px 12px 0!important;color:#fff!important;font-size:23px!important;line-height:1.2;font-weight:700;text-align:center}
+#profilePage .pr-kyc{position:relative;display:flex;align-items:center;gap:6px;margin:8px 0 0;padding:4px 12px;border:1px solid #2f8f58;border-radius:999px;background:#35c46f1c;color:#7df0a8;font-size:12px;font-weight:600}
+#profilePage .pr-kyc::before{content:"✓";font-weight:700}
+#profilePage .pr-stats{position:relative;display:grid;grid-template-columns:1.35fr 1fr 1fr;align-self:stretch;margin:18px 0 0;padding:13px 0;border-top:1px solid #6b5117;background:#0000005c}
+#profilePage .pr-stats>div{display:flex;min-width:0;flex-direction:column;align-items:center;gap:3px;padding:0 4px}
+#profilePage .pr-stats>div+div{border-left:1px solid #4d3b12}
+#profilePage .pr-stats dt{color:#c9b888;font-size:12px;white-space:nowrap}
+#profilePage .pr-stats dd{margin:0;color:#ffd861;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+#profilePage .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+#profilePage .pr-grid .pr-tile{position:relative;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;box-sizing:border-box;width:100%;min-width:0;min-height:134px!important;margin:0!important;padding:12px 13px 13px!important;overflow:hidden;border:1px solid #6b5117!important;border-radius:20px!important;background:radial-gradient(90% 75% at 100% 0%,#5a420e 0%,#1d1608 46%,#0b0a07 100%)!important;box-shadow:inset 0 1px #ffe7a026,0 12px 22px -16px #e8ab24!important;text-align:left;cursor:pointer;transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s}
+#profilePage .pr-grid .pr-tile::before,#profilePage .pr-grid .pr-tile::after{content:none!important}
+#profilePage .pr-tile .pr-art{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 6px 8px #000b)}
+#profilePage .pr-tile-copy{display:flex;min-width:0;max-width:100%;flex-direction:column;gap:3px;padding-right:12px}
+#profilePage .pr-tile .profile-menu-label{color:#fff!important;font-size:15px!important;line-height:1.25;font-weight:700!important;text-align:left}
+#profilePage .pr-tile small{color:#c9b888;font-size:12px;line-height:1.3}
+#profilePage .pr-go{position:absolute;right:14px;top:16px;width:8px;height:8px;border:solid #ffd45a;border-width:2px 2px 0 0;transform:rotate(45deg)}
+#profilePage .pr-grid .pr-tile:active{transform:scale(.96);border-color:#f0c950!important}
+#profilePage.active .pr-grid .pr-tile{animation:prUp .5s cubic-bezier(.22,1,.36,1) calc(.08s + var(--n)*60ms) backwards}
+
+#profilePage .profile-logout{position:relative!important;inset:auto!important;display:flex!important;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%!important;max-width:none!important;min-height:52px;margin:20px 0 0!important;border:1px solid #a98430!important;border-radius:999px!important;background:linear-gradient(180deg,#1f1e1a,#0b0b09)!important;box-shadow:inset 0 1px #ffffff17!important;color:#ffd861!important;font-size:15px;font-weight:700;cursor:pointer}
+
+@keyframes prRays{to{transform:rotate(360deg)}}
+@keyframes prUp{from{opacity:0;transform:translateY(16px)}}
+@media(max-height:700px){#profilePage .pr-hero{padding-top:14px}#profilePage .pr-avatar{width:84px;height:84px}#profilePage .pr-initials{font-size:28px}#profilePage .pr-grid{margin-top:14px;gap:10px}#profilePage .pr-grid .pr-tile{min-height:112px!important}#profilePage .pr-tile .pr-art{width:46px;height:46px}#profilePage .profile-logout{margin-top:14px!important}}
+@media(prefers-reduced-motion:reduce){#profilePage .pr-hero::before,#profilePage.active .pr-grid .pr-tile{animation:none}}
+/* beat the old list-row rules, which hid spans and repositioned icons inside .profile-menu-item */
+#profilePage .pr-grid .pr-tile>.pr-tile-copy{display:flex!important;position:static!important;width:auto;margin:0}
+#profilePage .pr-grid .pr-tile>.pr-go{position:absolute!important;inset:16px 14px auto auto!important;margin:0!important}
+#profilePage .pr-grid .pr-tile>.pr-art{margin:0!important}
+#profilePage .pr-grid .pr-tile{align-items:center!important;justify-content:center;gap:10px;padding:16px 10px 14px!important}
+#profilePage .pr-grid .pr-tile>.pr-tile-copy{align-items:center;padding:0}
+#profilePage .pr-tile .profile-menu-label,#profilePage .pr-tile small{margin:0;text-align:center!important}
+/* short phones: everything, Log Out included, without scrolling */
+@media(max-height:700px){#profilePage{padding-bottom:12px!important}#profilePage .pr-head{min-height:50px}#profilePage .pr-aura{margin-top:2px}#profilePage .pr-hero{padding-top:12px}#profilePage .pr-avatar{width:70px;height:70px}#profilePage .pr-initials{font-size:24px}#profilePage .pr-avatar img{width:32px;height:32px}#profilePage .profile-name{margin-top:7px!important;font-size:20px!important}#profilePage .pr-kyc{margin-top:4px;padding-block:2px}#profilePage .pr-stats{margin-top:10px;padding:8px 0}#profilePage .pr-grid{margin-top:12px;gap:9px}#profilePage .pr-grid .pr-tile{gap:5px;min-height:94px!important;padding:8px!important}#profilePage .pr-tile .pr-art{width:38px;height:38px}#profilePage .pr-tile-copy small{line-height:1.2}#profilePage .profile-logout{min-height:44px;margin-top:11px!important}}
+/* Gentle motion: everything still moves, at about half the speed and strength. */
+#profilePage .pr-aura{animation-duration:10s}
+#profilePage .pr-aura::before{animation:prBreathe 7s ease-in-out infinite}
+#profilePage .pr-aura::after{opacity:.42}
+#profilePage .pr-hero{background:radial-gradient(85% 60% at 50% 0%,#5f440e 0%,#271c06 45%,#0e0b05 100%) padding-box,conic-gradient(from var(--pf-a),#6b4f14 0deg,#7a5a16 80deg,#c99a2a 132deg,#f6da85 158deg,#6b4f14 180deg,#7a5a16 260deg,#c99a2a 312deg,#f6da85 338deg,#6b4f14 358deg) border-box}
+#profilePage .pr-hero::before{animation-duration:90s;opacity:.65}
+#profilePage .pr-ring{box-shadow:0 0 22px -5px #f2b22caa}
+#profilePage .pr-flare{opacity:.75}
+@keyframes prBreathe{0%,100%{opacity:.22}50%{opacity:.46}}
+
+/* The name: first name large in polished gold with a slow glint, surname beneath between two fine rules. */
+#profilePage .profile-name{display:flex;flex-direction:column;align-items:center;align-self:stretch;gap:3px;margin:13px 14px 0!important}
+#profilePage .profile-name .pr-first{padding:0 4px;background:linear-gradient(105deg,#e9b53a 0%,#ffe392 22%,#fffbe8 30%,#ffd45e 40%,#d79a1c 55%,#ffe08a 78%,#e9b53a 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.01em;filter:drop-shadow(0 2px 0 #3d2a05) drop-shadow(0 0 12px #eeb62c40);animation:prGlint 8s ease-in-out infinite}
+#profilePage .profile-name .pr-last{display:flex;align-items:center;justify-content:center;gap:10px;color:#f3ead2;-webkit-text-fill-color:#f3ead2;font-size:16px;line-height:1.25;font-weight:500;letter-spacing:.06em}
+#profilePage .profile-name .pr-last::before,#profilePage .profile-name .pr-last::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,#d9a92c00,#d9a92c)}
+#profilePage .profile-name .pr-last::after{transform:scaleX(-1)}
+@keyframes prGlint{0%,55%{background-position:100% 0}90%,100%{background-position:-20% 0}}
+@media(max-height:700px){#profilePage .profile-name{gap:0;margin-top:6px!important}#profilePage .profile-name .pr-first{font-size:25px}#profilePage .profile-name .pr-last{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#profilePage .pr-aura,#profilePage .pr-aura::before,#profilePage .pr-hero::before,#profilePage .profile-name .pr-first{animation:none}}
+
+/* Log Out: a solid red key with a black icon square. Flat colour and hard edges, no glow. */
+#profilePage button.profile-logout{position:relative!important;gap:12px;height:54px;min-height:54px;padding:0 54px!important;border:0!important;border-radius:16px!important;background:linear-gradient(180deg,#d6222e,#b8121e)!important;box-shadow:inset 0 1px #ff8c93,0 4px 0 #5c050b!important;transition:transform .12s,box-shadow .12s,filter .15s}
+#profilePage button.profile-logout svg{position:absolute!important;left:8px!important;right:auto!important;top:8px!important;bottom:auto!important;box-sizing:border-box;width:38px!important;height:38px!important;margin:0!important;transform:none!important;padding:9px!important;border-radius:12px;background:#0d0607;overflow:hidden;fill:none!important;stroke:#ff6169!important;stroke-width:3.4!important;stroke-linecap:round;stroke-linejoin:round;filter:none!important}
+#profilePage button.profile-logout svg path{fill:none!important;stroke:inherit!important}
+#profilePage button.profile-logout .lo-arrow{transition:transform .15s}
+#profilePage button.profile-logout span{color:#fff!important;font-size:17px!important;line-height:1.2;font-weight:700!important;letter-spacing:.01em;text-shadow:none!important}
+#profilePage button.profile-logout:active{transform:translateY(3px);box-shadow:inset 0 1px #ff8c93,0 1px 0 #5c050b!important}
+#profilePage button.profile-logout:active .lo-arrow{transform:translateX(3px)}
+#profilePage button.profile-logout:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(hover:hover){#profilePage button.profile-logout:hover{filter:brightness(1.08)}#profilePage button.profile-logout:hover .lo-arrow{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){#profilePage button.profile-logout,#profilePage button.profile-logout .lo-arrow{transition:none}}
+
+/* Log out: the supplied artwork, cut into the bar and the gold coin that slides along it. */
+#profilePage .logout-slide{--x:0px;--p:0;position:relative;width:100%;max-width:340px;margin:16px auto 0;aspect-ratio:1804/476;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#profilePage .logout-slide img{display:block;pointer-events:none;filter:none!important;box-shadow:none!important;-webkit-user-drag:none}
+#profilePage .ls-bar{width:100%;height:100%}
+#profilePage .ls-knob{position:absolute;left:0;top:0;width:27.16%;height:100%;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none!important;cursor:grab;touch-action:none;transform:translateX(var(--x));transition:transform .34s cubic-bezier(.22,1,.36,1)}
+#profilePage .ls-knob img{width:100%;height:100%}
+#profilePage .logout-slide.dragging .ls-knob{transition:none;cursor:grabbing}
+#profilePage .ls-knob:focus-visible{outline:2px solid #fff;outline-offset:0}
+#profilePage .logout-slide.nudge:not(.dragging) .ls-knob{animation:ls-nudge .6s cubic-bezier(.22,1,.36,1)}
+@keyframes ls-nudge{35%{transform:translateX(26px)}}
+@media(max-height:700px){#profilePage .logout-slide{max-width:270px;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){#profilePage .ls-knob{transition:none}#profilePage .logout-slide.nudge .ls-knob{animation:none}}
+/* The words: their own layer, with a light running the way the coin should go. */
+#profilePage .ls-words{filter:drop-shadow(0 0 6px #f5b82e40);position:absolute;inset:0;pointer-events:none;transition:clip-path .34s cubic-bezier(.22,1,.36,1),opacity .34s}
+#profilePage .ls-words img{width:100%;height:100%}
+#profilePage .ls-shine{position:absolute;inset:0;background:linear-gradient(105deg,#fff0 41%,#fffdf2 50%,#fff0 59%) 100% 0/300% 100% no-repeat;animation:ls-shine 2.6s cubic-bezier(.45,0,.4,1) infinite}
+#profilePage .logout-slide.dragging .ls-words{transition:none}
+#profilePage .logout-slide.dragging .ls-shine{animation-play-state:paused;opacity:0}
+@keyframes ls-shine{0%{background-position:88% 0}65%,100%{background-position:8% 0}}
+@media(prefers-reduced-motion:reduce){#profilePage .ls-words{transition:none}#profilePage .ls-shine{display:none}}

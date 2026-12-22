@@ -1,0 +1,68 @@
+/* The logo inside the 720px login video is soft, so the original artwork sits over it. */
+/* Positions are percentages of the artwork, which keeps one shape on every screen. */
+.login-art-screen .login-logo-mask{position:absolute;z-index:1;left:29%;width:42%;top:4.2%;height:13%;background:#000;pointer-events:none}
+.login-art-screen .login-logo{position:absolute;z-index:2;left:30%;width:40%;top:1.4%;height:auto;pointer-events:none;user-select:none}
+
+/* Biometric setup screen: the logo baked into the animation is soft, so the sharp original covers it. */
+#setup .security-art-screen .setup-logo-mask{position:absolute;z-index:1;left:28%;width:44%;top:2.8%;height:12.4%;background:#000;pointer-events:none}
+#setup .security-art-screen .setup-logo{position:absolute;z-index:2;left:30%;width:40%;top:1.4%;height:auto;pointer-events:none;user-select:none}
+
+/* Biometric setup screen: text is real type laid over the animation (the baked-in text was removed from the video). */
+#setup .security-art-screen{container-type:inline-size}
+#setup .setup-text{position:absolute;inset:0;z-index:1;pointer-events:none;font-family:var(--app-font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#setup .setup-text .st{position:absolute;margin:0;white-space:nowrap;line-height:1.1}
+#setup .setup-text .st-secure{left:53.241%;top:17.448%;transform:translate(-50%,-50%);font-size:2.778cqw;font-weight:600;letter-spacing:.17em;color:#f3ead6;text-transform:uppercase}
+#setup .setup-text .st-unlock{left:14.537%;top:48.594%;transform:translateY(-50%);font-size:4.2cqw;font-weight:700;letter-spacing:.11em;color:#fff;text-transform:uppercase}
+#setup .setup-text .st-t1{left:34.444%;top:54.15%;transform:translateY(-50%);font-size:4.5cqw;font-weight:700;color:#fff}
+#setup .setup-text .st-t2{left:34.444%;top:66.3%;transform:translateY(-50%);font-size:4.5cqw;font-weight:700;color:#fff}
+#setup .setup-text .st-d1{left:34.537%;top:58.2%;transform:translateY(-50%);font-size:3.6cqw;line-height:1.3;color:#fff;font-weight:500}
+#setup .setup-text .st-d2{left:34.537%;top:70.35%;transform:translateY(-50%);font-size:3.6cqw;line-height:1.3;color:#fff;font-weight:500}
+#setup .setup-text .st-req{left:80.370%;top:68.958%;transform:translate(-50%,-50%);font-size:3.1cqw;font-weight:500;color:#f3ead6}
+#setup .setup-text .st-note{left:27.222%;top:79.219%;transform:translateY(-50%);font-size:3.35cqw;line-height:1.35;color:#fff}
+#setup .setup-text .st-settings{left:50.093%;top:93.125%;transform:translate(-50%,-50%);font-size:3.3cqw;color:#f1eee6;white-space:nowrap}
+
+/* Continue: same cut-corner gold button as Sign in, with its moving shine; the video's own light beam still lands on it. */
+#setup .security-art-screen #setupBtn{position:absolute!important;left:6%!important;width:88%!important;top:87.6%!important;height:clamp(54px,16cqw,64px)!important;transform:translateY(-50%);overflow:hidden;isolation:isolate;padding:0;border:0;background:#a97a14!important;opacity:1!important;clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px)}
+#setup .security-art-screen #setupBtn::after{content:"";position:absolute;inset:2px;z-index:0;background:linear-gradient(180deg,#fff0b0,#ffd96b);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+#setup .security-art-screen #setupBtn span{position:absolute;inset:3.5px;z-index:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#d99d17 0%,#f6c33d 25%,#fbd04f 50%,#f6c33d 75%,#d99d17 100%);color:#140e02;font:800 clamp(19px,5.4cqw,22px)/1 var(--app-font);letter-spacing:.01em;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px),0 11px)}
+#setup .security-art-screen #setupBtn::before{content:"";position:absolute;z-index:2;top:-35%;bottom:-35%;left:-38%;width:30%;background:linear-gradient(100deg,transparent 0%,#fff6 34%,#fff 50%,#fff6 66%,transparent 100%);transform:skewX(-20deg);animation:loginGoldSheen 3.6s .25s ease-in-out infinite;pointer-events:none}
+#setup .security-art-screen #setupBtn:active{transform:translateY(-50%) scale(.985)}
+@media(prefers-reduced-motion:reduce){#setup .security-art-screen #setupBtn::before{animation:none;opacity:0}}
+
+/* Secure your account: the supplied picture gives the shield artwork. Everything with an edge or a
+   letter (cards, icons, button, wording) is drawn as vector and live text, so it stays sharp on any
+   screen. All positions are taken from the 899 x 1750 picture. */
+#setup .security-art-screen .security-setup-still,#setup .security-art-screen .security-setup-ui{position:absolute!important;inset:0!important;display:block;width:100%!important;height:100%!important;margin:0;object-fit:fill!important;pointer-events:none!important;filter:none!important}
+#setup .setup-text .st-t1,#setup .setup-text .st-t2,#setup .setup-text .st-d1,#setup .setup-text .st-d2{left:33.1%}
+#setup .setup-text .st-unlock{left:11.2%}
+#setup .setup-text .st-req{left:83.3%;color:#ffe083;font-weight:600}
+#setup .setup-text .st-note{left:25.1%}
+#setup .setup-text .st-secure{left:53.6%}
+#setup .security-art-screen .setup-logo-mask{display:none}
+#setup .security-art-screen::after{display:none!important}
+#setup .security-art-screen #bioToggle{left:78.3%!important;top:54.9%!important;width:11.7%!important;height:3.15%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;--knob-size:4.7cqw!important;padding:0!important}
+/* the button's face is in the vector layer; this adds its word, the press and the travelling shine */
+#setup .security-art-screen #setupBtn{left:6.3%!important;width:87.4%!important;top:87.6%!important;height:5.9%!important;border-radius:999px!important;background:transparent!important;clip-path:none!important;box-shadow:none!important}
+#setup .security-art-screen #setupBtn::after{display:none}
+#setup .security-art-screen #setupBtn span{inset:0;background:none;box-shadow:none;clip-path:none;text-shadow:none;color:#140e02;font-size:4.8cqw;font-weight:800;letter-spacing:0;text-transform:none}
+#setup .security-art-screen #setupBtn:active{background:#0000002e!important}
+#setup .security-art-screen #setupBtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* Card headings in a serif, gold and heavy; descriptions stay a lighter plain sans, so the two read apart. */
+#setup .setup-text .st-t1,#setup .setup-text .st-t2{font-family:var(--app-font)!important;font-weight:700;color:#ffd874;font-size:4.5cqw;letter-spacing:0}
+#setup .setup-text .st-d1,#setup .setup-text .st-d2{font-weight:400;color:#e4ddcf}
+
+/* Biometric switch: a lit channel that says ON or OFF, with a minted gold coin that carries a tick. */
+#setup .security-art-screen #bioToggle{left:75.8%!important;top:54.55%!important;width:14.6%!important;height:3.75%!important;overflow:visible;--knob-size:5.9cqw!important;transition:background-color .3s,border-color .3s,box-shadow .3s!important}
+#setup .security-art-screen #bioToggle.is-on{background:linear-gradient(180deg,#8a6109,#e9ac25)!important;border:1.5px solid #ffe08a!important;box-shadow:inset 0 2px 6px #4a3200cc,0 0 0 3px #ffc63322,0 4px 14px -4px #ffc633aa!important}
+#setup .security-art-screen #bioToggle:not(.is-on){background:linear-gradient(180deg,#0c0b08,#1d1a12)!important;border:1.5px solid #5d5642!important;box-shadow:inset 0 2px 6px #000c!important}
+/* the word sits in the half the coin has left */
+#setup .security-art-screen #bioToggle::before{content:"ON";position:absolute;top:50%;left:2.1cqw;transform:translateY(-50%);color:#241800;font:800 2.5cqw/1 var(--app-font);letter-spacing:.04em;pointer-events:none}
+#setup .security-art-screen #bioToggle:not(.is-on)::before{content:"OFF";left:auto;right:1.7cqw;color:#a39b85}
+#setup .security-art-screen #bioToggle .bio-switch-knob{display:grid!important;place-items:center;transition:left .34s cubic-bezier(.16,1,.3,1),background .3s!important}
+#setup .security-art-screen #bioToggle.is-on .bio-switch-knob{background:radial-gradient(circle at 35% 28%,#fffdf3,#ffe79a 42%,#d59a18)!important;box-shadow:0 2px 6px #0009,inset 0 0 0 1.5px #fff6,inset 0 -2px 3px #8a5d0699!important}
+#setup .security-art-screen #bioToggle:not(.is-on) .bio-switch-knob{background:radial-gradient(circle at 35% 28%,#cfc8b4,#7d7663)!important;box-shadow:0 2px 6px #000b!important}
+/* a tick when on, a dash when off */
+#setup .security-art-screen #bioToggle .bio-switch-knob::after{content:"";width:34%;height:18%;border:solid #5a3c04;border-width:0 0 2px 2px;border-radius:1px;transform:translateY(-18%) rotate(-45deg)}
+#setup .security-art-screen #bioToggle:not(.is-on) .bio-switch-knob::after{width:38%;height:0;border-color:#2b271d;border-width:0 0 2px;transform:none}
+@media(prefers-reduced-motion:reduce){#setup .security-art-screen #bioToggle,#setup .security-art-screen #bioToggle .bio-switch-knob{transition:none!important}}

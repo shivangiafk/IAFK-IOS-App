@@ -1,0 +1,120 @@
+/* One gold-on-black card family for the screens outside Portfolio and SIPs.
+   Selectors start with an id so they win over the older stacked styles in index.html.
+   Headers and the footer are not styled here. */
+:root{
+  --gc-card:linear-gradient(145deg,#1a150a 0%,#100d07 55%,#0c0a06 100%);
+  --gc-hero:radial-gradient(120% 90% at 85% 8%,#4d390e 0%,#251c08 38%,#110d06 70%,#0d0b06 100%);
+  --gc-line:#4a3b17;
+  --gc-edge:#8f6c1d;
+  --gc-gold:#eeb62c;
+  --gc-gold-hi:#ffd861;
+  --gc-soft:#c9b888;
+  --gc-up:#2fdb98;
+  --gc-down:#ff7468;
+}
+
+/* ---------- Watchlist ---------- */
+#watchlistPage .watchlist-content{padding:16px 16px 24px!important}
+#watchlistPage .watchlist-toolbar{margin:0 0 14px!important}
+#watchlistPage .watchlist-period{min-height:38px!important;padding:0 13px!important;border:1px solid var(--gc-line)!important;border-radius:999px!important;font-size:13px!important;font-weight:600!important}
+#watchlistPage .watchlist-fund-list{display:flex!important;flex-direction:column!important;gap:10px!important}
+#watchlistPage .watchlist-row{min-height:76px!important;padding:13px 14px!important;border:1px solid var(--gc-line)!important;border-radius:16px!important;background:var(--gc-card)!important;box-shadow:inset 0 1px #ffe7a014!important;column-gap:12px!important}
+#watchlistPage .watchlist-row::after{display:none!important}
+#watchlistPage .watchlist-fund-icon{width:40px!important;height:40px!important}
+#watchlistPage .watchlist-fund-copy strong{font-size:15px!important;line-height:1.35!important;font-weight:600!important}
+#watchlistPage .watchlist-fund-copy small{margin-top:3px;color:var(--gc-soft)!important;font-size:12px!important}
+#watchlistPage .watchlist-values strong{font-size:17px!important;font-weight:700!important;font-variant-numeric:tabular-nums}
+#watchlistPage .watchlist-values strong.up{color:var(--gc-up)!important}
+#watchlistPage .watchlist-values strong.down{color:var(--gc-down)!important}
+#watchlistPage .watchlist-values small{color:var(--gc-soft)!important}
+#watchlistPage .watchlist-empty{padding:28px 18px!important;border:1px dashed var(--gc-line);border-radius:16px;text-align:center}
+#watchlistPage .watchlist-actions{margin-top:16px!important;padding:0!important;gap:10px!important}
+#watchlistPage #watchlistAddButton,#watchlistPage #watchlistEditButton,#watchlistPage #watchlistDeleteButton{min-height:44px!important;padding:0 18px!important;border-radius:999px!important;font-size:14px!important;font-weight:600!important}
+#watchlistPage #watchlistAddButton{border:1px solid var(--gc-gold)!important;background:var(--gc-gold)!important;color:#171103!important}
+#watchlistPage #watchlistEditButton{border:1px solid var(--gc-edge)!important;background:none!important;color:var(--gc-gold)!important}
+
+#watchlistPage .watchlist-period span{border:0!important;padding:0!important}
+
+/* ---------- Explore ---------- */
+#forYouPage .for-you-content{padding:16px 16px 24px!important}
+#forYouPage .collection-grid,#forYouPage .tools-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+#forYouPage .collection-item,#forYouPage .tool-item{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;min-width:0!important;margin:0!important;padding:8px 4px 11px!important;border:1px solid var(--gc-line)!important;border-radius:16px!important;background:var(--gc-card)!important;box-shadow:inset 0 1px #ffe7a014!important}
+#forYouPage .collection-art,#forYouPage .tool-art{width:100%!important;max-width:84px!important;height:68px!important;object-fit:contain!important;mix-blend-mode:lighten;box-shadow:none!important;border:0!important;background:none!important}
+#forYouPage .collection-item span,#forYouPage .tool-item span{font-size:13px!important;line-height:1.3!important;font-weight:600!important;text-align:center}
+#forYouPage .all-funds-row{margin:14px 0 0!important;min-height:64px!important;padding:12px 16px!important;border:1px solid var(--gc-edge)!important;border-radius:20px!important;background:var(--gc-hero)!important;box-shadow:inset 0 1px #ffe7a026,0 10px 22px -14px #d9a52980!important}
+#forYouPage .all-funds-count{color:var(--gc-gold-hi)!important;font-variant-numeric:tabular-nums}
+#forYouPage h2.products-title{margin:24px 0 12px!important}
+
+/* ---------- Fund search ---------- */
+#searchPage .fund-search-intro{margin-top:4px!important;padding-top:6px!important;padding-bottom:0!important;min-height:0!important}
+#searchPage .fund-search-title{margin-top:10px!important;font-size:30px!important;line-height:1.1!important}
+#searchPage .fund-search-accent{display:none!important}
+#searchPage .fund-search-input-wrap{margin-top:16px!important;border-color:var(--gc-edge)!important;border-radius:999px!important;background:var(--gc-card)!important}
+#searchPage .recent-search-chip{border:1px solid var(--gc-line)!important;border-radius:999px!important;background:var(--gc-card)!important}
+#searchPage .fund-search-results{display:flex!important;flex-direction:column!important;gap:8px!important;border:0!important}
+#searchPage .fund-search-result{min-height:56px!important;padding-inline:14px!important;border:1px solid var(--gc-line)!important;border-radius:16px!important;background:var(--gc-card)!important}
+
+/* ---------- Profile ---------- */
+#profilePage .profile-hero{margin:0 16px 18px!important;padding:22px 16px 20px!important;border:1px solid var(--gc-edge);border-radius:20px;background:var(--gc-hero);box-shadow:inset 0 1px #ffe7a026,0 10px 24px -14px #d9a52980}
+#profilePage .profile-hero::before,#profilePage .profile-hero::after{display:none!important}
+#profilePage .profile-name{margin-bottom:0!important;font-size:23px!important}
+#profilePage .profile-menu{gap:10px!important}
+#profilePage .profile-menu-item{min-height:64px!important;border:1px solid var(--gc-line)!important;border-radius:16px!important;background:var(--gc-card)!important;box-shadow:inset 0 1px #ffe7a014!important}
+/* The side bar is gone; the grid column it sat in stays, so icons keep their place. */
+#profilePage .profile-menu-item::before{background:none!important}
+#profilePage .profile-menu-label{font-size:16px!important;font-weight:600!important}
+#profilePage .profile-logout{border:1px solid var(--gc-edge)!important;border-radius:999px!important;background:none!important}
+
+/* ---------- Reports ---------- */
+#reportsPage .reports-card{border-color:var(--gc-edge)!important;background:var(--gc-card)!important;box-shadow:inset 0 1px #ffe7a014,0 10px 20px -14px #d9a52966!important}
+#reportsPage .reports-link{min-height:48px!important}
+
+/* ---------- Investment details ---------- */
+#investmentDetailsPage .investment-current-card{border:1px solid var(--gc-edge)!important;border-radius:20px!important;background:var(--gc-hero)!important;box-shadow:inset 0 1px #ffe7a026,0 10px 24px -14px #d9a52980!important}
+#investmentDetailsPage .investment-current-card::after{display:none!important}
+#investmentDetailsPage .investment-current-card>strong{color:var(--gc-gold-hi)!important;font-variant-numeric:tabular-nums}
+#investmentDetailsPage .investment-returns-card{border:1px solid #1f5c43!important;border-radius:16px!important;background:#08140f!important;box-shadow:none!important;padding:12px 14px!important}
+#investmentDetailsPage .investment-metrics-list{display:flex!important;flex-direction:column!important;gap:8px!important}
+#investmentDetailsPage .investment-metric-row{margin:0!important;padding:10px 12px!important;border:1px solid var(--gc-line)!important;border-radius:16px!important;background:var(--gc-card)!important}
+#investmentDetailsPage .investment-past-orders{border:1px solid var(--gc-edge)!important;border-radius:999px!important;background:none!important;box-shadow:none!important}
+#investmentDetailsPage .investment-transaction-list{display:flex!important;flex-direction:column!important;gap:8px!important}
+#investmentDetailsPage .investment-transaction{margin:0!important;padding:12px 14px!important;border:1px solid var(--gc-line)!important;border-radius:16px!important;background:var(--gc-card)!important;font-variant-numeric:tabular-nums}
+
+/* ---------- Invest, SIP, redeem, cart, calculator, orders, statements, account ---------- */
+div.flow#flowPage .flow-card{border-color:var(--gc-line);background:var(--gc-card);box-shadow:inset 0 1px #ffe7a014;padding:14px 16px}
+div.flow#flowPage .flow-rows>div+div{border-top:1px solid #2a2310}
+div.flow#flowPage .flow-rows>div{padding:9px 0}
+div.flow#flowPage .flow-rows dt{color:var(--gc-soft)}
+div.flow#flowPage .flow-rows dd{font-variant-numeric:tabular-nums}
+div.flow#flowPage .flow-lead{padding:16px;border:1px solid var(--gc-edge);border-radius:20px;background:var(--gc-hero);box-shadow:inset 0 1px #ffe7a026}
+div.flow#flowPage .flow-field>span,div.flow#flowPage .flow-note{color:var(--gc-soft)}
+div.flow#flowPage .flow-field input,div.flow#flowPage .flow-field select{border-color:var(--gc-line);background:var(--gc-card);caret-color:var(--gc-gold)}
+div.flow#flowPage .flow-field input:focus-visible,div.flow#flowPage .flow-field select:focus-visible{border-color:var(--gc-gold);outline:2px solid var(--gc-gold);outline-offset:1px}
+div.flow#flowPage .flow-button.primary,div.flow#flowPage .flow-button.secondary{border-radius:999px}
+div.flow#flowPage .flow-button.secondary{border-color:var(--gc-edge)}
+div.flow#flowPage .flow-empty{border:1px dashed var(--gc-line);border-radius:16px}
+
+#watchlistPage button:focus-visible,#watchlistPage .watchlist-row:focus-visible,#forYouPage button:focus-visible,#searchPage button:focus-visible,#profilePage button:focus-visible,#investmentDetailsPage button:focus-visible{outline:2px solid var(--gc-gold-hi)!important;outline-offset:2px}
+
+/* Long figures in transaction rows wrap instead of squeezing the date. */
+.investment-transaction-top{gap:12px}
+.investment-transaction-top b{white-space:nowrap}
+.investment-transaction-bottom{grid-template-columns:auto minmax(0,1fr);gap:12px}
+.investment-transaction-bottom time{white-space:nowrap}
+.investment-transaction-bottom span{white-space:normal;overflow-wrap:anywhere}
+
+/* Overlay pages: long values wrap inside their card instead of widening the page. */
+div.flow#flowPage .flow-body,div.flow#flowPage .flow-card{min-width:0;max-width:100%}
+div.flow#flowPage .flow-rows>div{min-width:0}
+div.flow#flowPage .flow-rows dd{min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+
+/* SIP rows carry the same round gold scheme icon as every other scheme list. */
+#sipsPage .sip-card{position:relative}
+
+/* Collections: larger, sharper art on a warm glow, with a gentle lift when pressed. */
+#forYouPage .collection-item{position:relative;isolation:isolate;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+#forYouPage .collection-item::before{content:"";position:absolute;z-index:-1;left:50%;top:6px;width:88%;height:62%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,#f5b82e38,#f5b82e00)}
+#forYouPage .collection-item:active{transform:scale(.96)}
+#forYouPage .collection-art{max-width:104px!important;height:80px!important;mix-blend-mode:normal;filter:drop-shadow(0 6px 8px #000a)}
+#forYouPage .collection-item{gap:4px!important}
+@media(prefers-reduced-motion:reduce){#forYouPage .collection-item{transition:none}}

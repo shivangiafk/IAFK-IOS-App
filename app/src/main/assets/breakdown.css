@@ -1,0 +1,47 @@
+/* Portfolio breakdown: same family as Reports. A ring chart of the split by category, then one row per category. */
+#breakdownPage{box-sizing:border-box;overflow-x:hidden;overflow-y:auto;padding:0 16px max(24px,env(safe-area-inset-bottom))!important;background:radial-gradient(90% 40% at 50% 100%,#2a1d04 0%,#000 70%) #000!important;scrollbar-width:none}
+#breakdownPage::-webkit-scrollbar{display:none}
+#breakdownPage::before,#breakdownPage::after{display:none!important}
+#breakdownPage .rp-flare{position:absolute;top:0;right:0;width:78%;max-width:340px;height:auto;mix-blend-mode:screen;opacity:.75;pointer-events:none}
+#breakdownPage .rp-head{position:relative;display:flex;align-items:center;gap:12px;min-height:62px;margin:0;padding:0;border:0;background:none}
+#breakdownPage .rp-head .reports-back{position:relative!important;inset:auto!important;margin:0!important}
+#breakdownPage .rp-head h1{margin:0;color:#fff;font-size:19px;line-height:1.25;font-weight:700;text-align:left}
+#breakdownPage .rp-group{display:flex;align-items:center;gap:10px;margin:22px 2px 10px;color:#ffd861;font-size:15px;line-height:1.2;font-weight:700}
+#breakdownPage .rp-group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#8f6c1d,#8f6c1d00)}
+.bd-lede{position:relative;margin:2px 2px 14px;color:#c9c4b8;font-size:14px;line-height:1.4}
+.bd-card{position:relative;overflow:hidden;padding:26px 12px 20px;border:1.5px solid transparent;border-radius:20px;background:radial-gradient(70% 60% at 50% 38%,#4a360c 0%,#1d1507 55%,#0c0a05 100%) padding-box,conic-gradient(from 210deg,#6b4f14,#c99a2a 25%,#f6da85 40%,#6b4f14 55%,#7a5a16 75%,#c99a2a 90%,#6b4f14) border-box;box-shadow:inset 0 1px #ffe7a022,0 16px 30px -18px #000}
+.bd-donut{position:relative;width:min(100%,340px);margin:0 auto}
+.bd-donut svg{display:block;width:100%;height:auto;overflow:visible}
+.bd-slice{cursor:pointer;transform:translate(var(--dx),var(--dy));transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .25s,filter .25s;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 6px #0009)}
+.bd-in{animation:bdrise .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*90ms + 60ms)}
+@keyframes bdrise{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.bd-page.has-pick .bd-slice:not(.on){opacity:.4}
+.bd-slice.on{transform:translate(calc(var(--dx) + var(--px)),calc(var(--dy) + var(--py)));filter:drop-shadow(0 8px 10px #000b) drop-shadow(0 0 10px #ffd86155)}
+.bd-pct{fill:#fff;font:800 15px/1 inherit;font-family:inherit;pointer-events:none;paint-order:stroke;stroke:#00000066;stroke-width:2.2px;stroke-linejoin:round}
+.bd-pct.dk{fill:#2a1c02;stroke:#ffffff55;stroke-width:1.6px}
+.bd-center{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:2px;text-align:center;pointer-events:none}
+.bd-center small{color:#c9c4b8;font-size:12px;line-height:1.2;font-weight:600}
+.bd-center strong{color:#ffd861;text-shadow:0 0 18px #ffd86133;font-size:clamp(20px,6.6vw,26px);line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-center span{color:#9d988b;font-size:12px;line-height:1.25}
+.bd-bar{display:flex;gap:3px;height:10px;margin:20px 4px 0;padding:2px;border-radius:99px;background:#0000004d;box-shadow:inset 0 0 0 1px #c99a2a40}
+.bd-bar i{display:block;min-width:4px;border-radius:99px}
+.bd-list{display:flex;flex-direction:column;gap:10px}
+.bd-row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:10px;width:100%;padding:14px 14px 13px;border:1px solid #3d2f10;border-radius:20px;background:linear-gradient(180deg,#17120a,#0d0b06);color:#f5f3ed;text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s,transform .2s}
+.bd-row.on{border-color:var(--c);background:linear-gradient(180deg,#1f1809,#0f0c06)}
+.bd-page.has-pick .bd-row:not(.on){opacity:.55}
+.bd-row:active{transform:scale(.985)}
+.bd-dot{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.bd-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bd-copy strong{font-size:15px;line-height:1.25;font-weight:700}
+.bd-copy small{color:#9d988b;font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd-fig{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-variant-numeric:tabular-nums}
+.bd-fig b{font-size:15.5px;line-height:1.2;font-weight:700;color:#fff}
+.bd-fig em{font-style:normal;color:var(--c);font-size:13px;line-height:1.2;font-weight:700}
+.bd-meter{grid-column:1/-1;height:5px;border-radius:99px;background:#ffffff12;overflow:hidden}
+.bd-meter i{display:block;height:100%;width:calc(var(--w)*1%);border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#000),var(--c));transform-origin:left;animation:bdgrow .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*60ms + 150ms)}
+.bd-meter i{animation-delay:.2s}
+@keyframes bdgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* the summary card on the Portfolio tab opens this page */
+.pf-card[role=button]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-card[role=button] .pf-caption::after{content:"";display:inline-block;width:7px;height:7px;margin-left:9px;border:solid #ffd861;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.bd-slice,.bd-in,.bd-meter i{transition:none;animation:none}}

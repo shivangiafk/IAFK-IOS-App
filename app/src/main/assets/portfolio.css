@@ -1,0 +1,54 @@
+/* Portfolio tab body. Same gold-on-black card family as the SIPs summary. Header and footer are not styled here. */
+.dashboard .dashboard-main{padding:16px 16px 20px!important}
+/* Portfolio hero: current value, how it splits into money put in and money earned, and the XIRR readout. */
+.pf-card{position:relative;overflow:hidden;border:1px solid transparent;border-radius:20px;background:radial-gradient(90% 70% at 100% 0%,#6a4d10 0%,#2c2008 38%,#100c05 72%) padding-box,linear-gradient(160deg,#f3cb66 0%,#8f6c1d 28%,#3d2e0d 62%,#a77f25 100%) border-box;box-shadow:0 18px 36px -20px #d9a529aa,inset 0 1px #ffe7a033}
+.pf-top{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:6px;padding:20px 0 18px 20px}
+.pf-top-copy{display:flex;flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start;gap:8px}
+.pf-caption{color:#d9c58e;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+.pf-total{color:#ffd861;font-size:clamp(33px,10.4vw,41px);line-height:1.02;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pf-day{display:flex;align-items:center;gap:8px;max-width:100%;padding:5px 11px;border-radius:999px;background:#0c2a1e;box-shadow:inset 0 0 0 1px #1f5a43;font-size:13px;line-height:1.3;white-space:nowrap}
+.pf-day span{color:#9fc9b6}
+.pf-day b{font-weight:700;font-variant-numeric:tabular-nums}
+.pf-day small{font-size:12px;font-weight:600}
+.pf-art{flex:0 1 128px;width:128px;min-width:64px;margin:-10px -6px -10px 0;height:auto;mix-blend-mode:lighten;filter:drop-shadow(0 0 18px #f5b82e55)}
+.pf-split{padding:0 20px 18px}
+.pf-bar{display:flex;gap:3px;height:10px}
+.pf-bar i{display:block;flex:calc(var(--w)*1) 1 0;min-width:6px;border-radius:999px}
+.pf-bar-inv{background:linear-gradient(180deg,#f6cd5a,#c8941d)}
+.pf-bar-gain{background:linear-gradient(180deg,#43e8a6,#1fae77)}
+.pf-legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;margin:14px 0 0}
+.pf-legend>div{display:flex;min-width:0;flex-direction:column;gap:5px}
+.pf-legend dt{display:flex;align-items:center;gap:7px;color:#bdb08a;font-size:13px;line-height:1.2;white-space:nowrap}
+.pf-dot{display:block;width:8px;height:8px;border-radius:50%}
+.pf-dot.inv{background:#e5b640}
+.pf-dot.gain{background:#35d99b}
+.pf-legend dd{margin:0;color:#fff;font-size:17px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pf-legend dd small,.pf-day small{display:inline-block}
+.pf-legend dd small{font-size:12px;font-weight:600}
+.pf-gain{color:#35d99b!important}
+.pf-xirr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;min-height:54px;border-top:1px solid #4a3911;background:linear-gradient(180deg,#00000040,#00000080)}
+.pf-xirr strong{color:#fff;font-size:20px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pf-switch{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0;border:0;background:none;color:#e9c25a;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pf-switch svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 8px}
+.pf-view,.pf-filter{display:flex;align-items:center;gap:7px;min-height:36px;padding:0;border:0;background:none;color:#eeb62c;font-family:inherit;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer}
+.pf-filter{width:36px;justify-content:center}
+.pf-view svg,.pf-filter svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf-fund{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px;border:1px solid #5a4416;border-radius:20px;background:radial-gradient(120% 140% at 100% 0%,#2e2209 0%,#140f06 55%,#0d0b06 100%);box-shadow:inset 0 1px #ffe7a01a;color:#fff;text-align:left;font-family:inherit;cursor:pointer}
+.pf-fund-info{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:9px}
+.pf-fund-name{font-size:15px;line-height:1.35;font-weight:600;text-wrap:balance}
+.pf-badge{padding:3px 10px;border:1px solid #8f6c1d;border-radius:999px;color:#ffd861;font-size:12px;line-height:1.35;font-weight:600}
+.pf-fund-values{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;gap:5px;font-variant-numeric:tabular-nums}
+.pf-fund-values strong{color:#2fdb98;font-size:17px;line-height:1.2;font-weight:700}
+.pf-fund-values small{color:#c9c4b8;font-size:13px;line-height:1.2}
+.pf-switch:focus-visible,.pf-filter:focus-visible,.pf-view:focus-visible,.pf-fund:focus-visible{outline:2px solid #ffd45a;outline-offset:2px}
+
+/* Portfolio footer: the supplied icons sit above live labels; a gold rule and underline mark the current tab. */
+#home .dashboard-nav{aspect-ratio:auto!important;height:94px!important;flex:0 0 94px!important;background:#000!important}
+#home .dashboard-nav:before{content:""!important;display:block!important;position:absolute;top:4px;left:1.5%;right:1.5%;height:3px;border-radius:999px;background:linear-gradient(90deg,#9c6a0a,#e8b53a 18%,#ffe27d 50%,#e8b53a 82%,#9c6a0a);box-shadow:0 1px 8px #eca90c59}
+#home .dashboard-nav:after{display:none!important}
+#home .dashboard-nav button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 2px 9px!important}
+#home .dashboard-nav button img.nav-icon{visibility:visible!important;position:static!important;width:44px!important;height:44px!important;object-fit:contain}
+#home .dashboard-nav button .nav-label{position:static!important;top:auto;left:auto;right:auto;font-size:13px!important;font-weight:600!important;line-height:1.2;letter-spacing:.01em;color:#f5f2ea}
+#home .dashboard-nav button.selected .nav-label{color:#ffda45;font-weight:700!important}
+#home .dashboard-nav button.selected:after{content:"";position:absolute;bottom:3px;left:50%;width:50%;height:3px;transform:translateX(-50%);border-radius:999px;background:linear-gradient(90deg,#b98410,#ffe27d 50%,#b98410)}

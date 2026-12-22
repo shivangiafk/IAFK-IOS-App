@@ -1,6 +1,11 @@
-.gradle/
+# private or heavy, never uploaded
+signing/
 build/
 app/build/
+.gradle/
 local.properties
 *.apk
+*.jks
 *.keystore
+keystore.properties
+source-art/

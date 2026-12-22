@@ -1,0 +1,28 @@
+/* Settings screen, and what the preferences do to the rest of the app. */
+div.flow#flowPage .st-group{display:flex;flex-direction:column;gap:8px}
+div.flow#flowPage .st-group h2{margin:6px 2px 0;color:#f6cf5a;font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:none}
+div.flow#flowPage .st-row{display:flex;width:100%;min-height:68px;align-items:center;justify-content:space-between;gap:14px;box-sizing:border-box;margin:0;padding:12px 16px;border:1px solid #3a2c0a;border-radius:16px;background:linear-gradient(180deg,#14100a,#0d0b06);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .2s}
+div.flow#flowPage .st-row:active{transform:scale(.975)}
+div.flow#flowPage .st-row[aria-checked="true"]{border-color:#6b5117}
+div.flow#flowPage .st-copy{display:flex;min-width:0;flex-direction:column;gap:3px}
+div.flow#flowPage .st-copy strong{color:#fff;font-size:15px;font-weight:600}
+div.flow#flowPage .st-copy small{color:#a8a294;font-size:13px;line-height:1.4}
+div.flow#flowPage .st-switch{position:relative;flex:none;width:48px;height:28px;border-radius:16px;background:#2a2518;box-shadow:inset 0 0 0 1px #4a3d1c;transition:background .25s}
+div.flow#flowPage .st-switch:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#8a8470;transition:translate .28s cubic-bezier(.22,1,.36,1),background .2s}
+div.flow#flowPage .st-row[aria-checked="true"] .st-switch{background:linear-gradient(180deg,#ffe27a,#d89a1e);box-shadow:none}
+div.flow#flowPage .st-row[aria-checked="true"] .st-switch:after{translate:20px 0;background:#1a1203}
+div.flow#flowPage .st-pick{display:flex;flex-direction:column;gap:10px;padding:12px 16px 14px;border:1px solid #3a2c0a;border-radius:16px;background:linear-gradient(180deg,#14100a,#0d0b06)}
+div.flow#flowPage .st-pick-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;border-radius:12px;background:#080604}
+div.flow#flowPage .st-pick button{min-height:38px;margin:0;border:0;border-radius:9px;background:transparent;color:#bdb6a2;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+div.flow#flowPage .st-pick button[aria-checked="true"]{background:linear-gradient(180deg,#ffe27a,#d89a1e);color:#1a1203}
+div.flow#flowPage .st-row:focus-visible,div.flow#flowPage .st-pick button:focus-visible{outline:2px solid #ffd84d;outline-offset:2px}
+div.flow#flowPage .st-foot{margin:4px 2px 0;text-align:center}
+div.flow#flowPage .st-foot~.flow-note{margin:0;text-align:center}
+
+/* Reduce animations: decorative loops stop after one pass and short transitions get quicker. */
+html.pref-calm *,html.pref-calm *:before,html.pref-calm *:after{animation-iteration-count:1!important;transition-duration:.01ms!important}
+html.pref-calm .pf-aura{animation:none!important}
+
+/* Hide balances: amounts are blurred until the setting is switched off. */
+html.pref-hide .pf-total,html.pref-hide .pf-gain,html.pref-hide #pfMain,html.pref-hide #pfSub,html.pref-hide #metricValue,
+html.pref-hide .pf-legend dd,html.pref-hide .pf-fund strong,html.pref-hide .pf-fund small{filter:blur(8px)}

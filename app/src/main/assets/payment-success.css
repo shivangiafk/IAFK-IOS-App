@@ -1,0 +1,143 @@
+/* Payment successful: black screen, three charcoal cards, one gold coin. */
+div.flow#flowPage:has(.ps){background:#000}
+div.flow#flowPage:has(.ps)::before,div.flow#flowPage:has(.ps)::after{display:none}
+#flowPage:has(.ps) .flow-header{display:none}
+#flowPage .flow-body:has(.ps){display:flex;flex-direction:column;padding:0;scrollbar-width:none}
+#flowPage .flow-body>.ps{display:flex;flex:1 0 auto;flex-direction:column;gap:20px;width:100%;margin:0;padding:max(8vh,env(safe-area-inset-top)) 22px max(26px,env(safe-area-inset-bottom))}
+#flowPage .ps h2,#flowPage .ps p{margin:0}
+#flowPage .ps button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#flowPage .ps button:focus-visible{outline:2px solid #ffd84d;outline-offset:3px}
+#flowPage .ps h2:focus{outline:none}
+#flowPage .ps-card{position:relative;display:flex;flex:none;align-items:center;border:1px solid #2c2d30;border-radius:20px;background:#151618;animation:psRise .55s cubic-bezier(.22,1,.36,1) both}
+
+#flowPage .ps-hero{min-height:160px;padding:0 20px;overflow:hidden;animation-delay:.12s}
+#flowPage .ps-accent{flex:none;width:6px;height:58px;margin-right:13px;border-radius:99px;background:#ffc233;transform-origin:50% 0;animation:psBar .45s cubic-bezier(.22,1,.36,1) .45s both}
+#flowPage .ps .ps-hero h2{position:relative;z-index:1;color:#fff;font-size:clamp(23px,7vw,27px);font-weight:700;line-height:1.18;letter-spacing:-.01em}
+/* bank to fund house, the same card as on the declined screen, this time getting through */
+#flowPage .ps-flow{flex-direction:column;align-items:stretch;text-align:center;animation-delay:.24s}
+#flowPage .ps-path{display:grid;grid-template-columns:76px 1fr 76px;align-items:start;padding:18px 12px 0}
+#flowPage .ps-stop{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+#flowPage .ps-node{display:block;width:48px;height:48px;padding:12px;border:1.5px solid #3b3c41;border-radius:50%;background:#191a1d;color:#ffc93f}
+#flowPage .ps-from .ps-node{border-color:#2fbf71}
+#flowPage .ps-to .ps-node{animation:psArrive .8s cubic-bezier(.22,1,.36,1) 1.9s both}
+#flowPage .ps-name{color:#c4c5c9;font-size:13px;line-height:1.3}
+#flowPage .ps-flow svg{display:block;width:100%;height:100%;fill:none!important;stroke-linecap:round;stroke-linejoin:round;filter:none!important}
+#flowPage .ps-node svg,#flowPage .ps-node svg path{stroke:#ffc93f!important;stroke-width:1.9!important}
+#flowPage .ps-wire{position:relative;height:48px;margin:0 2px}
+#flowPage .ps-line{position:absolute;left:0;right:0;top:23px;height:2px;background:repeating-linear-gradient(90deg,#55565c 0 6px,transparent 6px 11px)}
+#flowPage .ps-sent{background:#ffc93f;transform-origin:0 50%;animation:psSent 1.1s cubic-bezier(.45,0,.55,1) .85s both}
+#flowPage .ps-pass{position:absolute;z-index:2;left:50%;top:11px;width:26px;height:26px;margin-left:-13px;padding:5px;border-radius:50%;background:#2fbf71;animation:psPass .5s cubic-bezier(.22,1,.36,1) 1.4s both}
+#flowPage .ps-pass svg,#flowPage .ps-pass svg path,#flowPage .ps-safe svg,#flowPage .ps-safe svg path{stroke:#04210f!important;stroke-width:3.6!important}
+#flowPage .ps-travel{position:absolute;z-index:1;inset:0;pointer-events:none;animation:psTravel 1.1s cubic-bezier(.45,0,.55,1) .85s both}
+#flowPage .ps-token{position:absolute;left:-12px;top:12px;display:grid;width:24px;height:24px;place-items:center;border-radius:50%;background:#ffc93f;box-shadow:0 3px 8px -2px #ffc93f99;color:#1b1200;font-size:15px;font-weight:700;line-height:1;opacity:0;animation:psToken 1.1s linear .85s both}
+#flowPage .ps .ps-safe{display:flex;align-items:center;justify-content:center;gap:9px;margin:15px 14px 16px;color:#fff;font-size:15.5px;line-height:1.35;animation:psRise .5s cubic-bezier(.22,1,.36,1) 1.95s both}
+#flowPage .ps-safe>span:first-child{flex:none;width:21px;height:21px;padding:4px;border-radius:50%;background:#2fbf71}
+#flowPage .ps-safe strong{font-weight:700;font-variant-numeric:tabular-nums}
+#flowPage .ps-using{display:flex;align-items:center;gap:12px;min-height:58px;padding:7px 16px;border-top:1px solid #2c2d30;color:#fff;font-size:16px;font-weight:500;text-align:left}
+#flowPage .ps-mark{display:grid;flex:none;width:32px;height:32px;place-items:center;border-radius:50%;background:#6a22dd;color:#fff;font-size:17px;font-weight:700;line-height:1}
+#flowPage .ps-mark[data-method="gpay"]{background:#fff;color:#1a73e8}
+#flowPage .ps-mark[data-method="netbank"]{background:#ffd84d;color:#141002}
+@keyframes psSent{from{transform:scaleX(0)}}
+@keyframes psTravel{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@keyframes psToken{0%{opacity:0;scale:.4}10%,88%{opacity:1;scale:1}100%{opacity:0;scale:.4}}
+@keyframes psPass{from{opacity:0;transform:scale(.2)}}
+@keyframes psArrive{0%{box-shadow:0 0 0 0 #2fbf71cc}35%{border-color:#2fbf71;transform:scale(1.16)}100%{border-color:#2fbf71;box-shadow:0 0 0 14px #2fbf7100;transform:none}}
+
+#flowPage .ps .ps-pill{align-self:center;margin-top:8px;padding:11px 40px;border:2.5px solid #ffc633;border-radius:999px;color:#fff;font-size:19px;font-weight:700;line-height:1.2;animation:psPop .5s cubic-bezier(.22,1,.36,1) .62s both}
+#flowPage .ps .ps-track{align-self:center;margin:-4px 0 0;padding:6px 8px;border:0;background:none;color:#fff;font-size:17.5px;animation:psRise .5s cubic-bezier(.22,1,.36,1) .72s both}
+#flowPage .ps-foot{margin-top:auto;padding-top:4px;animation:psRise .5s cubic-bezier(.22,1,.36,1) .8s both}
+#flowPage .ps .ps-done{width:100%;height:54px;border:1px solid #ffe9ad;border-radius:999px;background:linear-gradient(180deg,#ffe6a6,#ffcb5c 45%,#e0a233);box-shadow:inset 0 1px #fff6d6,0 10px 22px -10px #f5b52e99;color:#140e02;font-size:18px;font-weight:700;letter-spacing:.01em;transition:transform .16s ease-out,filter .16s}
+#flowPage .ps .ps-done:active{transform:scale(.97);filter:brightness(.94)}
+
+/* The coin flips in, lands with a ring and sparks, then floats and catches the light now and then. */
+#flowPage .ps-coin{position:absolute;top:50%;right:26px;width:clamp(100px,31vw,120px);aspect-ratio:1;translate:0 -52%}
+#flowPage .ps-float{position:relative;width:100%;height:100%;perspective:600px;animation:psFloat 3.2s ease-in-out 1.35s infinite}
+#flowPage .ps-flip{position:relative;width:100%;height:100%;animation:psFlip 1.05s cubic-bezier(.2,.8,.25,1) .28s both}
+#flowPage .ps-flip img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:contain;filter:none!important}
+#flowPage .ps-flip img.ps-shine{filter:brightness(1.55) saturate(.85)!important;-webkit-mask:linear-gradient(112deg,transparent 41%,#000 50%,transparent 59%) 100% 0/300% 100% no-repeat;mask:linear-gradient(112deg,transparent 41%,#000 50%,transparent 59%) 100% 0/300% 100% no-repeat;animation:psShine 3.2s ease-in-out 1.25s infinite}
+#flowPage .ps-shadow{position:absolute;left:12%;right:6%;bottom:-9%;height:17%;border-radius:50%;background:radial-gradient(closest-side,#000e,#b7790033 60%,transparent);animation:psShadow 1.05s cubic-bezier(.2,.8,.25,1) .28s both}
+#flowPage .ps-ring{position:absolute;inset:6%;border:2px solid #ffd45c;border-radius:50%;opacity:0;animation:psRing .85s cubic-bezier(.22,1,.36,1) 1s both}
+#flowPage .ps-ring2{animation-delay:1.18s}
+#flowPage .ps-spark{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:2px;background:#ffdf7a;opacity:0;animation:psSpark .8s cubic-bezier(.16,.9,.3,1) calc(.98s + var(--w)) both}
+
+/* The celebration over the top: gold dusk, turning rays, shockwaves, the big coin and the amount. */
+body>.ps-veil{position:fixed;inset:0;z-index:2100;overflow:hidden;cursor:pointer;touch-action:none}
+body>.ps-veil.leaving{pointer-events:none}
+.ps-back{position:absolute;inset:-12px;background:radial-gradient(circle at 50% 39%,#5c4308 0,#241a02 34%,#060500 68%,#000 100%);transition:opacity .5s ease .06s}
+.ps-light{position:absolute;width:0;height:0;transition:opacity .25s}
+.ps-light i{position:absolute;left:50%;top:50%;border-radius:50%;opacity:0}
+.ps-rays{width:calc(var(--s)*4.2);height:calc(var(--s)*4.2);margin:calc(var(--s)*-2.1);background:repeating-conic-gradient(from 0deg,#ffd45c38 0 7deg,transparent 7deg 22.5deg);-webkit-mask:radial-gradient(closest-side,#000 18%,transparent 92%);mask:radial-gradient(closest-side,#000 18%,transparent 92%)}
+.hit .ps-rays{animation:psRaysIn .6s cubic-bezier(.16,1,.3,1) both,psTurn 14s linear infinite}
+.ps-wave{width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border:3px solid #ffdc72}
+.hit .ps-wave{animation:psWave .95s cubic-bezier(.16,1,.3,1) both}
+.hit .ps-wave:nth-of-type(3){border-width:2px;animation-delay:.13s}
+.hit .ps-wave:nth-of-type(4){border-width:1px;animation-delay:.28s}
+.ps-flash{width:calc(var(--s)*2.2);height:calc(var(--s)*2.2);margin:calc(var(--s)*-1.1);background:radial-gradient(closest-side,#fffbe9 0,#ffd861b0 34%,#ffbe1f00 100%)}
+.hit .ps-flash{animation:psFlash .7s ease-out both}
+.ps-big{position:absolute;z-index:1;perspective:800px;will-change:transform}
+.ps-spin{position:relative;width:100%;height:100%;will-change:transform}
+.ps-veil .ps-spin img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:contain;filter:none!important}
+.ps-veil .ps-spin img.ps-gleam{filter:brightness(1.7) saturate(.75)!important;opacity:0;-webkit-mask:linear-gradient(112deg,transparent 40%,#000 50%,transparent 60%) 100% 0/300% 100% no-repeat;mask:linear-gradient(112deg,transparent 40%,#000 50%,transparent 60%) 100% 0/300% 100% no-repeat}
+.ps-veil.hit .ps-spin img.ps-gleam{animation:psGleam .85s ease-in-out .22s both}
+.ps-words{position:absolute;left:20px;right:20px;text-align:center;color:#fff;transition:opacity .22s,transform .3s}
+.ps-words p{margin:0}
+.ps-words .ps-say{font-size:clamp(23px,7.4vw,30px);font-weight:700;line-height:1.2}
+.ps-say span{display:inline-block;margin:0 .14em;opacity:0}
+.hit .ps-say span{animation:psWord .6s cubic-bezier(.16,1,.3,1) calc(.08s + var(--i)*.11s) both}
+.ps-words .ps-total{display:block;margin-top:12px;color:#ffd75e;font-size:clamp(44px,15vw,62px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;opacity:0}
+.ps-words .ps-what{margin-top:6px;color:#e9e2cd;font-size:16.5px;line-height:1.35;opacity:0}
+.hit .ps-total{animation:psWord .6s cubic-bezier(.16,1,.3,1) .28s both}
+.hit .ps-what{animation:psWord .6s cubic-bezier(.16,1,.3,1) .42s both}
+.ps-veil.leaving .ps-back,.ps-veil.leaving .ps-light{opacity:0}
+.ps-veil.leaving .ps-words{opacity:0;transform:translateY(18px)}
+body>.ps-fx{position:fixed;inset:0;z-index:2101;width:100%;height:100%;pointer-events:none}
+
+/* The receipt waits behind the celebration, then arrives as the coin flies down into it. */
+#flowPage .ps.ps-wait *{animation-play-state:paused!important}
+#flowPage .ps.ps-measure *{animation:none!important}
+#flowPage .ps.ps-arrive .ps-flip,#flowPage .ps.ps-arrive .ps-shadow{animation:none}
+#flowPage .ps.ps-arrive:not(.ps-landed) .ps-coin{visibility:hidden}
+#flowPage .ps.ps-arrive:not(.ps-landed) .ps-ring,#flowPage .ps.ps-arrive:not(.ps-landed) .ps-spark,#flowPage .ps.ps-arrive:not(.ps-landed) .ps-shine{animation:none}
+#flowPage .ps.ps-arrive .ps-ring{animation-delay:0s}
+#flowPage .ps.ps-arrive .ps-ring2{animation-delay:.16s}
+#flowPage .ps.ps-arrive .ps-spark{animation-delay:var(--w)}
+#flowPage .ps.ps-arrive .ps-float{animation-delay:.2s}
+#flowPage .ps.ps-arrive .ps-shine{animation-delay:.35s}
+
+@keyframes psRaysIn{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+@keyframes psTurn{to{transform:rotate(360deg)}}
+@keyframes psWave{0%{opacity:1;transform:scale(.55)}100%{opacity:0;transform:scale(2.7)}}
+@keyframes psFlash{0%{opacity:0;transform:scale(.3)}14%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+@keyframes psGleam{0%{opacity:1;-webkit-mask-position:100% 0;mask-position:100% 0}100%{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes psWord{from{opacity:0;transform:translateY(22px) scale(.92);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes psRise{from{opacity:0;transform:translateY(26px)}}
+@keyframes psPop{from{opacity:0;transform:scale(.6)}}
+@keyframes psBar{from{transform:scaleY(0)}}
+@keyframes psGrow{from{transform:scaleY(0)}}
+@keyframes psFlip{0%{opacity:0;transform:translateY(-46px) rotateY(-540deg) scale(.45)}25%{opacity:1}68%{transform:translateY(0) rotateY(12deg) scale(1.12)}82%{transform:translateY(3px) rotateY(-6deg) scale(.95)}100%{transform:none}}
+@keyframes psShadow{0%{opacity:0;transform:scale(.3)}68%{opacity:1;transform:scale(1.1)}100%{transform:none}}
+@keyframes psFloat{50%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes psShine{0%{-webkit-mask-position:100% 0;mask-position:100% 0}38%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes psRing{from{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(1.65)}}
+@keyframes psSpark{0%{opacity:0;transform:rotate(var(--a)) translateX(30px) scale(1)}15%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(.2)}}
+
+@media(max-height:700px){#flowPage .flow-body>.ps{gap:12px;padding-top:22px;padding-bottom:14px}#flowPage .ps-hero{min-height:124px}#flowPage .ps-coin{width:96px}#flowPage .ps .ps-pill{margin-top:2px;padding:7px 30px;font-size:16px}#flowPage .ps .ps-track{font-size:15px}#flowPage .ps .ps-done{height:48px}#flowPage .ps-path{padding-top:11px}#flowPage .ps-stop{gap:4px}#flowPage .ps .ps-safe{margin:8px 12px 9px;font-size:14px}#flowPage .ps-using{min-height:46px}}
+@media(prefers-reduced-motion:reduce){#flowPage .ps-travel{display:none}#flowPage .ps *{animation:none!important}#flowPage .ps-spark,#flowPage .ps-ring,#flowPage .ps-shine{display:none}}
+@media(max-height:700px){#flowPage .flow-body>.ps{gap:8px;padding-top:12px;padding-bottom:10px}#flowPage .ps-hero{min-height:108px}#flowPage .ps-coin{width:84px}#flowPage .ps .ps-pill{padding-top:5px;padding-bottom:5px}}
+@media(max-height:600px){#flowPage .ps-hero{min-height:92px}#flowPage .ps-coin{width:70px}}
+
+/* Done: glossy gold key with a bevel, a slow glint and a soft glow */
+#flowPage .ps .ps-done{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;height:58px;border:1.5px solid #fff1c4;background:linear-gradient(180deg,#fff0bd 0%,#ffd45e 38%,#f0b030 62%,#c98a14 100%);box-shadow:inset 0 1.5px #fffbe8,inset 0 -3px 6px #a8680e88,0 0 0 1px #5a3d0a,0 12px 24px -10px #f5b52eb0,0 2px 0 #7a520d;color:#1d1303;text-shadow:0 1px #fff3c8aa;animation:psDoneGlow 2.8s ease-in-out 1.6s infinite}
+#flowPage .ps .ps-done::before{content:"";position:absolute;inset:2px 6px auto;height:46%;border-radius:999px 999px 60% 60%/999px 999px 100% 100%;background:linear-gradient(180deg,#ffffffa6,#ffffff10);z-index:-1;pointer-events:none}
+#flowPage .ps .ps-done::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:34%;background:linear-gradient(100deg,#fff0 0%,#fffbe6cc 50%,#fff0 100%);transform:skewX(-20deg) translateX(-140%);z-index:-1;pointer-events:none;animation:psGlint 3.2s cubic-bezier(.4,0,.2,1) 1.8s infinite}
+#flowPage .ps .ps-done-in{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700;letter-spacing:.02em}
+#flowPage .ps .ps-done-check{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1d1303;box-shadow:0 1px #fff3c8aa}
+#flowPage .ps .ps-done-check svg{width:15px;height:15px;fill:none;stroke:#ffd861;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#flowPage .ps .ps-done:active{transform:translateY(2px) scale(.98);filter:brightness(.95);box-shadow:inset 0 2px 6px #a8680ecc,0 0 0 1px #5a3d0a,0 4px 10px -6px #f5b52e99}
+@keyframes psGlint{0%{transform:skewX(-20deg) translateX(-140%)}45%,100%{transform:skewX(-20deg) translateX(520%)}}
+@keyframes psDoneGlow{0%,100%{box-shadow:inset 0 1.5px #fffbe8,inset 0 -3px 6px #a8680e88,0 0 0 1px #5a3d0a,0 12px 24px -10px #f5b52eb0,0 2px 0 #7a520d}50%{box-shadow:inset 0 1.5px #fffbe8,inset 0 -3px 6px #a8680e88,0 0 0 1px #5a3d0a,0 12px 30px -6px #ffc83dd9,0 2px 0 #7a520d}}
+@media (prefers-reduced-motion:reduce){#flowPage .ps .ps-done,#flowPage .ps .ps-done::after{animation:none}}
+
+/* what happens next, under the pill */
+#flowPage .ps .ps-next{align-self:center;max-width:290px;margin:-2px 0 0;padding:0 8px;color:#d9cfb4;font-size:15px;line-height:1.4;text-align:center;text-wrap:balance;animation:psRise .5s cubic-bezier(.22,1,.36,1) .72s both}
+@media(max-height:700px){#flowPage .ps .ps-next{font-size:14px;line-height:1.3}}

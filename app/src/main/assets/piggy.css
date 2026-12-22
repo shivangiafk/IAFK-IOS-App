@@ -1,0 +1,43 @@
+/* Monthly SIP card: a coin drops into the piggy bank, the pig gulps it and bounces, then the next coin arrives.
+   All layers share one 3.2s loop and the artwork's own 1312x1199 frame. Slot: x 50.8%, y 34.6%. */
+.sip-total-main .piggy{position:relative;display:block;flex:0 1 118px;width:118px;min-width:76px;aspect-ratio:1312/1199}
+.sip-total-main .piggy img{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:none;margin:0;mix-blend-mode:normal;filter:none}
+.sip-total-main .piggy .piggy-stand{mix-blend-mode:lighten}
+.piggy-body{transform-origin:50% 80.5%;animation:piggyGulp 3.2s cubic-bezier(.45,0,.35,1) infinite}
+/* the clip ends at the slot, so the coin vanishes into the bank instead of sliding over it */
+.piggy-drop{position:absolute;inset:0;clip-path:inset(-40% 0 65.2% 0);pointer-events:none}
+.piggy-coin{transform-origin:50.8% 16.3%;animation:piggyCoin 3.2s linear infinite}
+.piggy-spark{position:absolute;left:50.8%;top:34.6%;width:0;height:0;pointer-events:none}
+.piggy-spark i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:#fff1bd;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);opacity:0;animation:piggySpark 3.2s ease-out infinite}
+.piggy-spark i:nth-child(1){--x:-38px;--y:-16px}
+.piggy-spark i:nth-child(2){--x:-18px;--y:-30px}
+.piggy-spark i:nth-child(3){--x:20px;--y:-28px}
+.piggy-spark i:nth-child(4){--x:38px;--y:-12px}
+
+@keyframes piggyCoin{
+  0%{transform:translateY(-14%) rotateY(0deg);opacity:0}
+  10%{opacity:1}
+  18%{transform:translateY(0) rotateY(180deg);animation-timing-function:ease-in-out}
+  32%{transform:translateY(-4%) rotateY(360deg);animation-timing-function:cubic-bezier(.55,0,1,.6)}
+  48%{transform:translateY(30%) rotateY(360deg);opacity:1}
+  49%,100%{transform:translateY(30%) rotateY(360deg);opacity:0}
+}
+@keyframes piggyGulp{
+  0%,43%{transform:none}
+  50%{transform:scale(1.09,.9)}
+  58%{transform:translateY(-7%) scale(.95,1.07)}
+  66%{transform:translateY(0) scale(1.05,.95)}
+  72%{transform:rotate(-4deg)}
+  78%{transform:rotate(3.5deg)}
+  84%{transform:rotate(-2deg)}
+  90%,100%{transform:none}
+}
+@keyframes piggySpark{
+  0%,47%{transform:translate(0,0) scale(.2);opacity:0}
+  52%{opacity:1}
+  70%{transform:translate(var(--x),var(--y)) scale(1.2);opacity:0}
+  100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.piggy-body,.piggy-coin{animation:none}.piggy-spark{display:none}}
+.sip-total-main .piggy-spark i{left:-7px;top:-7px;width:14px;height:14px;background:#ffe27a;animation-name:piggySpark}
+.sip-total-main .piggy-spark{filter:drop-shadow(0 0 3px #ffc933)}

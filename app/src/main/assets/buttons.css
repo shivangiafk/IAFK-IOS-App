@@ -1,0 +1,28 @@
+/* The One Time and SIP buttons: one design wherever they appear. */
+.buy-bar{flex:0 0 auto;position:relative;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:12px;box-sizing:border-box;width:100%;padding:10px 14px calc(16px + env(safe-area-inset-bottom));background:#000}
+.buy-bar .buy-button{display:flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-width:0;height:54px;padding:0 10px;border:2px solid #2e2e2e;border-radius:999px;background:linear-gradient(180deg,#0e0e0e,#040404);color:#fff;font:inherit;font-size:17px;font-weight:600;letter-spacing:.02em;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 2px 3px rgba(0,0,0,.6);transition:box-shadow .25s ease}
+.buy-bar .buy-button svg{flex:none;width:26px;height:26px;fill:none;stroke:#ffc414;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.buy-bar .buy-button.selected{box-shadow:0 3px 0 #ffc414,0 5px 10px rgba(255,196,20,.35),inset 0 -9px 10px -9px rgba(255,196,20,.55)}
+.buy-bar .buy-button:focus-visible{outline:2px solid #ffc414;outline-offset:3px}
+@media (max-width:340px){.buy-bar .buy-button{gap:7px;font-size:15px}.buy-bar .buy-button svg{width:21px;height:21px}}
+/* Stops a stray sideways scrollbar showing just above the buttons. */
+#schemeDetailsPage .scheme-details-body{overflow-x:hidden;scrollbar-width:none}
+/* The supplied button artwork, as drawn. The lit gold rim marks the chosen one. The words and icons are in
+   the picture; the button's own label stays in the page for screen readers. */
+.buy-bar .buy-button{height:auto;aspect-ratio:895/242;padding:0;border:0;border-radius:999px;background:url("buy-onetime.webp") center/100% 100% no-repeat;box-shadow:none;transition:transform .16s ease-out,filter .16s}
+.buy-bar .buy-button.selected{box-shadow:none;background-image:url("buy-onetime-on.webp")}
+.buy-bar .buy-button[id$="SipButton"]{background-image:url("buy-sip.webp")}
+.buy-bar .buy-button[id$="SipButton"].selected{background-image:url("buy-sip-on.webp")}
+.buy-bar .buy-button svg,.buy-bar .buy-button span{opacity:0}
+.buy-bar .buy-button:active{transform:scale(.97);filter:brightness(1.15)}
+
+/* Portfolio holding: the same pills, lettered Redeem and Invest more */
+.buy-bar #investmentRedeemButton.buy-button{background-image:url("buy-redeem.webp")}
+.buy-bar #investmentMoreButton.buy-button.selected{background-image:url("buy-more-on.webp")}
+
+/* A fund already held: the scheme page's two buttons read Redeem and Invest more. */
+.buy-bar.is-held #schemeOneTimeButton.buy-button{background-image:url("buy-redeem.webp")}
+.buy-bar.is-held #schemeSipButton.buy-button.selected{background-image:url("buy-more-on.webp")}
+/* Held fund: Invest more (left) and Redeem (right). The artwork follows the buttons, not their position. */
+.buy-bar.is-held #schemeSipButton.buy-button{background-image:url("buy-more-on.webp")}
+.buy-bar.is-held #schemeOneTimeButton.buy-button{background-image:url("buy-redeem.webp")}

@@ -1,0 +1,180 @@
+/* SIP calculator screen. */
+#flowPage:has(.sc){background:#0b0905}
+#flowPage:has(.sc)::before{display:none}
+#flowPage:has(.sc) .flow-header{border:0}
+#flowPage .flow-body:has(.sc){max-width:460px;padding:0 0 10px;scrollbar-width:none}
+#flowPage .flow-body>.sc{margin:0;container-type:inline-size;color:#f7ecce;-webkit-font-smoothing:antialiased}
+#flowPage .sc-hero{position:relative;aspect-ratio:887/306}
+#flowPage .sc-hero img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
+#flowPage .sc-hero h2{position:relative;margin:0;padding:2.6cqw 0 0 8cqw;color:#fff3d2;font-size:10.6cqw;font-weight:700;line-height:1.02;letter-spacing:-.025em}
+#flowPage .sc-hero p{position:relative;margin:2cqw 0 0;padding-left:8.4cqw;color:#f1e0b4;font-size:max(12px,3.45cqw);line-height:1.3}
+
+#flowPage .sc-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 5.6cqw}
+#flowPage .sc-field{display:block;min-width:0;cursor:text;-webkit-tap-highlight-color:transparent}
+#flowPage .sc-field[data-key="amount"]{grid-column:1/-1}
+#flowPage .sc-label{display:flex;align-items:center;gap:8px;margin:0 0 7px 2px}
+#flowPage .sc-icon{flex:none;width:18px;height:18px;fill:none!important;stroke:#efbd4c!important;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:none!important}
+#flowPage .sc-name{color:#eadcb6;font-size:14px;font-weight:600;white-space:nowrap}
+#flowPage .sc-box{display:flex;align-items:center;gap:8px;height:54px;padding:0 8px 0 15px;border:1.5px solid #a47d2c;border-radius:16px;background:linear-gradient(180deg,#241b09,#171106);box-shadow:inset 0 2px 5px #0009;transition:border-color .2s,box-shadow .2s,background .2s}
+#flowPage .sc-field:hover .sc-box{border-color:#d3a53e}
+#flowPage .sc-field:focus-within .sc-box{border-color:#ffd668;background:#2c210a;box-shadow:0 0 0 3px #ffd66838}
+#flowPage .sc-box input{flex:1;width:100%;min-width:0;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:0;background:none;color:#fff;font:inherit;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;caret-color:#ffd668;box-shadow:none}
+#flowPage .sc-box input::selection{background:#d9a63a;color:#140e02}
+#flowPage .sc-edit{flex:none;box-sizing:content-box;width:16px;height:16px;padding:7px;border-radius:12px;background:#f4c34a26;fill:none!important;stroke:#ffd668!important;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:none!important;transition:background .2s}
+#flowPage .sc-field:focus-within .sc-edit{background:#ffd66857}
+#flowPage .sc-error{margin:7px 7.8cqw 0;color:#ffa48f;font-size:13px;line-height:1.4}
+#flowPage .sc-error:empty{display:none}
+
+#flowPage .sc h3{margin:18px 6cqw 10px;color:#fff3d2;font-size:max(17px,5cqw);font-weight:700;letter-spacing:-.01em}
+#flowPage .sc-split{--split:50%;position:relative;height:25cqw;min-height:92px;margin:0 5.6cqw;overflow:hidden;border:1px solid #b98a2e;border-radius:5cqw;background:linear-gradient(115deg,#7a4f0e 0%,#5b3908 45%,#3f2704 100%);box-shadow:inset 0 1px 0 #ffd98a40,0 12px 20px -14px #e0a52c80}
+#flowPage .sc-split>div{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#flowPage .sc-split span{font-size:max(12.5px,3.75cqw);font-weight:700;white-space:nowrap}
+#flowPage .sc-split strong{display:block;overflow:hidden;margin:.6cqw 0;font-size:5.9cqw;font-weight:700;line-height:1.2;letter-spacing:-.015em;white-space:nowrap;font-variant-numeric:lining-nums}
+#flowPage .sc-split small{font-size:max(11.5px,3.4cqw);font-weight:600}
+#flowPage .sc-in{left:0;width:var(--split);padding-left:5.6cqw;padding-right:1cqw;color:#fbeac2}
+#flowPage .sc-gain{right:0;left:calc(var(--split) - 3.5cqw);padding-left:12cqw;padding-right:3cqw;background:linear-gradient(150deg,#ffeaae 0%,#f6c654 48%,#e0a226 100%);clip-path:polygon(0 0,100% 0,100% 100%,8cqw 100%);color:#1a1002;transition:left .35s cubic-bezier(.22,1,.36,1)}
+
+#flowPage .sc-legend{margin:0 7.8cqw;padding:7px 0 8px;border-bottom:1px solid #b4862c}
+#flowPage .sc-legend div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:27px;font-size:max(13px,3.65cqw)}
+#flowPage .sc-legend dt{display:flex;align-items:center;gap:12px;color:#f1e2bd;white-space:nowrap}
+#flowPage .sc-legend dd{margin:0;overflow-wrap:anywhere;color:#f8e9c4;text-align:right;font-variant-numeric:tabular-nums}
+#flowPage .sc-legend i{width:14px;height:14px;border:1px solid #c8973a;border-radius:4px;background:linear-gradient(135deg,#8b5c12,#4a2e05)}
+#flowPage .sc-legend i.gain{border-color:#ffe6a2;background:linear-gradient(135deg,#ffedb5,#eeb43c)}
+
+#flowPage .sc-total{margin:0 7.8cqw;padding-top:11px;text-align:center}
+#flowPage .sc-total span{color:#eadcb6;font-size:max(13px,3.9cqw);font-weight:600}
+#flowPage .sc-total strong{display:block;overflow:hidden;color:#f4c868;font-size:11.6cqw;font-weight:700;line-height:1.22;letter-spacing:-.025em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 2px 14px #d9981f40}
+#flowPage .sc-go{display:block;width:calc(100% - 12.6cqw);min-height:56px;margin:12px 6.3cqw 0;border:1px solid #ffe9ab;border-radius:20px;background:linear-gradient(180deg,#ffe9a9 0%,#f5c75c 50%,#dc9d24 100%);color:#1b1102;font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:inset 0 1px 0 #fff4cf,inset 0 -3px 6px -3px #8a5c00,0 12px 22px -12px #f0ab1cb0;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+#flowPage .sc-go:active{transform:scale(.98)}
+#flowPage .sc button:focus-visible{outline:2px solid #ffe184;outline-offset:3px}
+#flowPage .sc-note{margin:12px 7.8cqw 0;color:#a89870;font-size:12px;line-height:1.45;text-align:center}
+@media(prefers-reduced-motion:reduce){#flowPage .sc *{transition:none!important}}
+
+@media(max-width:360px){#flowPage .sc-box{gap:4px;padding:0 6px 0 11px}#flowPage .sc-box input{font-size:17px}#flowPage .sc-edit{width:14px;height:14px;padding:5px;border-radius:8px}}
+/* Invested is onyx rather than brown: the classic black-and-gold pairing, so the gold side stands out. */
+#flowPage .sc-split{border-color:#d2a43c;background:linear-gradient(145deg,#34322d 0%,#1b1a17 48%,#0e0e0c 100%);box-shadow:inset 0 1px 0 #ffffff24,0 12px 20px -14px #e0a52c80}
+#flowPage .sc-in{color:#fff}
+#flowPage .sc-in span{color:#f2cd73}
+#flowPage .sc-in small{color:#cbc7bc}
+#flowPage .sc-legend i{border:1.5px solid #d2a43c;background:linear-gradient(135deg,#46433c,#141310)}
+#flowPage .sc-legend i.gain{border-color:#ffe6a2;background:linear-gradient(135deg,#ffedb5,#eeb43c)}
+#flowPage .sc-hero canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
+
+/* ---- SIP / Lumpsum switch ---- */
+#flowPage .sc-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;height:50px;margin:14px calc(5.6cqw + 10px) 15px}
+#flowPage .sc-rail{position:absolute;inset:0;transform:skewX(-22deg);border:1.5px solid #a98430;border-radius:16px;background:linear-gradient(180deg,#050505,#171716);box-shadow:inset 0 3px 8px #000,0 1px 0 #ffffff14}
+#flowPage .sc-pill{position:absolute;top:4px;bottom:4px;left:4px;right:50%;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,#fff0bd 0%,#f7cc5c 46%,#dd9f22 100%);box-shadow:inset 0 1px 0 #fff8df,inset 0 -3px 5px -2px #8a5c00,0 3px 8px -2px #000,0 0 18px -4px #f2b22ccc;transition:left .34s cubic-bezier(.22,1,.36,1),right .5s cubic-bezier(.22,1,.36,1) .07s}
+#flowPage .sc-tabs[data-mode="lump"] .sc-pill{left:50%;right:4px;transition:right .34s cubic-bezier(.22,1,.36,1),left .5s cubic-bezier(.22,1,.36,1) .07s}
+#flowPage .sc-pill::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:35%;background:linear-gradient(90deg,#ffffff00,#ffffffd9,#ffffff00)}
+#flowPage .sc.swap .sc-pill::after{animation:sc-shine .65s cubic-bezier(.4,0,.2,1) .22s}
+#flowPage .sc-tabs button{position:relative;z-index:1;min-width:0;padding:0;border:0;border-radius:12px;background:none;color:#e9dcb8;font:inherit;font-size:16px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
+#flowPage .sc-tabs button span{display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s}
+#flowPage .sc-tabs button:active span{transform:scale(.94)}
+#flowPage .sc-tabs button svg{width:19px;height:19px;fill:none!important;stroke:#efbd4c!important;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:none!important;transition:stroke .25s,transform .45s cubic-bezier(.22,1,.36,1)}
+#flowPage .sc-tabs button[aria-pressed="true"]{color:#171002;font-weight:700}
+#flowPage .sc-tabs button[aria-pressed="true"] svg{stroke:#171002!important}
+#flowPage .sc-tabs button[data-mode="sip"][aria-pressed="true"] svg{transform:rotate(360deg)}
+#flowPage .sc-tabs button[data-mode="lump"][aria-pressed="true"] svg{transform:scale(1.14)}
+/* The figures settle in again when the type changes. */
+#flowPage .sc.swap .sc-box input,#flowPage .sc.swap .sc-split strong,#flowPage .sc.swap .sc-total strong{animation:sc-rise .48s cubic-bezier(.22,1,.36,1) backwards}
+#flowPage .sc.swap .sc-split strong{animation-delay:.07s}
+#flowPage .sc.swap .sc-total strong{animation-delay:.14s}
+@keyframes sc-shine{to{left:120%}}
+@keyframes sc-rise{from{opacity:0;transform:translateY(9px)}}
+
+/* Onyx input fields, matching the Invested panel; the page is true black like the rest of the app. */
+#flowPage:has(.sc){background:#000}
+#flowPage .sc-box{border-color:#a98430;background:linear-gradient(180deg,#232322,#121211);box-shadow:inset 0 1px 0 #ffffff14}
+#flowPage .sc-field:hover .sc-box{border-color:#d9b04a}
+#flowPage .sc-field:focus-within .sc-box{border-color:#ffd668;background:#262624;box-shadow:0 0 0 3px #ffd66838}
+#flowPage .sc-edit{background:#ffffff12}
+#flowPage .sc-field:focus-within .sc-edit{background:#ffd66833}
+@media(prefers-reduced-motion:reduce){#flowPage .sc *,#flowPage .sc *::after{animation:none!important;transition:none!important}}
+/* Tighter rhythm so Calculate stays on screen on a typical phone. */
+#flowPage .sc-tabs{height:46px;margin-top:8px;margin-bottom:10px}
+#flowPage .sc-box{height:50px}
+#flowPage .sc-label{margin-bottom:5px}
+#flowPage .sc-fields{row-gap:9px}
+#flowPage .sc h3{margin-top:13px;margin-bottom:8px}
+#flowPage .sc-go{min-height:52px;margin-top:8px}
+
+/* ---- Spacing that fits the phone. data-fit is chosen in sipcalc.js: 0 roomiest, 3 most compact. ---- */
+div.flow#flowPage:has(.sc){padding-bottom:24px}
+#flowPage .flow-body:has(.sc){padding-bottom:0}
+#flowPage .flow-body>.sc{position:relative}
+#flowPage .sc .sc-tabs{height:48px;margin-top:20px;margin-bottom:22px}
+#flowPage .sc .sc-fields{row-gap:18px}
+#flowPage .sc .sc-label{margin-bottom:8px}
+#flowPage .sc .sc-box{height:52px}
+#flowPage .sc h3{margin-top:24px;margin-bottom:12px}
+#flowPage .sc .sc-total{padding-top:16px}
+#flowPage .sc .sc-go{min-height:54px;margin-top:14px}
+#flowPage .sc .sc-note{margin-top:9px;padding-bottom:4px}
+#flowPage .sc:not([data-fit="0"]) .sc-legend{display:none}
+
+#flowPage .sc[data-fit="2"] .sc-hero{aspect-ratio:auto;height:27cqw}
+#flowPage .sc[data-fit="2"] .sc-hero img,#flowPage .sc[data-fit="2"] .sc-hero canvas{object-fit:cover;object-position:right 30%}
+#flowPage .sc[data-fit="2"] .sc-hero h2{padding-top:0;font-size:8.6cqw}
+#flowPage .sc[data-fit="2"] .sc-hero p{margin-top:1.2cqw;font-size:12px}
+#flowPage .sc[data-fit="2"] .sc-tabs{height:44px;margin-top:14px;margin-bottom:16px}
+#flowPage .sc[data-fit="2"] .sc-fields{row-gap:13px}
+#flowPage .sc[data-fit="2"] .sc-label{margin-bottom:6px}
+#flowPage .sc[data-fit="2"] .sc-box{height:46px}
+#flowPage .sc[data-fit="2"] h3{margin-top:16px;margin-bottom:9px}
+#flowPage .sc[data-fit="2"] .sc-split{height:23cqw;min-height:80px}
+#flowPage .sc[data-fit="2"] .sc-total{padding-top:9px}
+#flowPage .sc[data-fit="2"] .sc-total strong{font-size:10cqw}
+#flowPage .sc[data-fit="2"] .sc-go{min-height:48px;margin-top:9px}
+
+/* Short phones: the sunrise becomes a slim title strip and the section heading goes. */
+#flowPage .sc[data-fit="3"] .sc-hero{aspect-ratio:auto;height:56px}
+#flowPage .sc[data-fit="3"] .sc-hero img,#flowPage .sc[data-fit="3"] .sc-hero canvas{object-fit:cover;object-position:right 35%}
+#flowPage .sc[data-fit="3"] .sc-hero h2{padding-top:12px;font-size:22px}
+#flowPage .sc[data-fit="3"] .sc-hero h2 br{display:none}
+#flowPage .sc[data-fit="3"] .sc-hero h2{word-spacing:.05em}
+#flowPage .sc[data-fit="3"] .sc-hero p,#flowPage .sc[data-fit="3"] h3,#flowPage .sc[data-fit="3"] .sc-note{display:none}
+#flowPage .sc[data-fit="3"] .sc-tabs{height:40px;margin-top:6px;margin-bottom:12px}
+#flowPage .sc[data-fit="3"] .sc-fields{row-gap:10px}
+#flowPage .sc[data-fit="3"] .sc-label{margin-bottom:4px}
+#flowPage .sc[data-fit="3"] .sc-name{font-size:13px}
+#flowPage .sc[data-fit="3"] .sc-box{height:42px}
+#flowPage .sc[data-fit="3"] .sc-split{height:72px;min-height:0;margin-top:14px}
+#flowPage .sc[data-fit="3"] .sc-split span{font-size:12px}
+#flowPage .sc[data-fit="3"] .sc-split strong{margin:0;font-size:17px}
+#flowPage .sc[data-fit="3"] .sc-split small{font-size:11px}
+#flowPage .sc[data-fit="3"] .sc-total{padding-top:8px}
+#flowPage .sc[data-fit="3"] .sc-total span{font-size:12px}
+#flowPage .sc[data-fit="3"] .sc-total strong{font-size:28px;line-height:1.15}
+#flowPage .sc[data-fit="3"] .sc-go{min-height:46px;margin-top:8px}
+#flowPage .flow-body>.sc{display:flex;flex-direction:column;row-gap:var(--air,0px)}
+#flowPage .sc>*{flex:none}
+/* No gold light along the bottom of the calculator. */
+#flowPage:has(.sc)::after{display:none}
+div.flow#flowPage:has(.sc){padding-bottom:max(10px,env(safe-area-inset-bottom))}
+/* Short screens: show the whole sun, smaller, on the right. Cropping it to a strip cut off the top,
+   which is where the glow pulses, so the animation seemed to stop. */
+#flowPage .sc[data-fit="3"] .sc-hero{height:92px}
+#flowPage .sc[data-fit="3"] .sc-hero img,#flowPage .sc[data-fit="3"] .sc-hero canvas{object-fit:contain;object-position:right center;-webkit-mask-image:none;mask-image:none}
+#flowPage .sc[data-fit="3"] .sc-hero h2{padding-top:30px}
+/* A line under the total when the money runs out before the chosen duration ends. */
+.sc-note{margin:6px 2px 0;color:#f2c95c;font-size:13px;font-weight:300;text-align:center}
+.sc-note:empty{display:none}
+
+/* SWP: a wallet paying out where the other calculators show the sunrise. Everything else is shared. */
+#flowPage .sc .swp-art{position:absolute;top:0;bottom:0;right:5cqw;aspect-ratio:525/480;pointer-events:none}
+#flowPage .sc .swp-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:lighten;filter:none!important}
+/* a coin leaves the wallet, again and again: the monthly payout */
+#flowPage .swp-art i{position:absolute;left:58%;top:42%;display:grid;width:5cqw;height:5cqw;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0b8,#e8ac2c 55%,#8d5c08);color:#4a2f00;font-size:3cqw;font-style:normal;font-weight:700;opacity:0;animation:swpOut 3.6s cubic-bezier(.3,.6,.5,1) infinite}
+#flowPage .swp-art i:nth-of-type(2){animation-delay:1.2s}
+#flowPage .swp-art i:nth-of-type(3){animation-delay:2.4s}
+@keyframes swpOut{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:1}55%{opacity:1;transform:translate(8cqw,-11cqw) scale(1)}78%,100%{opacity:0;transform:translate(11cqw,-8cqw) scale(.9)}}
+@media(prefers-reduced-motion:reduce){#flowPage .swp-art i{display:none}}
+/* STP: the coins cross from the first fund to the second along the arrow. */
+#flowPage .stp-art i{left:23%;top:42%;animation-name:stpHop;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+@keyframes stpHop{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:1}34%{opacity:1;transform:translate(10cqw,-12cqw) scale(1)}56%{opacity:1;transform:translate(21cqw,0) scale(.85)}66%,100%{opacity:0;transform:translate(21cqw,1cqw) scale(.6)}}
+/* SIP: a coin drops onto each stack in turn, shortest to tallest. */
+#flowPage .sip-art i{animation-name:sipDrop;animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+#flowPage .sip-art i:nth-of-type(1){left:22%;top:58%;--fall:-9cqw}
+#flowPage .sip-art i:nth-of-type(2){left:45%;top:44%;--fall:-9cqw}
+#flowPage .sip-art i:nth-of-type(3){left:68%;top:31%;--fall:-8cqw}
+@keyframes sipDrop{0%{opacity:0;transform:translateY(var(--fall)) scale(.9)}8%{opacity:1}28%{opacity:1;transform:translateY(0) scale(1,.55)}38%,100%{opacity:0;transform:translateY(0) scale(1,.4)}}

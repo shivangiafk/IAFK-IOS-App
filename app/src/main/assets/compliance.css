@@ -1,0 +1,57 @@
+/* Disclosures: the risk banner, the list of pages, the riskometer and the short warnings on other screens. */
+#flowPage .cp-banner{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid #6b5214;border-radius:16px;background:#14100a}
+#flowPage .cp-banner strong{font-size:15px;line-height:1.4;font-weight:600;color:#ffdb70}
+#flowPage .cp-banner span{font-size:13px;line-height:1.5;color:#a8a294}
+#flowPage .cp-demo{font-size:12px;line-height:1.5;color:#a8a294}
+#flowPage .cp-rows{display:flex;flex-direction:column;gap:8px}
+#flowPage .cp-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 16px;border:1px solid #3a2c0a;border-radius:16px;background:#0d0b06;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+#flowPage .cp-row:active{border-color:#eab52f;transform:scale(.985)}
+#flowPage .cp-copy{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+#flowPage .cp-copy strong{font-size:15px;font-weight:600;color:#f5f1e6}
+#flowPage .cp-copy small{font-size:12px;color:#a8a294}
+#flowPage .cp-go{flex:none;width:8px;height:8px;border-top:2px solid #a8a294;border-right:2px solid #a8a294;transform:rotate(45deg)}
+#flowPage .cp-sec h2{margin:8px 0 8px}
+#flowPage .cp-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+#flowPage .cp-list li{position:relative;padding-left:16px;font-size:14px;line-height:1.55;color:#d9d3c2}
+#flowPage .cp-list li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#eab52f}
+#flowPage .cp-steps{margin:0;padding:0;list-style:none;counter-reset:cp;display:flex;flex-direction:column;gap:12px}
+#flowPage .cp-steps li{counter-increment:cp;position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px 12px 52px;border:1px solid #3a2c0a;border-radius:16px;background:#0d0b06}
+#flowPage .cp-steps li::before{content:counter(cp);position:absolute;left:14px;top:12px;display:grid;place-items:center;width:28px;height:28px;border:1px solid #6b5214;border-radius:50%;font-size:13px;font-weight:600;color:#ffdb70}
+#flowPage .cp-steps strong{font-size:14px;font-weight:600;color:#f5f1e6}
+#flowPage .cp-steps span{font-size:13px;line-height:1.5;color:#a8a294}
+#flowPage .cp-scale{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#flowPage .cp-step{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+#flowPage .cp-step i{display:block;width:100%;height:calc(6px + var(--n) * 4px);align-self:end;border-radius:4px;background:hsl(calc(48 - var(--n) * 8) 70% 52%)}
+#flowPage .cp-step small{font-size:10.5px;line-height:1.2;color:#a8a294}
+#flowPage .cp-risk{margin:18px 0 0;padding-top:14px;border-top:1px solid #2a2110;font-size:12px;line-height:1.5;color:#a8a294}
+#flowPage .cp-risk.cp-review{margin:0;padding:0;border:0}
+#flowPage .cp-check>div{flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid #2a2110}
+#flowPage .cp-check>div:last-child{border:0}
+#flowPage .cp-check dt{color:#f5f1e6}
+#flowPage .cp-check dd{text-align:left;font-weight:400;color:#a8a294;font-size:13px}
+.cp-disc{margin:20px 16px 28px;padding-top:16px;border-top:1px solid #2a2110}
+.cp-disc p{margin:0 0 10px;font-size:12px;line-height:1.55;color:#a8a294}
+.cp-disc-link{padding:6px 0;border:0;background:none;color:#eab52f;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:340px){#flowPage .cp-step small{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){#flowPage .cp-row{transition:none}}
+
+/* hub redesign */
+#flowPage .cp-id{display:flex;flex-direction:column;gap:8px;width:100%;padding:20px;border:1px solid #6b5214;border-radius:20px;background:linear-gradient(180deg,#17120a,#0d0b06);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .18s cubic-bezier(.22,1,.36,1)}
+#flowPage .cp-id:active{transform:scale(.985)}
+#flowPage .cp-id-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#flowPage .cp-id-top small{font-size:12px;line-height:16px;color:#a8a294}
+#flowPage .cp-id-arn{font-size:32px;line-height:40px;font-weight:600;color:#ffdb70;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+#flowPage .cp-id-name{font-size:14px;line-height:20px;color:#efeadc}
+#flowPage .cp-id-grid{display:grid;grid-template-columns:1.2fr 1.3fr .8fr;gap:12px;margin-top:8px;padding-top:16px;border-top:1px solid #2e2410}
+#flowPage .cp-id-grid span{display:flex;flex-direction:column;gap:4px;min-width:0}
+#flowPage .cp-id-grid small{font-size:12px;line-height:16px;color:#a8a294}
+#flowPage .cp-id-grid b{font-size:13px;line-height:18px;font-weight:500;color:#efeadc}
+#flowPage .cp-risk-line{font-size:12px;line-height:18px;color:#a8a294;margin:0}
+#flowPage .cp-group{display:flex;flex-direction:column;gap:8px}
+#flowPage .cp-group{margin-top:12px}
+#flowPage .cp-group h3{margin:0 4px;font-size:13px;line-height:16px;font-weight:600;color:#d4a426}
+#flowPage .cp-list2{display:flex;flex-direction:column;border:1px solid #3a2c0a;border-radius:16px;background:#0d0b06;overflow:hidden}
+#flowPage .cp-list2 .cp-row{border:0;border-radius:0;background:transparent;min-height:60px}
+#flowPage .cp-list2 .cp-row+.cp-row{border-top:1px solid #241b08}
+#flowPage .cp-list2 .cp-row:active{background:#17120a;transform:none}
+#flowPage .cp-src{margin:8px 0 0;font-size:11px;line-height:16px;color:#7f7a6e;text-align:center}

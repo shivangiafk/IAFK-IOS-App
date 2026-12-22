@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="501" height="150" viewBox="0 0 501 150" fill="none">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="507" y1="0" x2="177.0" y2="0"><stop offset="0" stop-color="#e0a000"/><stop offset=".5" stop-color="#c98a00"/><stop offset="1" stop-color="#a8740f" stop-opacity="0"/></linearGradient>
+<radialGradient id="h"><stop offset="0" stop-color="#e0a000" stop-opacity=".8"/><stop offset=".45" stop-color="#c98a00" stop-opacity=".25"/><stop offset="1" stop-color="#c98a00" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M432.2 -44.0A74.8 34.0 0 0 0 507.0 -10.0" stroke="url(#g)" stroke-width="1" opacity="1.00" vector-effect="non-scaling-stroke"/>
+<path d="M409.0 -44.0A98.0 44.5 0 0 0 507.0 0.5" stroke="url(#g)" stroke-width="1" opacity="0.95" vector-effect="non-scaling-stroke"/>
+<path d="M385.8 -44.0A121.2 55.1 0 0 0 507.0 11.1" stroke="url(#g)" stroke-width="1" opacity="0.91" vector-effect="non-scaling-stroke"/>
+<path d="M362.6 -44.0A144.4 65.6 0 0 0 507.0 21.6" stroke="url(#g)" stroke-width="1" opacity="0.86" vector-effect="non-scaling-stroke"/>
+<path d="M339.4 -44.0A167.6 76.2 0 0 0 507.0 32.2" stroke="url(#g)" stroke-width="1" opacity="0.82" vector-effect="non-scaling-stroke"/>
+<path d="M316.2 -44.0A190.8 86.7 0 0 0 507.0 42.7" stroke="url(#g)" stroke-width="1" opacity="0.77" vector-effect="non-scaling-stroke"/>
+<path d="M293.0 -44.0A214.0 97.3 0 0 0 507.0 53.3" stroke="url(#g)" stroke-width="1" opacity="0.73" vector-effect="non-scaling-stroke"/>
+<path d="M269.8 -44.0A237.2 107.8 0 0 0 507.0 63.8" stroke="url(#g)" stroke-width="1.8" opacity="1.00" vector-effect="non-scaling-stroke"/>
+<path d="M246.6 -44.0A260.4 118.4 0 0 0 507.0 74.4" stroke="url(#g)" stroke-width="1" opacity="0.64" vector-effect="non-scaling-stroke"/>
+<path d="M223.4 -44.0A283.6 128.9 0 0 0 507.0 84.9" stroke="url(#g)" stroke-width="1" opacity="0.59" vector-effect="non-scaling-stroke"/>
+<path d="M200.2 -44.0A306.8 139.5 0 0 0 507.0 95.5" stroke="url(#g)" stroke-width="1" opacity="0.55" vector-effect="non-scaling-stroke"/>
+<path d="M177.0 -44.0A330.0 150.0 0 0 0 507.0 106.0" stroke="url(#g)" stroke-width="1" opacity="0.50" vector-effect="non-scaling-stroke"/>
+<circle cx="361.0" cy="41.0" r="18" fill="url(#h)"/>
+<path d="M361.0 25.7L365.5 41.0L361.0 56.3L356.5 41.0Z" fill="#e0a000"/>
+<path d="M339.4 41.0L361.0 37.8L382.6 41.0L361.0 44.1Z" fill="#e0a000"/>
+</svg>

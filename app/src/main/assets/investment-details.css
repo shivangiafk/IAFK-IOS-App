@@ -1,0 +1,114 @@
+/* Investment details: glass hero, a bold current-value card, a returns band and aligned metric rows. */
+#investmentDetailsPage .investment-details-content{display:flex!important;flex-direction:column;gap:14px;padding:16px 16px 28px!important}
+
+/* Hero */
+#investmentDetailsPage .investment-fund-hero{display:grid!important;grid-template-columns:56px minmax(0,1fr)!important;align-items:center!important;column-gap:16px!important;margin:0!important;padding:16px!important;min-height:0!important;border:1px solid #f3c64a38!important;border-radius:20px!important;background:linear-gradient(135deg,#ffe6a01c,#ffe6a006 50%,#ffe6a010)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #ffeeb83d,inset 0 -1px 0 #00000066,0 14px 26px -18px #000!important}
+#investmentDetailsPage .investment-hero-divider{display:none!important}
+#investmentDetailsPage .investment-hero-icon{display:grid;place-items:center;width:56px;height:56px;margin:0!important;padding:0!important;border:0!important;background:none!important}
+#investmentDetailsPage .investment-hero-art{content:url("wl-fund-icon.svg");width:56px!important;height:56px!important;object-fit:contain;filter:drop-shadow(0 8px 10px #000a)!important}
+#investmentDetailsPage .investment-fund-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+#investmentDetailsPage .investment-fund-copy h2{margin:0 0 2px!important;color:#fff;font-size:clamp(17px,5vw,19px)!important;font-weight:700!important;line-height:1.25!important;letter-spacing:-.01em;overflow-wrap:anywhere}
+#investmentDetailsPage .investment-fund-copy p{margin:0!important;color:#a99d7c!important;font-size:13px!important;line-height:1.35!important;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* Current value */
+#investmentDetailsPage .investment-current-card{position:relative;overflow:hidden;display:flex!important;flex-direction:column;align-items:center;gap:6px;margin:0!important;padding:18px 16px 20px!important;border:1px solid transparent!important;border-radius:20px!important;background:radial-gradient(90% 120% at 50% 0%,#5a4210 0%,#241a07 48%,#0e0b05 100%) padding-box,linear-gradient(160deg,#f3cb66,#8f6c1d 30%,#3d2e0d 62%,#a77f25) border-box!important;box-shadow:0 18px 36px -22px #d9a529aa,inset 0 1px #ffe7a033!important}
+#investmentDetailsPage .investment-current-label{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:0!important}
+#investmentDetailsPage .investment-current-label i{flex:1 1 0;max-width:64px;height:1px;background:linear-gradient(90deg,#0000,#e0a82a)}
+#investmentDetailsPage .investment-current-label i:last-child{background:linear-gradient(270deg,#0000,#e0a82a)}
+#investmentDetailsPage .investment-current-label span{color:#e0b84a;font-size:13px!important;font-weight:700!important;letter-spacing:.32em!important;text-indent:.32em}
+#investmentDetailsPage .investment-current-card>strong{display:block;margin:0!important;color:#ffd861!important;text-shadow:0 2px 0 #5c400a,0 10px 24px #eeb62c44;font-size:clamp(38px,11.4vw,46px)!important;font-weight:700!important;line-height:1.1!important;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Returns band */
+#investmentDetailsPage .investment-returns-card{display:grid!important;grid-template-columns:1fr;gap:0;margin:0!important;padding:4px 16px!important;border:1px solid #1f5c43!important;border-radius:20px!important;background:linear-gradient(180deg,#0b2a1e,#071a13)!important;box-shadow:inset 0 1px #3ee0a21f!important}
+#investmentDetailsPage .investment-returns-card>div{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:13px 0!important;min-height:0}
+#investmentDetailsPage .investment-returns-card>div+div{border-top:1px solid #1a4a38}
+#investmentDetailsPage .investment-returns-card span{color:#bfe5d3!important;font-size:14px!important;font-weight:600!important}
+#investmentDetailsPage .investment-returns-card strong{color:#3ee0a2!important;font-size:16px!important;font-weight:700!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+#investmentDetailsPage .investment-returns-card strong small{margin-left:3px;color:#7fe8bf;font-size:13px;font-weight:600}
+
+/* Metrics */
+#investmentDetailsPage .investment-metrics-list{display:flex!important;flex-direction:column!important;gap:10px!important;margin:0!important}
+#investmentDetailsPage .investment-metric-row{display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;align-items:center!important;column-gap:14px!important;margin:0!important;padding:14px 16px 14px 14px!important;border:1px solid transparent!important;border-radius:20px!important;background:linear-gradient(#130f07,#0b0905) padding-box,linear-gradient(160deg,#6b5117,#2a2008 45%,#5a4413) border-box!important;box-shadow:0 10px 22px -16px #000!important}
+#investmentDetailsPage .investment-metric-icon{display:grid;place-items:center;width:48px;height:48px;margin:0!important;border-radius:16px;background:radial-gradient(circle at 30% 20%,#3a2a08,#100c05);box-shadow:inset 0 0 0 1px #6b5117}
+#investmentDetailsPage .investment-metric-icon img{width:34px!important;height:34px!important;object-fit:contain}
+#investmentDetailsPage .im-pairs{display:flex;flex-direction:column;gap:10px;min-width:0}
+#investmentDetailsPage .im-pair{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0}
+#investmentDetailsPage .im-pair+.im-pair{padding-top:10px;border-top:1px solid #2a2008}
+#investmentDetailsPage .im-pair span{color:#a99d7c;font-size:14px;font-weight:500;line-height:1.3;white-space:nowrap}
+#investmentDetailsPage .im-pair strong{color:#fff;font-size:15.5px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* Past Orders */
+#investmentDetailsPage .investment-past-orders{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin:2px 0 0!important;padding:0 18px!important;border:1px solid #8f6c1d!important;border-radius:16px!important;background:linear-gradient(180deg,#1b1408,#0d0a05)!important;color:#f3c64a!important;font:inherit;font-size:15px!important;font-weight:700!important;box-shadow:inset 0 1px #ffe7a01f!important}
+#investmentDetailsPage .investment-orders-art{width:26px!important;height:26px!important}
+#investmentDetailsPage .investment-past-orders:after{content:"";width:8px;height:8px;margin-left:2px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+#investmentDetailsPage .investment-details-content>*{flex:none!important;min-height:0}
+#investmentDetailsPage .investment-details-content[hidden]{display:none!important}
+#investmentDetailsPage .investment-past-orders{height:54px!important;min-height:54px!important;max-height:none!important;flex:none!important}
+#investmentDetailsPage .investment-details-content{padding-bottom:24px!important}
+
+/* Sign colours and larger, brighter type. */
+#investmentDetailsPage .investment-returns-card strong.pos{color:#3ee0a2!important}
+#investmentDetailsPage .investment-returns-card strong.neg{color:#ff6f73!important}
+#investmentDetailsPage .investment-returns-card strong.zero{color:#e8e1cf!important}
+#investmentDetailsPage .investment-returns-card strong.pos small{color:#8cf0c7}
+#investmentDetailsPage .investment-returns-card strong.neg small{color:#ff9a9d}
+#investmentDetailsPage .investment-returns-card.is-neg{border-color:#7a2a2d!important;background:linear-gradient(180deg,#2c0f10,#190809)!important;box-shadow:inset 0 1px #ff6f731f!important}
+#investmentDetailsPage .investment-returns-card.is-neg>div+div{border-top-color:#4a1d1f}
+#investmentDetailsPage .investment-returns-card span{color:#e9f7f0!important;font-size:15px!important;font-weight:600!important}
+#investmentDetailsPage .investment-returns-card.is-neg span{color:#f6e4e4!important}
+#investmentDetailsPage .investment-returns-card strong{font-size:17.5px!important}
+#investmentDetailsPage .investment-returns-card strong small{font-size:14px!important}
+#investmentDetailsPage .im-pair span{color:#d9cfb2!important;font-size:15px!important;font-weight:500}
+#investmentDetailsPage .im-pair strong{font-size:16.5px!important;font-weight:700}
+#investmentDetailsPage .investment-fund-copy p{color:#cdc2a2!important;font-size:13px!important}
+#investmentDetailsPage .investment-fund-copy h2{font-size:clamp(18px,5.2vw,20px)!important}
+#investmentDetailsPage .investment-current-label span{font-size:13px!important;color:#f0c75a}
+
+/* Current value: label and figure on the left, the gold bar-chart art on the right, lit from the corner. */
+#investmentDetailsPage .investment-current-card{display:grid!important;grid-template-columns:minmax(0,1fr) 108px;grid-template-areas:"label art" "value art";align-items:center;justify-items:start;row-gap:8px;column-gap:4px;padding:20px 6px 22px 22px!important;text-align:left;background:radial-gradient(70% 120% at 100% 0%,#6a4d10 0%,#2c2008 42%,#0e0b05 78%) padding-box,linear-gradient(160deg,#f3cb66,#8f6c1d 30%,#3d2e0d 62%,#a77f25) border-box!important}
+#investmentDetailsPage .investment-current-card:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,#0000,#ffe7a0aa 30%,#0000)}
+#investmentDetailsPage .investment-current-card:after{display:block!important;grid-area:art;align-self:center;justify-self:end;content:"";width:108px;height:96px;margin:-8px 0;background:url("scheme-icons/high-return.png") center/contain no-repeat;mix-blend-mode:lighten;filter:drop-shadow(0 0 14px #f5b82e66)}
+#investmentDetailsPage .investment-current-label{grid-area:label;justify-content:flex-start!important;gap:10px!important;width:auto!important}
+#investmentDetailsPage .investment-current-label i{display:none!important}
+#investmentDetailsPage .investment-current-label span{display:flex;align-items:center;gap:10px;color:#e9c45a!important;font-size:13px!important;font-weight:700!important;letter-spacing:.26em!important;text-indent:0!important}
+#investmentDetailsPage .investment-current-label span:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f0b82e 60%,#a8730f);box-shadow:0 0 0 3px #eeb62c26,0 0 12px #eeb62c}
+#investmentDetailsPage .investment-current-card>strong{grid-area:value;color:#fff1c0!important;text-shadow:0 2px 0 #4a3206,0 12px 28px #eeb62c40;font-size:clamp(36px,10.6vw,43px)!important;letter-spacing:-.025em}
+#investmentDetailsPage .investment-current-card>strong{justify-self:stretch;min-width:0}
+#investmentDetailsPage .investment-current-card:after{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+
+/* Current value, no artwork: the figure gets the full width, so large amounts never collide with anything. */
+#investmentDetailsPage .investment-current-card{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"label" "value"!important;justify-items:stretch!important;row-gap:10px!important;padding:20px 22px 24px!important;background:radial-gradient(120% 140% at 0% 0%,#5e450f 0%,#2a1f08 40%,#0e0b05 78%) padding-box,linear-gradient(160deg,#f3cb66,#8f6c1d 30%,#3d2e0d 62%,#a77f25) border-box!important}
+#investmentDetailsPage .investment-current-card:after{content:""!important;display:block!important;grid-area:auto;position:absolute;left:22px;right:22px;bottom:0;width:auto;height:2px;margin:0;background:linear-gradient(90deg,#f6c744,#a8730f 55%,#0000);-webkit-mask-image:none;mask-image:none;filter:none;mix-blend-mode:normal;border-radius:2px 2px 0 0}
+#investmentDetailsPage .investment-current-label{width:100%!important}
+#investmentDetailsPage .investment-current-label span{flex:1 1 auto;width:100%}
+#investmentDetailsPage .investment-current-label span:after{content:"";flex:1 1 auto;height:1px;margin-left:6px;background:linear-gradient(90deg,#e0a82a88,#0000)}
+#investmentDetailsPage .investment-current-card>strong{justify-self:stretch!important;text-align:left;max-width:100%;font-size:clamp(40px,12vw,48px)!important;letter-spacing:-.03em}
+
+/* Current card motion: rises in, a light sweeps across, the glow and dot breathe. Replays each time the page opens. */
+@keyframes icRise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes icSweep{0%,55%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(330%) skewX(-18deg)}}
+@keyframes icGlow{0%,100%{box-shadow:0 18px 36px -22px #d9a52966,inset 0 1px #ffe7a033}50%{box-shadow:0 18px 44px -18px #f0b92ccc,inset 0 1px #ffe7a066}}
+@keyframes icDot{0%,100%{box-shadow:0 0 0 3px #eeb62c26,0 0 10px #eeb62c}50%{box-shadow:0 0 0 6px #eeb62c10,0 0 18px #ffd45a}}
+@keyframes icLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes icValue{from{opacity:0;transform:translateY(8px);letter-spacing:.02em}to{opacity:1;transform:none;letter-spacing:-.03em}}
+#investmentDetailsPage .investment-current-card{animation:icRise .6s cubic-bezier(.22,1,.36,1) both,icGlow 4.5s ease-in-out 1s infinite}
+#investmentDetailsPage .investment-current-card:before{left:0;right:auto;top:0;bottom:0;width:38%;height:auto;background:linear-gradient(100deg,#0000,#fff2c038 50%,#0000);animation:icSweep 5s ease-in-out 1s infinite;pointer-events:none}
+#investmentDetailsPage .investment-current-card:after{transform-origin:left;animation:icLine .9s cubic-bezier(.22,1,.36,1) .25s both}
+#investmentDetailsPage .investment-current-label span:before{animation:icDot 2.4s ease-in-out infinite}
+#investmentDetailsPage .investment-current-label span:after{transform-origin:left;animation:icLine .8s cubic-bezier(.22,1,.36,1) .2s both}
+#investmentDetailsPage .investment-current-card>strong{animation:icValue .7s cubic-bezier(.22,1,.36,1) .15s both}
+@media (prefers-reduced-motion:reduce){#investmentDetailsPage .investment-current-card,#investmentDetailsPage .investment-current-card:before,#investmentDetailsPage .investment-current-card:after,#investmentDetailsPage .investment-current-label span:before,#investmentDetailsPage .investment-current-label span:after,#investmentDetailsPage .investment-current-card>strong{animation:none!important}}
+
+/* Richer glow: a bright arc of light travels around the gold edge, the halo and the figure's own glow breathe together. */
+@property --ic-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes icOrbit{to{--ic-a:360deg}}
+@keyframes icHalo{0%,100%{box-shadow:0 0 0 1px #f3c64a18,0 16px 40px -20px #d9a529aa,0 0 26px -8px #f0b92c40,inset 0 0 28px -14px #f0b92c40}50%{box-shadow:0 0 0 1px #f3c64a40,0 18px 52px -16px #f0b92ce0,0 0 44px -6px #f6c74470,inset 0 0 40px -12px #f0b92c70}}
+@keyframes icText{0%,100%{text-shadow:0 2px 0 #4a3206,0 0 18px #eeb62c33,0 10px 28px #eeb62c33}50%{text-shadow:0 2px 0 #4a3206,0 0 26px #ffcf55aa,0 10px 34px #eeb62c66}}
+#investmentDetailsPage .investment-current-card{--ic-a:0deg;background:radial-gradient(120% 140% at 0% 0%,#5e450f 0%,#2a1f08 40%,#0e0b05 78%) padding-box,conic-gradient(from var(--ic-a),#4a3610 0deg,#8f6c1d 90deg,#4a3610 150deg,#4a3610 220deg,#ffe9a0 300deg,#fff6d0 330deg,#4a3610 360deg) border-box!important;animation:icRise .6s cubic-bezier(.22,1,.36,1) both,icHalo 4s ease-in-out 1s infinite,icOrbit 6s linear infinite}
+#investmentDetailsPage .investment-current-card>strong{animation:icValue .7s cubic-bezier(.22,1,.36,1) .15s both,icText 4s ease-in-out 1s infinite}
+@media (prefers-reduced-motion:reduce){#investmentDetailsPage .investment-current-card,#investmentDetailsPage .investment-current-card>strong{animation:none!important}}
+
+/* Text glow removed; the figure is static again. Edge light refined: a comet with a long fading tail on a slightly thicker border. */
+#investmentDetailsPage .investment-current-card>strong{animation:icValue .7s cubic-bezier(.22,1,.36,1) .15s both!important;text-shadow:0 2px 0 #4a3206,0 12px 28px #eeb62c40!important}
+#investmentDetailsPage .investment-current-card{border-width:2px!important;padding:19px 21px 23px!important;background:radial-gradient(120% 140% at 0% 0%,#5e450f 0%,#2a1f08 40%,#0e0b05 78%) padding-box,conic-gradient(from var(--ic-a),#5a4210 0deg,#7a5a16 120deg,#a8801f 200deg,#d9a92c 260deg,#f6d36a 305deg,#fffbe6 335deg,#fff 342deg,#5a4210 350deg,#5a4210 360deg) border-box!important;animation:icRise .6s cubic-bezier(.22,1,.36,1) both,icHalo 4s ease-in-out 1s infinite,icOrbit 5s linear infinite!important}
+@media (prefers-reduced-motion:reduce){#investmentDetailsPage .investment-current-card,#investmentDetailsPage .investment-current-card>strong{animation:none!important}}

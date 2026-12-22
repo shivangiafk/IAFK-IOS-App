@@ -1,0 +1,56 @@
+/* The scanner over the shield. Every timed part shares one 5.2s cycle so they stay in step. */
+#setup .bio-scan{--cycle:5.2s;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#setup .bio-scan .bs-lit,#setup .bio-scan .bs-hud{position:absolute;inset:0;width:100%;height:100%;margin:0;max-width:none}
+/* trimmed to the shield's outline so the lit band has no square ends */
+#setup .bio-scan .bs-shape{position:absolute;inset:0;mix-blend-mode:screen;clip-path:polygon(50% 22.8%,67.3% 25.5%,66.7% 33.1%,62.3% 38%,50% 42.7%,37.8% 38%,33.4% 33.1%,32.8% 25.5%)}
+#setup .bio-scan .bs-lit{object-fit:fill;filter:brightness(2) saturate(.75)!important;opacity:0;animation:bsLit var(--cycle) linear infinite}
+#setup .bio-scan svg *{filter:none}
+#setup .bio-scan .bs-hud path,#setup .bio-scan .bs-hud circle,#setup .bio-scan .bs-hud ellipse,#setup .bio-scan .bs-hud rect{stroke:none}
+
+#setup .bio-scan .bs-grid{opacity:0;animation:bsGrid var(--cycle) linear infinite}
+#setup .bio-scan .bs-sweep{opacity:0;animation:bsSweep var(--cycle) linear infinite}
+#setup .bio-scan .bs-trail{animation:bsDown var(--cycle) linear infinite}
+#setup .bio-scan .bs-lead{opacity:0;animation:bsUp var(--cycle) linear infinite}
+
+#setup .bio-scan .bs-hud .bs-link{fill:none!important;stroke:#fff0bd!important;stroke-width:1.8;stroke-dasharray:1;animation:bsLink var(--cycle) linear infinite;animation-delay:calc(var(--i)*.1s)}
+#setup .bio-scan .bs-point{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:bsPoint var(--cycle) linear infinite;animation-delay:calc(var(--i)*.13s)}
+#setup .bio-scan .bs-hud .bs-point circle{fill:none!important;stroke:#ffe596!important;stroke-width:2}
+#setup .bio-scan .bs-hud .bs-point .bs-core{fill:#fffdf2!important;stroke:none!important}
+
+#setup .bio-scan .bs-corner{animation:bsCorner var(--cycle) cubic-bezier(.3,.7,.3,1) infinite}
+#setup .bio-scan .bs-hud .bs-corner path{fill:none!important;stroke:#fff3c4!important;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+
+#setup .bio-scan .bs-dial,#setup .bio-scan .bs-orbit{transform-box:view-box;transform-origin:450px 555px;animation:bsTurn 40s linear infinite}
+#setup .bio-scan .bs-hud .bs-dial path{fill:none!important;stroke:#e9b73d!important;stroke-width:1.8;opacity:.45}
+#setup .bio-scan .bs-orbit{animation-duration:9s}
+#setup .bio-scan .bs-orbit2{animation-duration:14s;animation-direction:reverse}
+#setup .bio-scan .bs-hud .bs-orbit path{fill:none!important;stroke:#ffd45a!important;stroke-width:3.5;stroke-linecap:round}
+#setup .bio-scan .bs-hud .bs-orbit2 path{stroke-width:2;opacity:.6}
+#setup .bio-scan .bs-orbit circle{fill:#fff3c4}
+#setup .bio-scan .bs-hud .bs-progress{fill:none!important;stroke:#fff0bd!important;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:100;animation:bsProgress var(--cycle) linear infinite}
+
+#setup .bio-scan .bs-hud .bs-echo{fill:none!important;stroke:#ffe596!important;stroke-width:4;opacity:0;transform-box:view-box;transform-origin:450px 565px;animation:bsEcho var(--cycle) cubic-bezier(.16,1,.3,1) infinite}
+#setup .bio-scan .bs-hud .bs-echo2{stroke-width:2;animation-name:bsEcho2}
+#setup .bio-scan .bs-hud .bs-floor{fill:none!important;stroke:#ffc83c!important;stroke-width:2.4;opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:bsFloor 2.6s ease-out infinite}
+#setup .bio-scan .bs-floor2{animation-delay:1.3s}
+#setup .bio-scan .bs-mote{fill:#ffdd83;opacity:0;animation:bsMote var(--t) linear var(--w) infinite}
+
+/* 0-8% lock on · 8-36% sweep down · 36-62% sweep up · 64% locked */
+@keyframes bsSweep{0%,7%{opacity:0;transform:translateY(0)}9%{opacity:1}36%{transform:translateY(340px)}61%{opacity:1}64%,100%{opacity:0;transform:translateY(0)}}
+@keyframes bsLit{0%,7%{opacity:0;clip-path:inset(21.4% 31% 75.2% 31%)}9%{opacity:1}36%{clip-path:inset(40.9% 31% 55.7% 31%)}61%{opacity:1}64%{opacity:0;clip-path:inset(21.4% 31% 75.2% 31%)}66%{opacity:0;clip-path:inset(20% 28% 55% 28%)}68%{opacity:.6;clip-path:inset(20% 28% 55% 28%)}78%,100%{opacity:0;clip-path:inset(20% 28% 55% 28%)}}
+@keyframes bsDown{0%,35%{opacity:1}37%,100%{opacity:0}}
+@keyframes bsUp{0%,35%{opacity:0}38%,100%{opacity:1}}
+@keyframes bsGrid{0%,6%{opacity:0}14%,60%{opacity:.16}66%{opacity:.34}80%,100%{opacity:0}}
+@keyframes bsCorner{0%{transform:translate(var(--x),var(--y));opacity:0}8%{transform:translate(0,0);opacity:1}62%{opacity:1}65%{transform:translate(calc(var(--x)*-.3),calc(var(--y)*-.3))}70%{transform:translate(0,0);opacity:1}88%{opacity:0}100%{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes bsPoint{0%,12%{opacity:0;transform:scale(2.6)}17%{opacity:1;transform:scale(1)}58%{opacity:1}64%{transform:scale(1.45)}68%{transform:scale(1)}74%,100%{opacity:0}}
+@keyframes bsLink{0%,20%{stroke-dashoffset:1;opacity:0}21%{opacity:.85}30%{stroke-dashoffset:0}64%{opacity:.85}72%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes bsProgress{0%,7%{stroke-dashoffset:100;opacity:0}9%{opacity:1}62%{stroke-dashoffset:0}74%{stroke-dashoffset:0;opacity:1}84%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes bsEcho{0%,63%{opacity:0;transform:scale(1)}65%{opacity:1}84%,100%{opacity:0;transform:scale(1.3)}}
+@keyframes bsEcho2{0%,68%{opacity:0;transform:scale(1)}70%{opacity:.8}92%,100%{opacity:0;transform:scale(1.42)}}
+@keyframes bsTurn{to{transform:rotate(360deg)}}
+@keyframes bsFloor{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes bsMote{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(var(--r))}}
+
+#setup:not(.active) .bio-scan *{animation-play-state:paused!important}
+/* reduced motion: a quiet, still instrument */
+@media(prefers-reduced-motion:reduce){#setup .bio-scan *{animation:none!important}#setup .bio-scan .bs-lit,#setup .bio-scan .bs-sweep,#setup .bio-scan .bs-echo,#setup .bio-scan .bs-floor,#setup .bio-scan .bs-mote,#setup .bio-scan .bs-point,#setup .bio-scan .bs-link,#setup .bio-scan .bs-progress{display:none}}

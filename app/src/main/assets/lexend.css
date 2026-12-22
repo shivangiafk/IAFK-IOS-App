@@ -1,0 +1,31 @@
+/* Lexend, bundled so the app stays offline. It is the app font (--app-font in index.html);
+   below are the weights tuned for particular pages. */
+@font-face{font-family:"Lexend";src:url("fonts/lexend.ttf") format("truetype");font-weight:100 900;font-display:swap}
+
+/* Titles: SemiBold. Names: Medium. Supporting text: Light. Numbers and buttons: SemiBold / Medium. */
+#watchlistPage .watchlist-toolbar h1{font-size:21px!important;font-weight:600!important;letter-spacing:-.01em!important}
+#watchlistPage .watchlist-period{font-size:13px!important;font-weight:500!important}
+#watchlistPage .watchlist-row .watchlist-fund-copy strong{font-size:15px!important;font-weight:500!important;line-height:1.35!important;letter-spacing:-.005em;color:#fff}
+#watchlistPage .watchlist-row .watchlist-fund-copy small.wl-meta{font-size:12px!important;font-weight:300!important;color:#c3b894!important}
+#watchlistPage .watchlist-values strong{font-size:14px!important;font-weight:600!important}
+#watchlistPage .watchlist-values small.wl-other{font-size:11.5px!important;font-weight:300;color:#b0a68a!important}
+#watchlistPage .wl-other b{font-weight:500}
+#watchlistPage .watchlist-actions button{font-size:14px!important;font-weight:600!important;letter-spacing:0;white-space:nowrap}
+#watchlistPage .watchlist-selection-count,#watchlistPage .watchlist-empty{font-weight:400}
+
+/* Add funds sheet and delete confirmation belong to the same page. */
+#watchlistDialog .watchlist-dialog-head h2,#wlConfirm h2{font-weight:600;letter-spacing:-.01em}
+#watchlistDialog .watchlist-search{font-weight:300}
+#watchlistDialog .watchlist-picker-item strong{font-weight:500}
+#watchlistDialog .watchlist-picker-item small,#wlConfirm p{font-weight:300}
+#wlConfirm li{font-weight:400}
+#wlConfirm button{font-weight:600}
+
+/* Secure your account: gold SemiBold headings over Light descriptions. */
+#setup .setup-text .st-t1,#setup .setup-text .st-t2{font-weight:600}
+#setup .setup-text .st-d1,#setup .setup-text .st-d2{font-weight:300}
+/* Lexend is wider than the old font: keep these lines clear of the icons and the Required tag beside them. */
+#setup .setup-text .st-secure{font-size:2.5cqw;letter-spacing:.11em}
+#setup .setup-text .st-d1,#setup .setup-text .st-d2{font-size:3.35cqw}
+#setup .setup-text .st-note{font-size:3.15cqw}
+#setup .setup-text .st-t1,#setup .setup-text .st-t2{font-size:4.3cqw}

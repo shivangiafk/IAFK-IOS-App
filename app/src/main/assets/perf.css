@@ -1,0 +1,17 @@
+/* Smoothness on slow phones. Nothing here changes how a screen looks, only how much work the phone does to draw it. */
+
+/* Blurring what sits behind a card is redone on every scroll frame. These cards sit on plain black,
+   so the blur showed nothing; the tinted fill stays. Dialog scrims are already 84% opaque. */
+#schemeDetailsPage .scheme-hero,#investmentDetailsPage .investment-fund-hero,#searchPage .fund-search-result,
+#searchPage .fund-search-results .fund-search-result,#watchlistPage .watchlist-row,
+.logout-ask,#watchlistDialog.watchlist-dialog,.wl-confirm,.login-help-dialog{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* The light that travels round the gold cards turns a registered colour angle, which the phone redraws on the
+   main thread every frame. Thirty steps a second is the same motion to the eye at five seconds a turn, for half the work. */
+.pf-aura{animation:pfOrbit 5s steps(150) infinite}
+@media(prefers-reduced-motion:reduce){.pf-aura{animation:none}}
+
+/* The app frame never grows wider than the phone, whatever a screen holds: the Portfolio cards made it 12px too wide on small phones. */
+body{grid-template-columns:minmax(0,1fr)}
+.stage,.device{min-width:0;max-width:100%}
+html,body{overflow-x:hidden}

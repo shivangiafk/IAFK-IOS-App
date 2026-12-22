@@ -1,0 +1,46 @@
+/* SIPs tab body. Names and amounts lead; the gold is kept to the total, the active tab and the timeline.
+   Header and footer are not styled here. */
+#sipsPage .sips-content{padding:16px 16px 24px}
+.sip-total-card{overflow:hidden;border:1px solid #8f6c1d;border-radius:20px;background:radial-gradient(120% 95% at 88% 12%,#5a4210 0%,#2a1f08 36%,#120e06 68%,#0d0b06 100%);box-shadow:inset 0 1px #ffe7a026,0 10px 24px -12px #d9a52966}
+.sip-total-main{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 12px 12px 18px}
+.sip-total-main>div{display:flex;flex:1 1 0;min-width:0;flex-direction:column;gap:6px}
+.sip-total-main span{color:#e9d9ac;font-size:14px;line-height:1.3;font-weight:500}
+#sipsPage .sip-total-card .monthly-total{margin:0!important;color:#ffd861;font-size:clamp(32px,10.4vw,40px)!important;line-height:1.05;font-weight:700!important;letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sip-total-main img{flex:0 1 104px;width:104px;min-width:64px;height:auto;mix-blend-mode:lighten}
+.sip-total-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);margin:0;padding:12px 0;border-top:1px solid #6b5117;background:#0000004d}
+.sip-total-facts>div{display:flex;min-width:0;flex-direction:column;align-items:center;gap:4px;padding:0 6px;text-align:center}
+.sip-total-facts>div+div{border-left:1px solid #4d3b12}
+.sip-total-facts dt{color:#c9b888;font-size:12px;line-height:1.25;white-space:nowrap}
+.sip-total-facts dd{margin:0;color:#fff;font-size:16px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sip-tabs{display:flex;gap:8px;margin-top:16px}
+.sip-tabs .sip-tab{flex:1 1 0;min-width:0;min-height:38px;padding:0 4px;border:1px solid #3a352a;border-radius:999px;background:none;color:#d6cfbd;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sip-tabs .sip-tab.selected{border-color:#eeb62c;background:#eeb62c;color:#171103}
+.sip-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:24px 0 8px}
+.sip-heading h2{margin:0;color:#fff;font-size:16px;line-height:1.3;font-weight:600}
+.sip-sort{display:flex;align-items:center;gap:6px;min-height:36px;padding:0;border:0;background:none;color:#eeb62c;font-family:inherit;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer}
+.sip-sort svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sip-timeline{display:flex;flex-direction:column}
+.sip-item{position:relative;display:grid;grid-template-columns:34px 7px minmax(0,1fr);align-items:center;column-gap:12px}
+/* A hairline joins the dots from the first row to the last. */
+.sip-item::before{content:"";position:absolute;left:49px;top:0;bottom:0;width:1px;background:#4a3b17}
+.sip-item:first-child::before{top:50%}
+.sip-item:last-child::before{bottom:50%}
+.sip-item:only-child::before{display:none}
+.sip-date{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums}
+.sip-date strong{color:#fff;font-size:18px;line-height:1.15;font-weight:700}
+.sip-date small{color:#c9a54a;font-size:12px;line-height:1.3;font-weight:500}
+.sip-dot{position:relative;width:7px;height:7px;border-radius:50%;background:#eeb62c}
+.sip-card{display:block;width:100%;min-height:78px;padding:14px 0;border:0;border-bottom:1px solid #26231c;background:none;color:#fff;text-align:left;font-family:inherit;cursor:pointer}
+.sip-item:last-child .sip-card{border-bottom:0}
+.sip-card-copy{display:flex;min-width:0;flex-direction:column;gap:6px}
+.sip-card-copy strong{font-size:15px;line-height:1.35;font-weight:500;color:#f4f1ea;text-wrap:balance}
+.sip-card-copy span{font-size:18px;line-height:1.2;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.sip-item.paused .sip-date strong,.sip-item.paused .sip-card-copy strong,.sip-item.paused .sip-card-copy span{color:#a59f90}
+.sip-tab:focus-visible,.sip-sort:focus-visible,.sip-card:focus-visible,.scheme-info:focus-visible{outline:2px solid #ffd45a;outline-offset:2px}
+.sip-timeline .flow-empty{margin:18px 0 4px;text-align:center}
+
+/* Scheme Details: holding figures, shown only for a scheme opened from a SIP card. */
+#schemeDetailsPage .scheme-extra-metrics[hidden]{display:none}
+.scheme-info{display:inline-grid;place-items:center;width:22px;height:22px;margin:-4px 0;padding:0;border:0;background:none;color:#eeb62c;vertical-align:middle;cursor:pointer}
+.scheme-info svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#schemeXirr.down{color:#ff6b5e}

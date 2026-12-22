@@ -1,0 +1,16 @@
+/* Bullion edge: one solid gold rule under every screen header and along the foot of flow screens, the same
+   rule the bottom menu carries. It replaces the old gold flares. */
+.rp-flare,.pr-flare,.sr-flare,.hr-swoosh-top,#flowPage::before{display:none!important}
+
+.flow-header,#profilePage .pr-head,.rp-head,#searchPage .fund-search-header,.scheme-details-header,.investment-details-header,
+#home .dashboard-header,#forYouPage .for-you-header,#sipsPage .for-you-header,#watchlistPage .for-you-header{position:relative}
+.flow-header,.scheme-details-header,.investment-details-header{border-bottom:0!important}
+
+.flow-header::after,#profilePage .pr-head::after,.rp-head::after,#searchPage .fund-search-header::after,.scheme-details-header::after,.investment-details-header::after,
+#home .dashboard-header::after,#forYouPage .for-you-header::after,#sipsPage .for-you-header::after,#watchlistPage .for-you-header::after,#highReturnPage .hr-rule{
+  content:"";position:absolute;z-index:3;bottom:0;height:3px;pointer-events:none;background:linear-gradient(90deg,#d4a42600,#d4a426 18%,#ffe39a 50%,#d4a426 82%,#d4a42600);box-shadow:0 -1px 0 #ffe39a47}
+.flow-header::after,.scheme-details-header::after,.investment-details-header::after,
+#home .dashboard-header::after,#forYouPage .for-you-header::after,#sipsPage .for-you-header::after,#watchlistPage .for-you-header::after{left:0;right:0}
+#profilePage .pr-head::after,.rp-head::after,#searchPage .fund-search-header::after{left:-16px;right:-16px}
+/* High return already has its own divider; it becomes the same rule. */
+#highReturnPage .hr-rule{position:relative!important;z-index:3;height:3px!important;margin:0!important;background:linear-gradient(90deg,#d4a42600,#d4a426 18%,#ffe39a 50%,#d4a426 82%,#d4a42600)!important;box-shadow:0 -1px 0 #ffe39a47!important}

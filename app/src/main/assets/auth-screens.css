@@ -1,0 +1,31 @@
+/* "Verify it's you" and "Screen lock": the ring and icon are painted, everything you read or press is real.
+   Positions are percentages of the 941 x 1672 artwork; type scales with its width. */
+.verify-art-screen,.credential-art-screen{container-type:inline-size}
+.auth-live{position:absolute;inset:0;z-index:1;pointer-events:none;text-align:center;line-height:1.2}
+.auth-live>*{position:absolute;left:4%;right:4%;margin:0;transform:translateY(-50%)}
+.auth-live .al-tag{left:50%;right:auto;transform:translate(-50%,-50%);white-space:nowrap;padding:2.2cqw 4.2cqw;border:1px solid #c99a35;border-radius:999px;color:#ffdc7a;font-size:2.7cqw;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.auth-live .al-title{color:#fdf6e6;font-weight:600;letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+.auth-live .al-desc{color:#ded8cc;font-size:3.7cqw;font-weight:300;line-height:1.55}
+.auth-live .al-foot{color:#a8a296;font-size:2.95cqw;font-weight:300}
+.auth-live .auth-rule{left:8%;right:8%;display:flex;align-items:center;gap:5cqw}
+.auth-rule i{flex:1;height:1px;background:linear-gradient(90deg,#c9921f00,#e0ab34)}
+.auth-rule i:last-child{transform:scaleX(-1)}
+.auth-rule svg{width:5cqw;height:5cqw;fill:none!important;stroke:#f0c052!important;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:none!important;box-shadow:none!important}
+#verifyScreen .al-tag{top:41%}#verifyScreen .al-title{top:48.4%;font-size:8cqw}#verifyScreen .al-desc{top:56.6%}
+#verifyScreen .auth-rule{top:85.5%}#verifyScreen .al-foot{top:90.2%}
+#credentialScreen .al-tag{top:31.1%}#credentialScreen .al-title{top:38.5%;font-size:6.7cqw}#credentialScreen .al-desc{top:49.5%}
+#credentialScreen .auth-rule{top:85.7%}#credentialScreen .al-foot{top:91%}
+
+#verifyScreen button span,#credentialScreen button span{display:block;white-space:nowrap}
+#authFingerprintSuccess,#authCredentialSuccess{left:5.2%!important;width:89.6%!important;top:65.3%!important;height:7.8%!important;display:flex!important;align-items:center;justify-content:center;border:0!important;border-radius:4cqw!important;background:linear-gradient(180deg,#fddc86,#f3bf4b 55%,#e3a429)!important;box-shadow:inset 0 1px #fff0c2,0 0 7cqw -2cqw #e8aa2e99!important;color:#140e02!important;font-size:4.1cqw!important;font-weight:600!important;cursor:pointer;transition:transform .16s ease-out,filter .16s ease-out}
+#authCredentialSuccess{font-size:3.55cqw!important;top:66%!important}
+#authFallback,#authTryFingerprint{left:14%!important;width:72%!important;top:74.6%!important;height:5.5%!important;display:flex!important;align-items:center;justify-content:center;background:transparent!important;box-shadow:none!important;color:#fbd06a!important;font-size:4cqw!important;font-weight:600!important;cursor:pointer;transition:transform .16s ease-out}
+#authTryFingerprint{top:75.4%!important;font-size:3.8cqw!important}
+#authFingerprintSuccess:active,#authCredentialSuccess:active{transform:scale(.97);filter:brightness(.94)}
+#authFallback:active,#authTryFingerprint:active{transform:scale(.96)}
+
+#credentialScreen .credential-hit-row{left:13.4%;width:73.2%;top:55.6%;height:5.5%;box-sizing:border-box;padding:.9cqw;gap:.9cqw;border:1px solid #8f6c24;border-radius:999px}
+#credentialScreen .credential-hit{display:flex!important;align-items:center;justify-content:center;height:100%;border-radius:999px!important;color:#f8d886!important;font-size:3.4cqw!important;font-weight:500!important;box-shadow:none!important;transition:background-color .18s ease-out}
+#credentialScreen .credential-hit.selected{background:linear-gradient(180deg,#5c4a18,#3d300d)!important;box-shadow:inset 0 0 0 1px #c9a23c!important;color:#ffe29a!important;font-weight:600!important}
+#credentialClose{left:3%!important;top:2.3%!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important;box-shadow:none!important;cursor:pointer}
+#credentialClose svg{width:24px;height:24px;fill:none!important;stroke:#fdf6e6!important;stroke-width:2;stroke-linecap:round;filter:none!important;box-shadow:none!important}

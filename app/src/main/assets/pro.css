@@ -1,0 +1,53 @@
+/* Professional finish: registration mark, as-of dates, loading skeleton, value chart, empty-state art. */
+
+/* 1. Registration mark in screen headers */
+.pro-arn{position:relative;z-index:6;display:inline-flex;align-items:center;gap:6px;flex:none;margin-left:auto;padding:3px 10px 3px 8px;border:1px solid #4a3a10;border-radius:999px;background:#0d0b06;color:#d4a426;font:600 11px/16px Lexend,"Segoe UI",Arial,sans-serif;letter-spacing:.02em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s ease,background-color .2s ease}
+.pro-arn::before{content:"";width:6px;height:6px;border-radius:50%;background:#d4a426}
+.pro-arn:active{border-color:#d4a426;background:#17120a}
+.pro-arn[hidden]{display:none}
+@media(max-width:340px){.pro-arn{display:none}}
+
+/* 2. As-of caption */
+.pro-asof{margin:8px 4px 0;font-size:12px;line-height:16px;color:#a8a294}
+.scheme-metrics-card+.pro-asof{margin:-4px 4px 12px}
+
+/* 3. Skeleton while a data screen opens */
+.pro-skel{position:absolute;left:0;right:0;top:64px;bottom:0;z-index:30;display:flex;flex-direction:column;gap:12px;padding:12px 16px;background:#000;pointer-events:none;opacity:1;transition:opacity .26s ease}
+.pro-skel.out{opacity:0}
+.pro-skel i{display:block;position:relative;overflow:hidden;border-radius:16px;background:#14100a;border:1px solid #241b08}
+.pro-skel i:nth-child(1){height:168px;border-radius:20px}
+.pro-skel i:nth-child(n+2){height:64px}
+.pro-skel i::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,#d4a42622,transparent);animation:pro-sh .8s cubic-bezier(.4,0,.2,1) 1 both}
+@keyframes pro-sh{to{transform:translateX(100%)}}
+
+/* 4. Value over time */
+.pc{position:relative;margin-top:16px;padding:16px 16px 14px;border:1px solid #3a2c0a;border-radius:20px;background:linear-gradient(180deg,#120e06,#0b0904)}
+.pc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pc-top h2{margin:0;font-size:15px;line-height:20px;font-weight:600;color:#ffd861}
+.pc-seg{display:flex;gap:2px;padding:2px;border:1px solid #2e2410;border-radius:999px;background:#0000004d}
+.pc-seg button{min-width:36px;height:28px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#a8a294;font:500 12px/16px Lexend,"Segoe UI",Arial,sans-serif;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.pc-seg button[aria-selected="true"]{background:#2a2008;color:#ffd861;box-shadow:inset 0 0 0 1px #6b5214}
+.pc-fig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pc-val{font-size:26px;line-height:32px;font-weight:600;color:#fff}
+.pc-delta{font-size:13px;line-height:18px;font-weight:500;color:#3ee0a2}
+.pc-delta.down{color:#ff8a7a}
+.pc-date{margin-top:2px;font-size:12px;line-height:16px;color:#a8a294;min-height:16px}
+.pc-plot{position:relative;margin-top:8px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.pc-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.pc-grid{stroke:#ffffff14;stroke-width:1;shape-rendering:crispEdges}
+.pc-tick{fill:#8f8a7d;font:400 10px/1 Lexend,"Segoe UI",Arial,sans-serif}
+.pc-inv{fill:none;stroke:#8f8a7d;stroke-width:1.2;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.pc-line{fill:none;stroke:url(#pcg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pc-cur{stroke:#ffd86166;stroke-width:1;shape-rendering:crispEdges}
+.pc-dot{fill:#ffd861;stroke:#000;stroke-width:2}
+.pc-legend{display:flex;gap:16px;margin-top:10px;font-size:12px;line-height:16px;color:#a8a294}
+.pc-legend span{display:inline-flex;align-items:center;gap:6px}
+.pc-legend span::before{content:"";width:14px;height:0;border-top:2px solid #ffd861}
+.pc-legend span+span::before{border-top:1.5px dashed #8f8a7d}
+.pc-note{margin:8px 0 0;font-size:11px;line-height:16px;color:#7f7a6e}
+
+/* 5. Empty states */
+.flow-empty,.fund-search-empty{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:30ch;margin:0 auto}
+.flow-empty::before,.fund-search-empty::before{content:"";width:120px;height:90px;background:url("empty-tray.svg") center/contain no-repeat}
+
+@media(prefers-reduced-motion:reduce){.pro-skel{display:none}.pro-arn,.pc-seg button{transition:none}}

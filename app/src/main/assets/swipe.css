@@ -1,0 +1,73 @@
+/* Watchlist swipes: raised keys grow in the space the row leaves behind. Each has a lit top, a solid lip below it,
+   and an icon on a raised disc; pressing one sinks it onto its lip. */
+#watchlistPage .watchlist-fund-list{position:relative}
+#watchlistPage .watchlist-row{touch-action:pan-y}
+html body #watchlistPage .watchlist-row.sw-on{position:relative;z-index:2;transition:none!important}
+html body #watchlistPage .watchlist-row.sw-on:active{scale:1}
+html body #watchlistPage .watchlist-row.sw-glide{transition:transform .24s cubic-bezier(.22,1,.36,1)!important}
+#watchlistPage .sw-under{position:absolute;left:0;right:0;display:flex;justify-content:space-between;z-index:1}
+:is(#watchlistPage,.tu-stage) .sw-side{display:flex;width:0;height:100%;overflow:hidden}
+#watchlistPage .sw-under.sw-glide .sw-side{transition:width .24s cubic-bezier(.22,1,.36,1)}
+:is(#watchlistPage,.tu-stage) .sw-right{justify-content:flex-end}
+html body :is(#watchlistPage,.tu-stage) .sw-btn{position:relative;display:flex;flex:1 1 0;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:calc(100% - 6px);margin:1px 3px 0 0;padding:0;overflow:hidden;border:0;border-radius:16px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.01em;line-height:1;white-space:nowrap;cursor:pointer;transition:translate .1s,box-shadow .1s}
+/* the light catching the top half */
+html body :is(#watchlistPage,.tu-stage) .sw-btn::before{content:"";position:absolute;left:3px;right:3px;top:2px;height:42%;border-radius:13px 13px 40% 40%;background:linear-gradient(180deg,var(--sheen),#fff0);pointer-events:none}
+:is(#watchlistPage,.tu-stage) .sw-disc{position:relative;display:grid;flex:none;width:34px;height:34px;place-items:center;border-radius:50%;scale:.6;transition:scale .28s cubic-bezier(.3,1.5,.5,1)}
+:is(#watchlistPage,.tu-stage) .sw-side:not([inert]) .sw-disc{scale:1}
+:is(#watchlistPage,.tu-stage) .sw-btn span{position:relative}
+html body :is(#watchlistPage,.tu-stage) .sw-btn svg{width:18px;height:18px;fill:none!important;stroke:currentColor!important;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:none!important}
+html body :is(#watchlistPage,.tu-stage) .sw-btn:active{translate:0 3px}
+
+html body :is(#watchlistPage,.tu-stage) .sw-once{--sheen:#ffffff1f;background:linear-gradient(180deg,#4a3a12 0%,#2b2108 55%,#1c1505 100%);box-shadow:inset 0 0 0 1px #c99a2299,inset 0 1px 0 #ffe9a866,0 4px 0 #6d5110,0 8px 12px -4px #000}
+html body :is(#watchlistPage,.tu-stage) .sw-once:active{box-shadow:inset 0 0 0 1px #c99a2299,0 1px 0 #6d5110,0 3px 6px -3px #000}
+html body :is(#watchlistPage,.tu-stage) .sw-once .sw-disc{background:radial-gradient(circle at 35% 28%,#fff3c4,#f0bd35 52%,#9a6c0c);box-shadow:inset 0 -2px 3px #7a530599,inset 0 1px 1px #fff8,0 3px 6px #0009}
+html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-once,html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-once span{color:#ffe18a!important}
+html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-once .sw-disc,html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-once svg{color:#2a1c02!important}
+
+html body :is(#watchlistPage,.tu-stage) .sw-sip{--sheen:#ffffffa6;background:linear-gradient(180deg,#ffe9a3 0%,#f3c23c 52%,#cf9416 100%);box-shadow:inset 0 0 0 1px #fff1bd99,inset 0 -3px 6px #9b6b0855,0 4px 0 #8a5f0a,0 8px 12px -4px #000}
+html body :is(#watchlistPage,.tu-stage) .sw-sip:active{box-shadow:inset 0 0 0 1px #fff1bd99,0 1px 0 #8a5f0a,0 3px 6px -3px #000}
+html body :is(#watchlistPage,.tu-stage) .sw-sip .sw-disc{background:radial-gradient(circle at 35% 28%,#5a4716,#241a04 62%,#0e0a01);box-shadow:inset 0 1px 1px #ffe08a66,0 3px 6px #5c3f0499}
+html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-sip,html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-sip span{color:#2a1c02!important}
+html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-sip .sw-disc,html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-sip svg{color:#ffd861!important}
+
+html body :is(#watchlistPage,.tu-stage) .sw-right .sw-btn{flex:1 0 auto;min-width:calc(100% - 4px);margin:1px 0 0 4px;--sheen:#ffffff4d;background:linear-gradient(180deg,#e8635a 0%,#bd3229 52%,#8c1d17 100%);box-shadow:inset 0 0 0 1px #ffb1aa66,inset 0 -3px 6px #4d0a0755,0 4px 0 #5e100c,0 8px 12px -4px #000}
+html body :is(#watchlistPage,.tu-stage) .sw-right .sw-btn:active{box-shadow:inset 0 0 0 1px #ffb1aa66,0 1px 0 #5e100c,0 3px 6px -3px #000}
+html body :is(#watchlistPage,.tu-stage) .sw-del .sw-disc{background:radial-gradient(circle at 35% 28%,#fff,#ffd9d5 45%,#e48d85);box-shadow:inset 0 -2px 3px #a8362c66,0 3px 6px #3d060499}
+html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-del,html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-del span{color:#fff!important}
+html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-del .sw-disc,html body :is(#watchlistPage,.tu-stage) .sw-btn.sw-del svg{color:#8c1d17!important}
+#watchlistPage .sw-under.sw-full .sw-del .sw-disc{scale:1.22}
+
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-once{--sheen:#ffffffcc;background:linear-gradient(180deg,#fffaf0,#f6e6b4);box-shadow:inset 0 0 0 1px #d9b85a,0 4px 0 #c9a54a,0 8px 12px -6px #5a471080}
+html.theme-light body :is(#watchlistPage,.tu-stage) .sw-btn.sw-once,html.theme-light body :is(#watchlistPage,.tu-stage) .sw-btn.sw-once span{color:#5c4204!important}
+@media(prefers-reduced-motion:reduce){html body #watchlistPage .watchlist-row.sw-glide,#watchlistPage .sw-under.sw-glide .sw-side,:is(#watchlistPage,.tu-stage) .sw-disc{transition:none!important}}
+
+/* Delete confirmation: a bin that lifts its lid, the schemes about to go, and two raised keys. */
+html body .wl-confirm{background:#000000e0}
+html body .wl-confirm .wl-confirm-card{width:min(100%,328px);padding:20px 20px 24px;border:0;border-radius:28px;background:linear-gradient(180deg,#1d1311 0%,#100b0a 46%,#0b0807 100%);box-shadow:inset 0 0 0 1px #ff8a8226,inset 0 1px 0 #ffffff14,0 30px 60px -18px #000;animation:wlPop .34s cubic-bezier(.3,1.35,.5,1)}
+html body .wl-confirm .wl-confirm-icon{width:88px;height:88px;margin:0 auto 8px;border-radius:0;background:radial-gradient(closest-side,#e2554b33,#e2554b00);box-shadow:none}
+html body .wl-confirm .wl-confirm-icon:after{display:none}
+.wl-confirm .wl-confirm-icon svg{display:block;width:100%;height:100%;overflow:visible}
+.wl-confirm .wl-lid{transform-origin:14px 20px;animation:wlLid .7s cubic-bezier(.3,.7,.3,1) .16s both}
+html body .wl-confirm .wl-confirm-card h2{margin:0 0 12px;color:#fbf5e4;font-size:20px;font-weight:600;line-height:1.3;text-wrap:balance}
+html body .wl-confirm .wl-confirm-card ul{gap:6px;margin:0 0 12px}
+html body .wl-confirm .wl-confirm-card li{padding:12px 14px;border-radius:14px;background:#00000080;box-shadow:inset 0 2px 5px #000a,0 1px 0 #ffffff12;color:#fbf5e4;font-size:13px;font-weight:600}
+html body .wl-confirm .wl-confirm-card li.more{padding:2px;background:none;box-shadow:none;color:#a89f88;font-weight:500}
+html body .wl-confirm .wl-confirm-card p{margin:0 0 20px;color:#b3a993;font-size:13px;line-height:1.5}
+html body .wl-confirm .wl-confirm-actions{gap:12px}
+html body .wl-confirm .wl-confirm-actions button{min-height:50px;margin:0;border:0;border-radius:999px;font-size:15px;font-weight:700;transition:translate .1s,box-shadow .1s}
+html body .wl-confirm .wl-confirm-actions button:active{transform:none;translate:0 3px}
+html body .wl-confirm #wlConfirmCancel{background:linear-gradient(180deg,#2e2a20,#1a170f);color:#f3ecd8;box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #ffffff14,0 4px 0 #090806,0 8px 12px -4px #000}
+html body .wl-confirm #wlConfirmCancel:active{box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #ffffff14,0 1px 0 #090806}
+html body .wl-confirm #wlConfirmOk{background:linear-gradient(180deg,#ea675e 0%,#bd3229 55%,#961f18 100%);color:#fff;box-shadow:inset 0 1px 0 #ffc4be99,0 4px 0 #5e100c,0 10px 16px -6px #a8241c}
+html body .wl-confirm #wlConfirmOk:active{box-shadow:inset 0 1px 0 #ffc4be99,0 1px 0 #5e100c}
+html.theme-light body .wl-confirm{background:#2a21108c}
+html.theme-light body .wl-confirm .wl-confirm-card{background:linear-gradient(180deg,#fff6f4,#fff 46%);box-shadow:inset 0 0 0 1px #f0d4d0,0 30px 60px -20px #3a100c80}
+html.theme-light body .wl-confirm .wl-confirm-card h2,html.theme-light body .wl-confirm .wl-confirm-card li{color:#1d1703}
+html.theme-light body .wl-confirm .wl-confirm-card li{background:#f6f2e8;box-shadow:inset 0 2px 4px #5a47101f}
+html.theme-light body .wl-confirm .wl-confirm-card li.more{background:none;box-shadow:none;color:#6f6750}
+html.theme-light body .wl-confirm .wl-confirm-card p{color:#6f6750}
+html.theme-light body .wl-confirm #wlConfirmCancel{background:linear-gradient(180deg,#fff,#efe9da);color:#2a2313;box-shadow:inset 0 0 0 1px #ded5bc,0 4px 0 #cfc5a8}
+@keyframes wlPop{from{opacity:0;transform:translateY(18px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes wlLid{0%{transform:none}45%{transform:translateY(-6px) rotate(-22deg)}70%{transform:translateY(-3px) rotate(-12deg)}100%{transform:translateY(-4px) rotate(-16deg)}}
+@media(prefers-reduced-motion:reduce){html body .wl-confirm .wl-confirm-card,.wl-confirm .wl-lid{animation:none}}
+html.pref-calm body .wl-confirm .wl-confirm-card,html.pref-calm .wl-confirm .wl-lid{animation:none}

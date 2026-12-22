@@ -1,0 +1,49 @@
+/* Pill switches squash and stretch (toggles.js adds .sq-go to what was just switched). Segmented choices share one gliding
+   pill (glide.js). Scale is its own property here, so it sits on top of each control's slide. */
+
+/* Switch: a sunk track, a coin that carries a dash when off and a tick when on */
+html body div.flow#flowPage .st-switch{width:56px;height:32px;border-radius:999px;background:#100e09;box-shadow:inset 0 0 0 1.5px #5c4a1c,inset 0 2px 5px #000a;transition:background-color .3s,box-shadow .3s}
+html body div.flow#flowPage .st-switch:after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:linear-gradient(#8d8672,#8d8672) center/10px 2px no-repeat,#2b2719;box-shadow:inset 0 0 0 1.5px #8d8672,0 2px 4px #0008;translate:0 0;transition:translate .36s cubic-bezier(.3,.7,.2,1),background-color .25s,box-shadow .25s}
+html body div.flow#flowPage .st-row[aria-checked="true"] .st-switch{background:linear-gradient(180deg,#ffdf70,#cf9418);box-shadow:inset 0 1px 3px #7a520966}
+html body div.flow#flowPage .st-row[aria-checked="true"] .st-switch:after{translate:24px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4705' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.4 3.4L17.2 9'/%3E%3C/svg%3E") center/100% no-repeat,#fffaea;box-shadow:0 2px 5px #5a3c0488}
+
+/* held: the coin flattens a little before it goes */
+html body div.flow#flowPage .st-row:active .st-switch:after{scale:1.14 .9}
+#setup .security-art-screen #bioToggle:active .bio-switch-knob{scale:1.12 .9}
+
+/* switched: stretch while travelling, squash on arrival, settle */
+html body div.flow#flowPage .st-row.sq-go .st-switch:after,
+#setup .security-art-screen #bioToggle.sq-go .bio-switch-knob{animation:sqKnob .46s cubic-bezier(.3,.7,.2,1)}
+@keyframes sqKnob{0%{scale:1 1}30%{scale:1.38 .76}62%{scale:.86 1.12}82%{scale:1.05 .96}100%{scale:1 1}}
+
+/* segmented choices and tab rows: one pill flows to the chosen option; the buttons themselves stay clear */
+html body .gl.gl{position:relative;isolation:isolate}
+html body .gl.gl>button{position:relative;z-index:1}
+html body .gl.gl.gl>button.on,html body .gl.gl.gl>button.selected,html body .gl.gl.gl>button[aria-checked="true"],html body .gl.gl.gl>button[aria-selected="true"]{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+html body .gl.gl>button{transition:color .2s ease .07s,transform .14s cubic-bezier(.3,0,0,1)}
+html body .gl.gl>button:active{transform:scale(.95)}
+html body .gl.gl>.gl-pill{position:absolute;inset:0;z-index:0;display:block;margin:0;padding:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#ffe595 0%,#f4c646 50%,#d59e22 100%)}
+html body .gl>.gl-pill>i{position:absolute;top:0;bottom:0;display:block;opacity:0;background:linear-gradient(105deg,#fff0 30%,#fffbe8b3 50%,#fff0 70%)}
+html body .gl>.gl-pill[hidden]{display:none}
+html body .cart-mode,html body .cart-fchips,html body .cart-wds,html body .pc-seg{--gl-r:999px}
+html body .sip-tabs,html body .od-tabs{--gl-r:12px}
+/* the SIPs and Orders rows had their own pill; the shared one takes over */
+html body .sip-tabs.gl .sip-pill,html body .od-tabs.gl .od-pill{display:none!important}
+/* These two bars are slanted: the pill leans with the rail, and sits 4px inside it on every side. */
+html body .sip-tabs.gl>.gl-pill,html body .od-tabs.gl>.gl-pill{transform:skewX(-22deg)}
+#sipsPage .sip-tabs.gl>.sip-tab,#flowPage .od-tabs.gl>.od-tab{min-height:42px;margin:4px 0}
+#sipsPage .sip-tabs.gl>.sip-tab,#flowPage .od-tabs.gl>.od-tab{flex:1 1 auto}
+#flowPage .od-tabs.gl{padding:0 4px}
+/* glide.js reads each bar's two label looks with fades switched off. */
+html body .gl.gl-probe,html body .gl.gl-probe *{transition:none!important}
+/* The calculator's SIP / lump sum bar is slanted too: same lean and inset as the SIPs and Orders bars. */
+html body .sc-tabs{--gl-r:12px}
+html body .sc-tabs.gl .sc-pill{display:none!important}
+html body .sc-tabs.gl>.gl-pill{transform:skewX(-22deg)}
+#flowPage .sc-tabs.gl{padding:0 4px}
+#flowPage .sc-tabs.gl>button{margin:4px 0}
+html body .pc-seg.gl>.gl-pill{background:#3a2b0b}
+html body .pc-seg.gl>.gl-pill>i{display:none}
+@media(prefers-reduced-motion:reduce){html body div.flow#flowPage .st-row .st-switch:after,#setup .security-art-screen #bioToggle .bio-switch-knob{animation:none!important;scale:none!important}}
+/* while the theme changes behind the curtain, nothing else fades */
+html.theme-wiping,html.theme-wiping *{transition:none!important}

@@ -1,0 +1,40 @@
+name: InvestAajForKal
+options:
+  bundleIdPrefix: com.investaajforkal
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  InvestAajForKal:
+    type: application
+    platform: iOS
+    sources:
+      - path: InvestAajForKal
+        excludes: ["Info.plist"]
+      # The very same web app the Android build uses, copied in as a folder called "assets".
+      - path: ../app/src/main/assets
+        type: folder
+        buildPhase: resources
+    info:
+      path: InvestAajForKal/Info.plist
+      properties:
+        CFBundleDisplayName: Invest Aaj For Kal
+        UILaunchScreen:
+          UIColorName: LaunchBlack
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        NSFaceIDUsageDescription: Verify your identity to open Invest Aaj For Kal.
+        ITSAppUsesNonExemptEncryption: false
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.investaajforkal.demo
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO

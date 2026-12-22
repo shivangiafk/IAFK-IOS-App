@@ -1,0 +1,201 @@
+/* Add to cart: a solid gold bar above One Time / SIP; quiet outline once the fund is in the cart. */
+.buy-bar .cart-button{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:11px;box-sizing:border-box;width:100%;height:52px;padding:0 16px;border:1px solid #ffe8a8;border-radius:999px;background:linear-gradient(180deg,#ffe28c 0%,#f3c041 48%,#d9990f 100%);color:#1a1100;font:inherit;font-size:16.5px;font-weight:700;letter-spacing:.01em;cursor:pointer;box-shadow:inset 0 1px 0 #fff6d4,inset 0 -3px 6px -3px #8a5c00,0 10px 20px -12px #f0ab1ccc;-webkit-tap-highlight-color:transparent;transition:transform .15s,filter .2s}
+.buy-bar .cart-button svg{flex:none;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:none!important}
+.buy-bar .cart-button .cart-tick,.buy-bar .cart-button.added .cart-plus{display:none}
+.buy-bar .cart-button.added .cart-tick{display:inline}
+.buy-bar .cart-button.added{border-color:#d9a92c;background:linear-gradient(180deg,#221903,#110c01);color:#ffd861;box-shadow:inset 0 1px 0 #ffe7a026}
+.buy-bar .cart-button:active{transform:scale(.98)}
+.buy-bar .cart-button:focus-visible{outline:2px solid #ffe184;outline-offset:3px}
+.buy-bar.scheme-cart-bar{row-gap:10px}
+
+/* Collection rows: a small pill under the return figure. */
+#highReturnPage .hr-list li{position:relative}
+#highReturnPage .hr-row{grid-template-columns:42px minmax(0,1fr) minmax(70px,auto);min-height:76px}
+#highReturnPage .hr-value{padding-bottom:30px}
+#highReturnPage .cart-chip{position:absolute;right:0;top:50%;display:flex;align-items:center;justify-content:center;gap:5px;min-width:68px;height:27px;margin-top:2px;padding:0 10px;border:1px solid #e2ad25;border-radius:999px;background:#f4c63d1a;color:#ffd861;font:inherit;font-size:12px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#highReturnPage .cart-chip::after{content:"";position:absolute;inset:-7px -4px}
+#highReturnPage .cart-chip svg{width:14px;height:14px;fill:none!important;stroke:#ffd861!important;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:none!important}
+#highReturnPage .cart-chip.added{border-color:#3f9d66;background:#6ef59d17;color:#6ef59d}
+#highReturnPage .cart-chip:active{transform:scale(.96)}
+/* The global gold icon colour must not apply on the gold bar. */
+.buy-bar .cart-button svg,.buy-bar .cart-button svg *{fill:none!important;stroke:#1a1100!important}
+.buy-bar .cart-button.added svg,.buy-bar .cart-button.added svg *{stroke:#ffd861!important}
+
+/* ---- Cart page ---- */
+#flowPage .flow-body>.cart-view{display:flex;flex-direction:column;min-height:calc(100% + 32px);margin:0 0 -32px}
+#flowPage .cart-list{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+#flowPage .cart-item{padding:16px;border:1px solid #4a3a10;border-radius:20px;background:linear-gradient(165deg,#1d1706 0%,#0c0a04 55%,#090803 100%);box-shadow:inset 0 1px 0 #ffe9a61a,0 14px 24px -18px #000}
+#flowPage .cart-fund{display:grid;grid-template-columns:46px minmax(0,1fr) 40px;align-items:center;column-gap:14px}
+#flowPage .cart-fund img{width:46px;height:46px;border-radius:50%}
+#flowPage .cart-fund h2{margin:0;color:#fff;font-size:15.5px;font-weight:700;line-height:1.3;text-wrap:pretty}
+#flowPage .cart-fund p{margin:4px 0 0;color:#bcaf8b;font-size:13px}
+#flowPage .cart-remove{display:grid;place-items:center;width:40px;height:40px;margin-right:-6px;padding:0;border:0;border-radius:50%;background:#ffffff0a;cursor:pointer}
+#flowPage .cart-glyph{display:flex}
+#flowPage .cart-glyph svg{width:19px;height:19px;fill:none!important;stroke:#cfc3a0!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:none!important}
+#flowPage .cart-amount{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:6px;margin-top:16px;padding:5px;border:1px solid #6b5214;border-radius:999px;background:#050402}
+#flowPage .cart-amount:focus-within{border-color:#ffd861}
+#flowPage .cart-step{width:48px;height:48px;padding:0 0 3px;border:1px solid #6b5214;border-radius:50%;background:linear-gradient(180deg,#2a2007,#151004);color:#ffd861;font:inherit;font-size:25px;font-weight:500;line-height:1;cursor:pointer}
+#flowPage .cart-step:disabled{border-color:#2a2415;background:none;color:#5d5540;cursor:default}
+#flowPage .cart-amount label{display:flex;align-items:baseline;justify-content:center;gap:3px;min-width:0;color:#ffd861;font-size:19px;font-weight:600}
+#flowPage .cart-amount input{width:auto;field-sizing:content;min-width:3ch;max-width:8.5ch;padding:0;border:0;outline:0;background:none;color:#fff;font:inherit;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;text-align:left;caret-color:#ffd861;-moz-appearance:textfield;appearance:textfield}
+#flowPage .cart-amount input::-webkit-inner-spin-button,#flowPage .cart-amount input::-webkit-outer-spin-button{margin:0;-webkit-appearance:none}
+@supports not (field-sizing:content){#flowPage .cart-amount input{width:6ch;text-align:center}}
+#flowPage .cart-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+#flowPage .cart-presets button{min-height:36px;padding:0 6px;border:1px solid #33290e;border-radius:999px;background:none;color:#d9c88f;font:inherit;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+#flowPage .cart-presets button[aria-pressed="true"]{border-color:#e2ad25;background:#f4c63d24;color:#ffe08a}
+#flowPage .cart-error{margin:10px 0 0;color:#ff8f7d;font-size:13px;line-height:1.4}
+#flowPage .cart-error:empty{display:none}
+#flowPage .cart-more{align-self:center;min-height:44px;margin:12px 0 20px;padding:0 18px;border:0;background:none;color:#f0c64a;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+#flowPage .cart-summary{position:sticky;bottom:-32px;z-index:1;margin:auto -18px 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));border-top:1px solid #6b5214;border-radius:26px 26px 0 0;background:linear-gradient(180deg,#1b1505,#0a0803);box-shadow:0 -16px 24px -14px #000}
+#flowPage .cart-total{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+#flowPage .cart-total span{color:#e8dfc6;font-size:14px;font-weight:600}
+#flowPage .cart-total small{display:block;margin-top:3px;color:#bcaf8b;font-size:13px;font-weight:400}
+#flowPage .cart-total strong{color:#ffd861;font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#flowPage .cart-summary .flow-button,#flowPage .cart-empty .flow-button{min-height:54px;border-radius:999px;font-size:16.5px;box-shadow:inset 0 1px 0 #fff6d4,0 10px 20px -12px #f0ab1ccc}
+#flowPage .cart-empty{display:flex;flex-direction:column;align-items:center;padding:13vh 18px 0;text-align:center}
+#flowPage .cart-empty-mark{display:grid;place-items:center;width:104px;height:104px;border:1px solid #6b5214;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3a2c0a,#100c03 70%)}
+#flowPage .cart-empty-mark svg{width:46px;height:46px;fill:none!important;stroke:#ffd861!important;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:none!important}
+#flowPage .cart-empty h2{margin:22px 0 8px;color:#fff;font-size:21px;font-weight:700}
+#flowPage .cart-empty p{max-width:28ch;margin:0 0 26px;color:#bcaf8b;font-size:14px;line-height:1.55}
+#flowPage .cart-empty .flow-button{max-width:260px}
+#flowPage .cart-view button:focus-visible{outline:2px solid #ffe184;outline-offset:2px}
+#flowPage .cart-view button:not(:disabled):active{transform:scale(.97)}
+#flowPage .flow-body:has(.cart-view){scrollbar-width:none}
+
+/* Watchlist and cart shortcuts in the Scheme Details header. A gold tick marks "already added". */
+#schemeDetailsPage .scheme-details-header{display:flex;align-items:center}
+#schemeDetailsPage .scheme-details-header h1{flex:1 1 auto;min-width:0}
+.scheme-top-actions{display:flex;flex:none;gap:8px}
+.scheme-top-btn{position:relative;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #6b5117;border-radius:50%;background:linear-gradient(180deg,#1d1b16,#0a0a08);cursor:pointer;transition:transform .18s,border-color .18s}
+.scheme-top-btn img{width:30px;height:30px;object-fit:contain}
+.scheme-top-btn.on{border-color:#f0c950;box-shadow:0 0 12px -3px #f2b22caa}
+.scheme-top-btn.on::after{content:"✓";position:absolute;top:-3px;right:-3px;display:grid;place-items:center;width:17px;height:17px;border:2px solid #000;border-radius:50%;background:#ffd24d;color:#1a1100;font-size:11px;font-weight:700;line-height:1}
+.scheme-top-btn:active{transform:scale(.92)}
+.scheme-top-btn:focus-visible{outline:2px solid #ffe184;outline-offset:2px}
+#schemeDetailsPage .scheme-details-header{grid-template-columns:40px minmax(0,1fr) auto!important;column-gap:10px!important}
+#schemeDetailsPage .scheme-top-actions .scheme-top-btn{box-sizing:border-box!important;width:42px!important;min-width:42px!important;height:42px!important}
+#schemeDetailsPage .scheme-top-actions .scheme-top-btn img{width:32px!important;height:32px!important;max-width:none!important}
+#schemeDetailsPage .scheme-top-actions .scheme-top-btn img{filter:brightness(1.45) saturate(1.15)!important}
+
+/* The supplied badges are the buttons: no circle or pill around them. A gold tick still marks "already added". */
+#schemeDetailsPage .scheme-top-actions .scheme-top-btn{border:0!important;border-radius:8px;background:none!important;box-shadow:none!important}
+#schemeDetailsPage .scheme-top-actions .scheme-top-btn img{width:36px!important;height:40px!important;object-fit:contain;filter:none!important}
+#schemeDetailsPage .scheme-top-actions .scheme-top-btn.on img{filter:drop-shadow(0 0 5px #f2b22c)!important}
+
+#highReturnPage .cart-chip,#highReturnPage .cart-chip.added{min-width:36px;width:36px;height:36px;margin-top:0;padding:0;border:0;border-radius:6px;background:none}
+#highReturnPage .cart-chip img{width:31px;height:35px;object-fit:contain;filter:none}
+#highReturnPage .cart-chip.added img{filter:drop-shadow(0 0 4px #f2b22c)}
+#highReturnPage .cart-chip.added::before,#watchlistDialog .wl-add-badge:disabled::before{content:"✓";position:absolute;z-index:1;top:-3px;right:-3px;display:grid;place-items:center;width:15px;height:15px;border:2px solid #000;border-radius:50%;background:#ffd24d;color:#1a1100;font-size:9px;font-weight:700;line-height:1}
+
+#watchlistDialog .watchlist-picker-item .wl-add-badge{position:relative!important;display:grid!important;place-items:center;flex:none;width:40px!important;min-width:40px!important;height:44px!important;padding:0!important;border:0!important;border-radius:6px;background:none!important;box-shadow:none!important;opacity:1!important}
+#watchlistDialog .wl-add-badge img{width:36px;height:40px;object-fit:contain;filter:none}
+#watchlistDialog .wl-add-badge:disabled img{filter:drop-shadow(0 0 4px #f2b22c)}
+
+#flowPage .with-cart-badge{display:flex;align-items:center;justify-content:center;gap:9px}
+#flowPage .with-cart-badge img{width:26px;height:29px;object-fit:contain}
+
+/* Folio choice on each cart item */
+#flowPage .cart-folio{margin-top:12px}
+#flowPage .cart-folio p{margin:0 2px 7px;color:#ffd861;font-size:13px;line-height:1.2;font-weight:700;letter-spacing:.02em}
+#flowPage .cart-fcards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#flowPage .cart-fcard{display:flex;align-items:center;gap:9px;min-height:52px;padding:8px 11px;border:1.5px solid #3d2f10;border-radius:16px;background:linear-gradient(180deg,#17120a,#0d0b06);color:#fff;text-align:left;font:inherit;transition:border-color .2s,background .2s,box-shadow .2s}
+#flowPage .cart-fcard:active{transform:scale(.98)}
+#flowPage .cart-fradio{flex:0 0 auto;width:18px;height:18px;border:2px solid #6b5a2a;border-radius:50%}
+#flowPage .cart-fcard span{display:flex;min-width:0;flex-direction:column;gap:2px}
+#flowPage .cart-fcard strong{color:#e9e6dc;font-size:14px;line-height:1.2;font-weight:700}
+#flowPage .cart-fcard small{color:#9d988b;font-size:12px;line-height:1.25;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#flowPage .cart-fcard.on{border-color:#ffd861;background:radial-gradient(120% 140% at 100% 0%,#3d2d0a 0%,#1a1305 60%,#0d0b06 100%);box-shadow:0 0 0 1px #ffd86133}
+#flowPage .cart-fcard.on .cart-fradio{border-color:#ffd861;background:radial-gradient(circle,#ffd861 0 42%,transparent 46%)}
+#flowPage .cart-fcard.on strong{color:#fff}
+#flowPage .cart-fcard.on small{color:#e6d9a8}
+#flowPage .cart-fcard:disabled{opacity:.45}
+
+/* Checkout review: a lit total, then one card per fund with its logo, amount and folio */
+#flowPage .rv{display:flex;flex-direction:column;gap:0;padding:0 2px 6px}
+#flowPage .rv-hero{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:22px 20px 18px;border:2px solid transparent;border-radius:26px;background:radial-gradient(110% 120% at 90% 0%,#6a4d10 0%,#2a1d06 45%,#0e0b05 85%) padding-box,conic-gradient(from 200deg,#6b4f14,#c99a2a 22%,#f6da85 38%,#6b4f14 52%,#7a5a16 72%,#c99a2a 88%,#6b4f14) border-box;box-shadow:inset 0 1px #ffe7a026,0 18px 34px -20px #d9a529aa}
+#flowPage .rv-hero::after{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,#fff3c0aa,transparent)}
+#flowPage .rv-eyebrow{color:#e6d9a8;font-size:13px;line-height:1.2;font-weight:600;letter-spacing:.01em;text-transform:none}
+#flowPage .rv-total{color:#ffd861;font-size:clamp(34px,11vw,44px);line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 0 28px #ffd86140}
+#flowPage .rv-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#flowPage .rv-meta span{padding:5px 11px;border:1px solid #c99a2a66;border-radius:99px;background:#00000055;color:#f5ecd0;font-size:13px;line-height:1.2;font-weight:600}
+#flowPage .rv-group{display:flex;align-items:center;gap:10px;margin:22px 2px 12px;color:#ffd861;font-size:15px;line-height:1.2;font-weight:700}
+#flowPage .rv-group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#8f6c1d,#8f6c1d00)}
+#flowPage .rv-list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+#flowPage .rv-fund{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;column-gap:13px;padding:14px;border:1px solid #4a3a10;border-radius:20px;background:linear-gradient(165deg,#1d1706 0%,#0c0a04 60%,#090803 100%);box-shadow:inset 0 1px #ffe9a614,0 12px 22px -16px #000;animation:rvin .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n,0)*55ms)}
+#flowPage .rv-logo{width:44px;height:44px;border-radius:50%;object-fit:contain}
+#flowPage .rv-copy{display:flex;min-width:0;flex-direction:column;gap:7px}
+#flowPage .rv-copy strong{color:#fff;font-size:15px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+#flowPage .rv-badge{display:inline-flex;align-items:center;align-self:flex-start;max-width:100%;gap:7px;padding:3px 9px 3px 4px;border:1px solid #c99a2a66;border-radius:99px;background:#c99a2a1a;color:#e6d9a8;font-size:12px;line-height:1.2;font-variant-numeric:tabular-nums}
+#flowPage .rv-badge b{padding:2px 7px;border-radius:99px;background:linear-gradient(180deg,#ffe08a,#d9a529);color:#1a1305;font-size:11px;font-weight:700}
+#flowPage .rv-badge i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#flowPage .rv-badge.is-new{border-color:#3ee0a266;background:#3ee0a214;color:#b6f3dc}
+#flowPage .rv-badge.is-new b{background:linear-gradient(180deg,#9af0cf,#3ee0a2)}
+#flowPage .rv-amt{align-self:start;color:#ffd861;font-size:15.5px;line-height:1.3;font-weight:700;font-style:normal;font-variant-numeric:tabular-nums}
+@keyframes rvin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#flowPage .rv-fund{animation:none}}
+@media(max-width:340px){#flowPage .rv-fund{grid-template-columns:38px minmax(0,1fr) auto;column-gap:10px;padding:12px}#flowPage .rv-logo{width:38px;height:38px}}
+#flowPage .rv-badge{flex-wrap:wrap;row-gap:3px}
+#flowPage .rv-badge b{white-space:nowrap}
+@media(max-width:340px){#flowPage .rv-badge{border-radius:16px;padding:4px 9px 4px 4px}#flowPage .rv-badge i{overflow:visible;white-space:normal;padding-left:4px}}
+
+/* Cart: One time or SIP for each fund */
+#flowPage .cart-mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 2px;padding:3px;border:1px solid #5a4416;border-radius:99px;background:#0d0b06}
+#flowPage .cart-mbtn{height:36px;border:0;border-radius:99px;background:none;color:#c9c4b8;font:inherit;font-size:14px;font-weight:700;transition:background .2s,color .2s}
+#flowPage .cart-mbtn.on{background:linear-gradient(180deg,#ffe08a,#d9a529);color:#1a1305;box-shadow:0 1px 8px #d9a52955}
+#flowPage .cart-sip{margin-top:12px;padding:12px;border:1px solid #3d2f10;border-radius:16px;background:linear-gradient(180deg,#17120a,#0d0b06)}
+#flowPage .cart-sip-label{margin:0 0 8px;color:#ffd861;font-size:13px;line-height:1.2;font-weight:700;letter-spacing:.02em}
+#flowPage .cart-fchips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#flowPage .cart-fchip{min-width:0;height:34px;padding:0;border:1.5px solid #3d2f10;border-radius:99px;background:#0d0b06;color:#c9c4b8;font:inherit;font-size:12px;font-weight:600;white-space:nowrap}
+#flowPage .cart-fchip.on{border-color:#ffd861;background:linear-gradient(180deg,#ffe08a,#d9a529);color:#1a1305}
+#flowPage .cart-dates{display:flex;align-items:center;gap:8px;margin-top:10px;color:#e6d9a8;font-size:14px}
+#flowPage .cart-dates span{flex:1}
+#flowPage .cart-select{height:38px;min-width:76px;padding:0 10px;border:1.5px solid #ffd84d;border-radius:12px;background:#000;color:#fff;font:inherit;font-size:15px;font-weight:600}
+#flowPage .cart-wds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px}
+#flowPage .cart-wd{height:36px;border:1px solid #2e2e2e;border-radius:12px;background:#0a0a0a;color:#fff;font:inherit;font-size:13px;font-weight:600}
+#flowPage .cart-wd.on{border-color:#ffd84d;background:#ffd84d;color:#141002;font-weight:700}
+#flowPage .cart-when{margin:10px 0 0;color:#e6d9a8;font-size:14px}
+#flowPage .cart-first{margin:10px 0 0;color:#9d988b;font-size:12px}
+#flowPage .rv-plan{align-self:flex-start;color:#ffd861;font-size:13px;line-height:1.2;font-weight:600}
+@media(max-width:340px){#flowPage .cart-fchip{font-size:11px}}
+#flowPage .cart-sip{padding:12px 10px}
+#flowPage .cart-fchips{gap:4px}
+#flowPage .cart-fchip{font-size:12px;letter-spacing:-.01em}
+#flowPage .cart-fchip{font-size:11px;letter-spacing:-.02em}#flowPage .cart-sip{padding-left:8px;padding-right:8px}
+@media(max-width:340px){#flowPage .cart-sip{padding-left:6px;padding-right:6px}#flowPage .cart-fchips{gap:3px}#flowPage .cart-fchip{font-size:9.5px;letter-spacing:-.03em}}
+
+/* Review: hero and slide key stay on screen; only the fund list scrolls when there are many funds */
+#flowPage .flow-body:has(>.rv){display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px}
+#flowPage .flow-body:has(>.rv)>.rv{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-bottom:6px}
+#flowPage .flow-body:has(>.rv)>.rv>.rv-hero,#flowPage .flow-body:has(>.rv)>.rv>.rv-group{flex:0 0 auto}
+#flowPage .flow-body:has(>.rv)>.rv>.rv-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+#flowPage .flow-body:has(>.rv)>.rv>.rv-list::-webkit-scrollbar{display:none}
+#flowPage .flow-body:has(>.rv)>.ot-foot{flex:0 0 auto}
+
+/* Header cart: count of funds waiting */
+#home button.section-header-cart{position:relative!important;overflow:visible!important}
+.cart-badge{position:absolute;top:-3px;right:-4px;z-index:2;display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border:1.5px solid #000;border-radius:99px;background:linear-gradient(180deg,#ffe08a,#d9a529);color:#1a1305;font:800 11px/1 inherit;font-family:inherit;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px #000a,0 0 8px #ffd86155;pointer-events:none}
+.cart-badge[hidden]{display:none}
+.cart-badge.pop{animation:cartpop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cartpop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.cart-badge.pop{animation:none}}
+
+/* Review: every fund says how it is being invested */
+#flowPage .rv-plan{display:inline-flex;align-items:center;padding:3px 10px;border:1px solid #ffffff2e;border-radius:99px;background:#ffffff0d;color:#e9e4d6;font-size:12px;line-height:1.2;font-weight:600}
+#flowPage .rv-plan.is-sip{border-color:#ffd86199;background:#ffd8611c;color:#ffd861}
+
+/* Empty cart: the gold cart illustration, a plain heading, one line of gold copy and one wide button */
+#flowPage .cart-empty{justify-content:center;min-height:100%;padding:0 20px 4vh}
+#flowPage .cart-empty .cart-empty-art{position:relative;isolation:isolate;display:block;width:calc(100% + 40px);max-width:460px;aspect-ratio:941/635;margin:0 -20px -8px;mix-blend-mode:screen;pointer-events:none}
+#flowPage .cart-empty h2{margin:8px 0 12px;font-size:clamp(26px,7.6vw,32px);font-weight:700;line-height:1.15;color:#fff}
+#flowPage .cart-empty p{max-width:24ch;margin:0 0 28px;color:#ffd861;font-size:clamp(16px,4.4vw,18px);font-weight:500;line-height:1.5}
+#flowPage .cart-empty .flow-button{width:100%;max-width:360px;min-height:58px;font-size:19px;font-weight:700;color:#1a1304;background:linear-gradient(180deg,#ffd861,#f5b928);box-shadow:inset 0 1px 0 #fff3c4,0 12px 24px -12px #f5b928cc}
+
+/* The cart rests in light: cart-flow.js moves the cart and draws the rings, the travelling light, the floor pool and the dust.
+   The sheen is a band of light that crosses the cart now and then. Everything stands still for reduced motion. */
+#flowPage .cart-empty .cart-fx,#flowPage .cart-empty .cart-body{position:absolute;inset:0;width:100%;height:100%;display:block}
+#flowPage .cart-empty .cart-body{will-change:transform;transform-origin:50% 62%}
+#flowPage .cart-empty .cart-body img{position:absolute;inset:0;display:block;width:100%;height:100%;-webkit-user-drag:none}
+#flowPage .cart-empty .cart-art-glow{mix-blend-mode:screen;opacity:0}
+#flowPage .cart-empty .cart-art-sheen{position:absolute;inset:0;mix-blend-mode:screen;-webkit-mask:url(cart-line.webp) center/100% 100% no-repeat;mask:url(cart-line.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,246,206,.85) 50%,transparent 62%) 130% 0/320% 100% no-repeat;animation:cartSheen 7s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes cartSheen{0%{background-position:130% 0}38%,100%{background-position:-30% 0}}
+@media(prefers-reduced-motion:reduce){#flowPage .cart-empty .cart-art-sheen{animation:none;opacity:0}}

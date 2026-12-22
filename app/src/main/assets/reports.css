@@ -1,0 +1,40 @@
+/* Reports: same family as Profile and Orders: gold flare, one lit summary card, then rows with the 3D gold art. */
+#reportsPage{box-sizing:border-box;overflow-x:hidden;overflow-y:auto;padding:0 16px max(24px,env(safe-area-inset-bottom))!important;background:radial-gradient(90% 40% at 50% 100%,#2a1d04 0%,#000 70%) #000!important;scrollbar-width:none}
+#reportsPage::-webkit-scrollbar{display:none}
+#reportsPage::before,#reportsPage::after{display:none!important}
+#reportsPage .rp-flare{position:absolute;top:0;right:0;width:78%;max-width:340px;height:auto;mix-blend-mode:screen;opacity:.75;pointer-events:none}
+#reportsPage .rp-head{position:relative;display:flex;align-items:center;gap:12px;min-height:62px;margin:0;padding:0;border:0;background:none}
+#reportsPage .rp-head .reports-back{position:relative!important;inset:auto!important;margin:0!important}
+#reportsPage .rp-head h1{margin:0;color:#fff;font-size:19px;line-height:1.25;font-weight:700;text-align:left}
+
+#reportsPage .rp-aura{margin-top:6px;animation-duration:10s}
+#reportsPage .rp-aura::before{opacity:.3;animation:none}
+#reportsPage .rp-aura::after{opacity:.42}
+#reportsPage .rp-hero{position:relative;overflow:hidden;border:2px solid transparent;border-radius:20px;background:radial-gradient(100% 90% at 90% 0%,#5f440e 0%,#271c06 42%,#0e0b05 82%) padding-box,conic-gradient(from var(--pf-a),#6b4f14 0deg,#7a5a16 80deg,#c99a2a 132deg,#f6da85 158deg,#6b4f14 180deg,#7a5a16 260deg,#c99a2a 312deg,#f6da85 338deg,#6b4f14 358deg) border-box}
+#reportsPage .rp-hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 12px 12px 18px}
+#reportsPage .rp-hero-top span{display:block;color:#e9d9ac;font-size:14px;font-weight:500}
+#reportsPage .rp-hero-top strong{display:block;margin-top:3px;color:#ffd861;font-size:32px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #4a3206,0 10px 26px #eeb62c40}
+#reportsPage .rp-hero-top p{margin:7px 0 0;color:#c9c3b2;font-size:13px;line-height:1.4}
+#reportsPage .rp-hero-top img{flex:0 0 88px;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 8px 10px #000b)}
+#reportsPage .rp-facts{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:11px 0;border-top:1px solid #6b5117;background:#0000005c}
+#reportsPage .rp-facts>div{display:flex;flex-direction:column;align-items:center;gap:3px}
+#reportsPage .rp-facts>div+div{border-left:1px solid #4d3b12}
+#reportsPage .rp-facts dt{color:#c9b888;font-size:12px}
+#reportsPage .rp-facts dd{margin:0;color:#fff;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+#reportsPage .rp-facts dd.up{color:#6ef59d}
+
+#reportsPage .rp-group{display:flex;align-items:center;gap:10px;margin:20px 2px 10px;color:#ffd861;font-size:15px;line-height:1.2;font-weight:700}
+#reportsPage .rp-group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#8f6c1d,#8f6c1d00)}
+#reportsPage .rp-row{position:relative;display:flex;align-items:center;gap:13px;box-sizing:border-box;width:100%;min-height:76px;margin:0;padding:11px 14px;border:1px solid #6b5117;border-radius:20px;background:radial-gradient(70% 120% at 100% 0%,#4a360c 0%,#1b1508 48%,#0b0a07 100%);box-shadow:inset 0 1px #ffe7a026,0 12px 22px -18px #e8ab24;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}
+#reportsPage .rp-row+.rp-row{margin-top:10px}
+#reportsPage .rp-row img{flex:none;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 5px 7px #000b)}
+#reportsPage .rp-copy{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:4px}
+#reportsPage .rp-copy strong{color:#fff;font-size:15.5px;line-height:1.25;font-weight:700}
+#reportsPage .rp-copy small{color:#c9b888;font-size:13px;line-height:1.35}
+#reportsPage .rp-row i{flex:none;width:8px;height:8px;margin-right:3px;border:solid #ffd45a;border-width:2px 2px 0 0;transform:rotate(45deg)}
+#reportsPage .rp-row:active{transform:scale(.98);border-color:#f0c950}
+#reportsPage .rp-row:focus-visible{outline:2px solid #ffe184;outline-offset:2px}
+#reportsPage.active .rp-row{animation:rpUp .45s cubic-bezier(.22,1,.36,1) calc(.08s + var(--n)*55ms) backwards}
+@keyframes rpUp{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:340px){#reportsPage .rp-head h1{font-size:17px}#reportsPage .rp-hero-top strong{font-size:27px}#reportsPage .rp-hero-top img{flex-basis:68px;width:68px;height:68px}}
+@media(prefers-reduced-motion:reduce){#reportsPage .rp-aura,#reportsPage.active .rp-row{animation:none}}

@@ -1,0 +1,62 @@
+/* Watchlist tips. The demo uses the real row and the real raised keys (swipe.css), so what is taught is what appears. */
+.tu{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:#000000e0;animation:tuIn .26s ease-out;font-family:Lexend,"Segoe UI",sans-serif}
+.tu.out{opacity:0;transition:opacity .24s}
+.tu-card{display:flex;width:100%;max-width:340px;flex-direction:column;align-items:center;padding:20px 18px 22px;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,#1d180d 0%,#100e09 46%,#0a0906 100%);box-shadow:inset 0 0 0 1px #ffd86126,inset 0 1px 0 #ffffff14,0 30px 60px -18px #000;text-align:center;animation:tuPop .34s cubic-bezier(.3,1.35,.5,1)}
+.tu-kicker{color:#a89f88;font-size:12px;font-weight:600}
+/* a sunken tray for the demo, so the raised keys have something to stand on */
+.tu-stage{position:relative;width:100%;height:180px;margin:14px 0 18px;overflow:hidden;border-radius:20px;background:#050403;box-shadow:inset 0 3px 10px #000,0 1px 0 #ffffff12}
+.tu .tu-row{position:absolute;left:10px;right:10px;display:grid;height:74px;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:0 12px;box-sizing:border-box;border-radius:18px;background:linear-gradient(180deg,#1f1a10,#141109);box-shadow:inset 0 0 0 1px #4a3810,inset 0 1px 0 #ffffff14,0 8px 14px -8px #000;text-align:left}
+.tu-main{top:12px;z-index:2}
+.tu-next{top:94px;z-index:1}
+.tu-row i{width:36px;height:36px;border-radius:50%;background:#fff center/74% no-repeat}
+.tu-row span{display:flex;min-width:0;flex-direction:column;gap:4px}
+.tu-row span b{overflow:hidden;color:#fbf5e4;font-size:12px;font-weight:600;white-space:nowrap;text-overflow:ellipsis}
+.tu-row small{color:#a89f88;font-size:10px;white-space:nowrap}
+.tu .tu-row .tu-ret{align-items:flex-end}
+.tu-row em{padding:3px 8px;border-radius:999px;background:#0f2e1c;box-shadow:inset 0 0 0 1px #1f7a47;color:#4fe08f;font-size:11px;font-style:normal;font-weight:700}
+.tu-row em.down{background:#33100f;box-shadow:inset 0 0 0 1px #8a2d30;color:#ff8a8d}
+.tu .tu-row .tu-ret small b{color:#4fe08f;font-size:10px}
+/* keys sit where the sliding row used to be and grow as it leaves */
+.tu .sw-under{position:absolute;left:10px;right:10px;top:12px;display:flex;height:74px;justify-content:space-between}
+.tu .sw-side{display:flex;width:0;height:100%;overflow:hidden}
+.tu .sw-right{justify-content:flex-end}
+.tu .sw-btn{box-sizing:border-box;cursor:default}
+.tu[data-step=move] .sw-under{display:none}
+/* the touch point */
+.tu-finger{position:absolute;z-index:3;top:34px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbe8,#ffd861 55%,#b9861a);box-shadow:0 0 0 5px #ffd86140,0 6px 14px #000c}
+.tu[data-step=invest] .tu-main{animation:tuRight 2.6s cubic-bezier(.22,1,.36,1) infinite}
+.tu[data-step=invest] .sw-left{animation:tuOpenInvest 2.6s cubic-bezier(.22,1,.36,1) infinite}
+.tu[data-step=invest] .tu-finger{animation:tuFingerRight 2.6s cubic-bezier(.22,1,.36,1) infinite}
+.tu[data-step=delete] .tu-main{animation:tuLeft 2.6s cubic-bezier(.22,1,.36,1) infinite}
+.tu[data-step=delete] .sw-right{animation:tuOpenDelete 2.6s cubic-bezier(.22,1,.36,1) infinite}
+.tu[data-step=delete] .tu-finger{animation:tuFingerLeft 2.6s cubic-bezier(.22,1,.36,1) infinite}
+.tu[data-step=move] .tu-main{animation:tuDown 2.8s cubic-bezier(.45,0,.2,1) infinite}
+.tu[data-step=move] .tu-next{animation:tuUp 2.8s cubic-bezier(.45,0,.2,1) infinite}
+.tu[data-step=move] .tu-finger{animation:tuFingerDown 2.8s cubic-bezier(.45,0,.2,1) infinite}
+.tu h2{margin:0;color:#fbf5e4;font-size:19px;font-weight:600;line-height:1.3}
+.tu p{min-height:40px;margin:6px 0 0;color:#b9b09a;font-size:13px;line-height:1.5;text-wrap:balance}
+.tu-dots{display:flex;gap:6px;margin:10px 0 18px}
+.tu-dots i{width:6px;height:6px;border-radius:99px;background:#4a4332;transition:width .25s}
+.tu-dots i.on{width:20px;background:linear-gradient(180deg,#ffe08a,#d9a529)}
+/* Skip and Next: raised keys like the rest */
+.tu-actions{display:flex;width:100%;gap:12px}
+.tu .tu-actions button{flex:1;min-height:50px;margin:0;border:0;border-radius:999px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:translate .1s,box-shadow .1s}
+.tu .tu-actions button:active{translate:0 3px}
+.tu .tu-actions button[hidden]{display:none}
+.tu .tu-actions .tu-skip{background:linear-gradient(180deg,#2e2a20,#1a170f);color:#f3ecd8;box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #ffffff14,0 4px 0 #090806,0 8px 12px -4px #000}
+.tu .tu-actions .tu-skip:active{box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #ffffff14,0 1px 0 #090806}
+.tu .tu-actions .tu-go{background:linear-gradient(180deg,#ffe9a3 0%,#f3c23c 52%,#cf9416 100%);color:#2a1c02;box-shadow:inset 0 1px 0 #fff6cf,0 4px 0 #8a5f0a,0 10px 16px -6px #cf9416}
+.tu .tu-actions .tu-go:active{box-shadow:inset 0 1px 0 #fff6cf,0 1px 0 #8a5f0a}
+@keyframes tuIn{from{opacity:0}to{opacity:1}}
+@keyframes tuPop{from{transform:translateY(18px) scale(.93)}to{transform:none}}
+@keyframes tuRight{0%,12%{transform:none}48%,82%{transform:translateX(172px)}100%{transform:none}}
+@keyframes tuOpenInvest{0%,12%{width:0}48%,82%{width:172px}100%{width:0}}
+@keyframes tuFingerRight{0%{opacity:0;transform:translateX(-80px)}12%{opacity:1;transform:translateX(-80px)}48%{opacity:1;transform:translateX(92px)}62%,100%{opacity:0;transform:translateX(92px)}}
+@keyframes tuLeft{0%,12%{transform:none}48%,82%{transform:translateX(-96px)}100%{transform:none}}
+@keyframes tuOpenDelete{0%,12%{width:0}48%,82%{width:96px}100%{width:0}}
+@keyframes tuFingerLeft{0%{opacity:0;transform:translateX(60px)}12%{opacity:1;transform:translateX(60px)}48%{opacity:1;transform:translateX(-36px)}62%,100%{opacity:0;transform:translateX(-36px)}}
+@keyframes tuDown{0%,22%{transform:none;scale:1;box-shadow:inset 0 0 0 1px #4a3810,0 8px 14px -8px #000}32%{scale:1.04;box-shadow:inset 0 0 0 2px #e8b92a,0 16px 24px -8px #000}60%{transform:translateY(82px);scale:1.04;box-shadow:inset 0 0 0 2px #e8b92a,0 16px 24px -8px #000}70%,88%{transform:translateY(82px);scale:1}100%{transform:none}}
+@keyframes tuUp{0%,40%{transform:none}60%,88%{transform:translateY(-82px)}100%{transform:none}}
+@keyframes tuFingerDown{0%{opacity:0;transform:none}10%,32%{opacity:1;transform:none}60%{opacity:1;transform:translateY(82px)}72%,100%{opacity:0;transform:translateY(82px)}}
+/* without motion, show each gesture's result held still */
+@media(prefers-reduced-motion:reduce){.tu,.tu *{animation:none!important}.tu[data-step=invest] .tu-main{transform:translateX(172px)}.tu[data-step=invest] .sw-left{width:172px}.tu[data-step=delete] .tu-main{transform:translateX(-96px)}.tu[data-step=delete] .sw-right{width:96px}.tu-finger{display:none}}

@@ -1,0 +1,34 @@
+.ok-toast{position:absolute;z-index:1000;left:12px;right:12px;top:max(66px,calc(env(safe-area-inset-top) + 62px));display:flex;align-items:center;gap:12px;box-sizing:border-box;padding:12px 12px 14px;overflow:hidden;border:1px solid #d9a92c;border-radius:16px;background:linear-gradient(180deg,#242421,#0f0f0d);box-shadow:inset 0 1px #ffffff17,0 14px 30px -8px #000,0 0 24px -8px #f2b22c99;visibility:hidden;opacity:0;transform:translateY(-18px) scale(.97);transition:transform .35s cubic-bezier(.22,1,.36,1),translate .25s ease-out,opacity .25s,visibility 0s .35s;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ok-toast.show{visibility:visible;opacity:1;transform:none;transition:transform .45s cubic-bezier(.22,1,.36,1),translate .25s ease-out,opacity .25s}
+.ok-toast .ok-art{position:relative;flex:none;width:38px;height:42px}
+.ok-toast .ok-art img{width:100%;height:100%;object-fit:contain;filter:none}
+.ok-toast .ok-art i{position:absolute;right:-6px;bottom:-4px;display:grid;place-items:center;width:20px;height:20px;border:2px solid #121210;border-radius:50%;background:#35c46f}
+.ok-toast .ok-art svg{width:13px;height:13px;fill:none!important;stroke:#04180c!important;stroke-width:3.4!important;stroke-linecap:round;stroke-linejoin:round;filter:none!important;stroke-dasharray:24;stroke-dashoffset:24}
+.ok-toast.show .ok-art i{animation:okPop .45s cubic-bezier(.22,1,.36,1) .12s both}
+.ok-toast.show .ok-art svg{animation:okDraw .35s ease-out .3s forwards}
+.ok-toast .ok-copy{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:2px}
+.ok-toast .ok-copy strong{color:#ffe08a;font-size:15px;line-height:1.25;font-weight:700}
+.ok-toast .ok-copy small{overflow:hidden;color:#d8d3c4;font-size:12px;line-height:1.35;white-space:nowrap;text-overflow:ellipsis}
+.ok-toast .ok-view{flex:none;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:linear-gradient(180deg,#fff0bd,#f7cc5c 46%,#dd9f22);color:#1c1402;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.ok-toast .ok-view[hidden]{display:none}
+.ok-toast .ok-view:focus-visible{outline:2px solid #ffe184;outline-offset:2px}
+.ok-toast .ok-time{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#d99c14,#ffe27a);transform-origin:left;transform:scaleX(0)}
+.ok-toast.show .ok-time{animation:okTime 3.2s linear both}
+@keyframes okPop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes okDraw{to{stroke-dashoffset:0}}
+@keyframes okTime{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.ok-toast,.ok-toast.show{transform:none;transition:opacity .2s}.ok-toast.show .ok-art i,.ok-toast.show .ok-time{animation:none}.ok-toast .ok-art svg{animation:none!important;stroke-dashoffset:0}}
+/* Removed: same card, quieter red edge, a minus badge and a longer timer for Undo. */
+.ok-toast.removed{border-color:#a8524a;box-shadow:inset 0 1px #ffffff17,0 14px 30px -8px #000,0 0 24px -8px #ff6b5c80}
+.ok-toast.removed .ok-art img{filter:grayscale(.55) brightness(.85)}
+.ok-toast.removed .ok-art i{background:#ff7a6e}
+.ok-toast.removed .ok-art svg{stroke:#2a0603!important}
+.ok-toast.removed .ok-copy strong{color:#ffa79d}
+.ok-toast.removed .ok-time{background:linear-gradient(90deg,#d4483c,#ffa79d)}
+.ok-toast.removed.show .ok-time{animation-duration:4.5s}
+/* While a sheet is open: right at the top edge, clear of the sheet's close button. */
+.ok-toast.high{top:max(8px,calc(env(safe-area-inset-top) + 4px))}
+/* swiping it away */
+.ok-toast img{-webkit-user-drag:none;pointer-events:none}
+.ok-toast.dragging{transition:none}
+.ok-toast.held .ok-time{animation-play-state:paused}
